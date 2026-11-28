@@ -210,23 +210,23 @@ module Prism
       ["#coding:ASCII-8BIT", "# vim: set fileencoding=ASCII-8BIT"].each do |comment|
         ["#!\n", "#!ruby\r\n"].each do |shebang|
           source = "#{shebang}!#{comment}\n__ENCODING__"
-          result = Prism.parse(source)
+          result = Prism.parse(source, version: "3.4")
           assert_predicate result, :success?
           assert_equal Encoding::BINARY, result.encoding
           assert_equal Encoding::UTF_8, Prism.parse(source, version: "3.3").encoding
-          assert_equal Encoding::BINARY, Prism.parse("#{shebang}%q{#}#{comment}\n__ENCODING__").encoding
+          assert_equal Encoding::BINARY, Prism.parse("#{shebang}%q{#}#{comment}\n__ENCODING__", version: "3.4").encoding
 
-          assert_equal Encoding::UTF_8, Prism.parse("#{shebang}!!#{comment}\n__ENCODING__").encoding
-          assert_equal Encoding::UTF_8, Prism.parse("#{shebang}\n!#{comment}\n__ENCODING__").encoding
+          assert_equal Encoding::UTF_8, Prism.parse("#{shebang}!!#{comment}\n__ENCODING__", version: "3.4").encoding
+          assert_equal Encoding::UTF_8, Prism.parse("#{shebang}\n!#{comment}\n__ENCODING__", version: "3.4").encoding
         end
 
-        assert_equal Encoding::UTF_8, Prism.parse("!#{comment}\n__ENCODING__").encoding
+        assert_equal Encoding::UTF_8, Prism.parse("!#{comment}\n__ENCODING__", version: "3.4").encoding
       end
     end
 
     def test_empty_shebang_in_command_line_source
       source = "#!\n!#coding:ASCII-8BIT\n__ENCODING__"
-      result = Prism.parse(source, main_script: true, command_line: "e")
+      result = Prism.parse(source, main_script: true, command_line: "e", version: "3.4")
       assert_predicate result, :success?
       assert_equal Encoding::BINARY, result.encoding
     end
