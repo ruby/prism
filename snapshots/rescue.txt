@@ -464,7 +464,7 @@
         │   │   │           │                   │   ├── flags: ∅
         │   │   │           │                   │   └── value:
         │   │   │           │                   │       @ CallNode (location: (29,4)-(29,6))
-        │   │   │           │                   │       ├── flags: ignore_visibility
+        │   │   │           │                   │       ├── flags: variable_call, ignore_visibility
         │   │   │           │                   │       ├── receiver: ∅
         │   │   │           │                   │       ├── call_operator_loc: ∅
         │   │   │           │                   │       ├── name: :b
