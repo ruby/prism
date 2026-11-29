@@ -33,7 +33,7 @@
         │   │                   │   ├── flags: ∅
         │   │                   │   └── value:
         │   │                   │       @ CallNode (location: (2,0)-(2,4))
-        │   │                   │       ├── flags: ignore_visibility
+        │   │                   │       ├── flags: variable_call, ignore_visibility
         │   │                   │       ├── receiver: ∅
         │   │                   │       ├── call_operator_loc: ∅
         │   │                   │       ├── name: :and
@@ -137,7 +137,7 @@
             │                   │   ├── flags: ∅
             │                   │   └── value:
             │                   │       @ CallNode (location: (13,0)-(13,3))
-            │                   │       ├── flags: ignore_visibility
+            │                   │       ├── flags: variable_call, ignore_visibility
             │                   │       ├── receiver: ∅
             │                   │       ├── call_operator_loc: ∅
             │                   │       ├── name: :or

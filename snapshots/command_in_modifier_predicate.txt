@@ -40,7 +40,7 @@
         │   │   │   │                   │   ├── flags: ∅
         │   │   │   │                   │   └── value:
         │   │   │   │                   │       @ CallNode (location: (1,16)-(1,20))
-        │   │   │   │                   │       ├── flags: ignore_visibility
+        │   │   │   │                   │       ├── flags: variable_call, ignore_visibility
         │   │   │   │                   │       ├── receiver: ∅
         │   │   │   │                   │       ├── call_operator_loc: ∅
         │   │   │   │                   │       ├── name: :key
@@ -121,7 +121,7 @@
         │   │   │   │                   │   ├── flags: ∅
         │   │   │   │                   │   └── value:
         │   │   │   │                   │       @ CallNode (location: (3,16)-(3,20))
-        │   │   │   │                   │       ├── flags: ignore_visibility
+        │   │   │   │                   │       ├── flags: variable_call, ignore_visibility
         │   │   │   │                   │       ├── receiver: ∅
         │   │   │   │                   │       ├── call_operator_loc: ∅
         │   │   │   │                   │       ├── name: :key
@@ -193,7 +193,7 @@
         │   │   │   │                   │   ├── flags: ∅
         │   │   │   │                   │   └── value:
         │   │   │   │                   │       @ CallNode (location: (5,20)-(5,24))
-        │   │   │   │                   │       ├── flags: ignore_visibility
+        │   │   │   │                   │       ├── flags: variable_call, ignore_visibility
         │   │   │   │                   │       ├── receiver: ∅
         │   │   │   │                   │       ├── call_operator_loc: ∅
         │   │   │   │                   │       ├── name: :key
@@ -274,7 +274,7 @@
         │   │   │   │                   │   ├── flags: ∅
         │   │   │   │                   │   └── value:
         │   │   │   │                   │       @ CallNode (location: (7,20)-(7,24))
-        │   │   │   │                   │       ├── flags: ignore_visibility
+        │   │   │   │                   │       ├── flags: variable_call, ignore_visibility
         │   │   │   │                   │       ├── receiver: ∅
         │   │   │   │                   │       ├── call_operator_loc: ∅
         │   │   │   │                   │       ├── name: :key
@@ -348,7 +348,7 @@
         │   │   │   │                   │   ├── flags: ∅
         │   │   │   │                   │   └── value:
         │   │   │   │                   │       @ CallNode (location: (9,19)-(9,23))
-        │   │   │   │                   │       ├── flags: ignore_visibility
+        │   │   │   │                   │       ├── flags: variable_call, ignore_visibility
         │   │   │   │                   │       ├── receiver: ∅
         │   │   │   │                   │       ├── call_operator_loc: ∅
         │   │   │   │                   │       ├── name: :key
@@ -428,7 +428,7 @@
         │   │   │   │                   │   ├── flags: ∅
         │   │   │   │                   │   └── value:
         │   │   │   │                   │       @ CallNode (location: (11,19)-(11,23))
-        │   │   │   │                   │       ├── flags: ignore_visibility
+        │   │   │   │                   │       ├── flags: variable_call, ignore_visibility
         │   │   │   │                   │       ├── receiver: ∅
         │   │   │   │                   │       ├── call_operator_loc: ∅
         │   │   │   │                   │       ├── name: :key
@@ -499,7 +499,7 @@
         │   │   │   │                   │   ├── flags: ∅
         │   │   │   │                   │   └── value:
         │   │   │   │                   │       @ CallNode (location: (13,19)-(13,23))
-        │   │   │   │                   │       ├── flags: ignore_visibility
+        │   │   │   │                   │       ├── flags: variable_call, ignore_visibility
         │   │   │   │                   │       ├── receiver: ∅
         │   │   │   │                   │       ├── call_operator_loc: ∅
         │   │   │   │                   │       ├── name: :key
@@ -579,7 +579,7 @@
             │   │   │                   │   ├── flags: ∅
             │   │   │                   │   └── value:
             │   │   │                   │       @ CallNode (location: (15,19)-(15,23))
-            │   │   │                   │       ├── flags: ignore_visibility
+            │   │   │                   │       ├── flags: variable_call, ignore_visibility
             │   │   │                   │       ├── receiver: ∅
             │   │   │                   │       ├── call_operator_loc: ∅
             │   │   │                   │       ├── name: :key
