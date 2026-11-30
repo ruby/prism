@@ -75,6 +75,13 @@ module Prism
       end
     end
 
+    def test_do_in_a_module_in_a_loop_condition
+      result = Prism.lex("while module M work do end end do break end")
+      assert_empty result.errors
+      keywords = result.value.select { |token| token.value == "do" }
+      assert_equal %i[KEYWORD_DO KEYWORD_DO_LOOP], keywords.map(&:type)
+    end
+
     def test_parse_lex_file
       node, tokens = Prism.parse_lex_file(__FILE__).value
 
