@@ -157,6 +157,13 @@ module Prism
       assert_equal [:invalid_retry_after_ensure], Prism.parse(source).errors.map(&:type)
     end
 
+    def test_retry_reports_the_innermost_clause
+      outer_else = "begin; rescue; nil; else; begin; ensure; retry; end; end"
+      outer_ensure = "begin; ensure; begin; rescue; nil; else; retry; end; end"
+      assert_equal [:invalid_retry_after_ensure], Prism.parse(outer_else).errors.map(&:type)
+      assert_equal [:invalid_retry_after_else], Prism.parse(outer_ensure).errors.map(&:type)
+    end
+
     def test_anonymous_splat_at_the_end_of_command_arguments
       ["g *", "g 1, *", "super *", "return *"].each do |body|
         source = "def f(*) = #{body}"
