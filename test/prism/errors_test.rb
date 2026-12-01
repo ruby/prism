@@ -485,6 +485,16 @@ module Prism
       end
     end
 
+    def test_singleton_method_receiver_with_rescue_or_ensure
+      ["rescue", "ensure"].each do |clause|
+        source = "def (begin 1; #{clause}; end).m; end"
+        assert_predicate Prism.parse(source), :success?, source
+      end
+
+      assert_equal [:singleton_for_literals], Prism.parse("def (begin 1; end).m; end").errors.map(&:type)
+      assert_equal [:begin_lonely_else, :singleton_for_literals], Prism.parse("def (begin 1; else; end).m; end").errors.map(&:type)
+    end
+
     def test_shorthand_hash_labels_resolve_block_parameters
       assert_equal [:it_not_allowed_ordinary], Prism.parse("proc { |x| {it:} }", version: "3.4").errors.map(&:type)
       assert_equal [:it_not_allowed_numbered], Prism.parse("proc { _1; {it:} }", version: "3.4").errors.map(&:type)
