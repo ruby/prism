@@ -323,7 +323,7 @@ jobs:
     - name: Run Ruby tests with the address sanitizer
       run: bundle exec rake test:asan
 
-  ubsan:
+  ubsan-x86-64:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
@@ -334,6 +334,16 @@ jobs:
         bundler-cache: true
     - name: Run Ruby tests with the undefined behavior sanitizer
       run: bundle exec rake test:ubsan
+
+  ubsan-armv7:
+    runs-on: ubuntu-24.04-arm
+    steps:
+    - uses: actions/checkout@v7
+    - name: Run Ruby tests with the undefined behavior sanitizer on 32-bit ARM
+      run: |
+        docker run --rm --platform linux/arm/v7 -v "$PWD:/work" -w /work \
+          -e BUNDLE_GEMFILE=/work/gemfiles/4.0/Gemfile ruby:4.0 \
+          sh -ec 'bundle install && bundle exec rake test:ubsan'
 
   gcc-analyzer:
     runs-on: ubuntu-latest
