@@ -14834,6 +14834,7 @@ parse_parameters(
 
                 switch (parser->current.type) {
                     case PM_TOKEN_COMMA:
+                    case PM_TOKEN_NEWLINE:
                     case PM_TOKEN_PARENTHESIS_RIGHT:
                     case PM_TOKEN_PIPE: {
                         context_pop(parser);
@@ -14846,8 +14847,7 @@ parse_parameters(
                         pm_parameters_keywords_append(parser, &params, param);
                         break;
                     }
-                    case PM_TOKEN_SEMICOLON:
-                    case PM_TOKEN_NEWLINE: {
+                    case PM_TOKEN_SEMICOLON: {
                         context_pop(parser);
 
                         if (uses_parentheses) {
