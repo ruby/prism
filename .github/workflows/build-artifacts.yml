@@ -8,6 +8,12 @@ on:
   release:
     types: [created]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      version_tag:
+        description: "Version tag to package"
+        required: true
+        type: string
 
 jobs:
   build:
@@ -15,6 +21,9 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
+      with:
+        ref: ${{ inputs.version_tag || github.ref }}
+        persist-credentials: false
 
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
@@ -22,7 +31,7 @@ jobs:
         ruby-version: ruby
         bundler-cache: true
 
-    - name: Build library
+    - name: Generate templates
       run: bundle exec rake templates
 
     - name: Package libprism source
@@ -31,7 +40,17 @@ jobs:
         cp -r src build/libprism-src/src
         cp -r include build/libprism-src/include
         cp Makefile build/libprism-src/Makefile
-        tar -czf build/libprism-src.tar.gz -C build libprism-src
+        # Keep the tarball checksum stable when a release is rebuilt.
+        tar --sort=name --mtime="@$(git log -1 --format=%ct)" --owner=0 --group=0 --numeric-owner \
+          -czf build/libprism-src.tar.gz -C build libprism-src
+
+    - uses: actions/upload-artifact@v7
+      if: inputs.version_tag
+      with:
+        name: release-${{ inputs.version_tag }}-libprism-src
+        path: build/libprism-src.tar.gz
+        if-no-files-found: error
+        retention-days: 1
 
     - name: Upload to release
       if: github.event_name == 'release'
