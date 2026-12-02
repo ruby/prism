@@ -79,8 +79,9 @@ git push
 The [`publish-gem.yml`](../.github/workflows/publish-gem.yml) workflow handles publishing. It triggers either on a `v*` tag push or via manual `workflow_dispatch`. In both cases it:
 
 - Builds the source gem and all native gems (calling the reusable [`build-gems.yml`](../.github/workflows/build-gems.yml) workflow with `--release`).
+- Generates the C sources and headers, then packages `src/`, `include/`, and the Makefile as `libprism-src.tar.gz`.
 - Pushes every gem to RubyGems.org using OIDC trusted publishing (no API key required).
-- Creates (or updates) a GitHub release for the tag, attaches the `.gem` files and a `CHECKSUMS.txt`, and auto-generates release notes.
+- Creates (or updates) a GitHub release for the tag, attaches the gems, source tarball, and their SHA-256 checksums in `CHECKSUMS.txt`, and auto-generates release notes.
 
 The `push` job is gated on `github.repository == 'ruby/prism'` and runs in the `rubygems.org` GitHub environment, which is the trust anchor for OIDC publishing to RubyGems.org. Pushes that already exist on RubyGems.org are reported as warnings rather than failing the run, so re-runs after a partial failure are safe.
 

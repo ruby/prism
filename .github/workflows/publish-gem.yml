@@ -18,23 +18,28 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  build_gems:
     uses: ./.github/workflows/build-gems.yml
     with:
       release: true
       artifact_prefix: "release-${{ inputs.version_tag || github.ref_name }}-"
       ref: ${{ inputs.version_tag || github.ref }}
 
+  build_libprism:
+    uses: ./.github/workflows/build-artifacts.yml
+    with:
+      version_tag: ${{ inputs.version_tag || github.ref_name }}
+
   push:
     name: "Push gems and create GitHub release"
-    needs: build
+    needs: [build_gems, build_libprism]
     if: github.repository == 'ruby/prism'
     runs-on: ubuntu-latest
     environment:
       name: rubygems.org
       url: https://rubygems.org/gems/prism
     permissions:
-      contents: write # create/update GitHub releases and upload .gem assets
+      contents: write # create/update GitHub releases and upload assets
       id-token: write # OIDC token for rubygems.org trusted publishing
     steps:
       - name: Harden Runner
@@ -60,9 +65,10 @@ jobs:
           merge-multiple: true
 
       - name: Print and record checksums
+        shell: bash
         run: |
           cd gems
-          sha256sum ./*.gem | tee CHECKSUMS.txt
+          sha256sum ./*.gem ./libprism-src.tar.gz | tee CHECKSUMS.txt
 
       - uses: rubygems/configure-rubygems-credentials@v2.2.0
 
@@ -80,8 +86,9 @@ jobs:
           TAG: ${{ inputs.version_tag || github.ref_name }}
           REPO: ${{ github.repository }}
         run: |
+          assets=(gems/*.gem gems/libprism-src.tar.gz gems/CHECKSUMS.txt)
           if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1 ; then
-            gh release upload "$TAG" --repo "$REPO" --clobber gems/*.gem gems/CHECKSUMS.txt
+            gh release upload "$TAG" --repo "$REPO" --clobber "${assets[@]}"
           else
-            gh release create "$TAG" --repo "$REPO" --title "$TAG" --generate-notes gems/*.gem gems/CHECKSUMS.txt
+            gh release create "$TAG" --repo "$REPO" --title "$TAG" --generate-notes "${assets[@]}"
           fi
