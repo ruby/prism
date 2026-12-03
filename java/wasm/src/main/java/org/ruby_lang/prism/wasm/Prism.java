@@ -1,5 +1,6 @@
 package org.ruby_lang.prism.wasm;
 
+import run.endive.runtime.ByteArrayMemory;
 import run.endive.runtime.ImportValues;
 import run.endive.runtime.Instance;
 import run.endive.wasi.WasiOptions;
@@ -20,7 +21,12 @@ public class Prism implements AutoCloseable {
 
     public Prism(WasiOptions wasiOpts) {
         wasi = WasiPreview1.builder().withOptions(wasiOpts).build();
-        instance = PrismParser.builder()
+        Instance.Builder builder = PrismParser.builder();
+        // Redline brings its own native memory; the bytecode fallback is faster on a byte[]
+        if (PrismParser.nativeProvider().isEmpty()) {
+            builder.withMemoryFactory(ByteArrayMemory::new);
+        }
+        instance = builder
             .withImportValues(ImportValues.builder().addFunction(wasi.toHostFunctions()).build())
             .build();
         exports = new Prism_ModuleExports(instance);
