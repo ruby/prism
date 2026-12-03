@@ -2681,7 +2681,7 @@
             │                   ├── flags: ∅
             │                   ├── key:
             │                   │   @ InterpolatedSymbolNode (location: (156,5)-(156,16))
-            │                   │   ├── flags: ∅
+            │                   │   ├── flags: contains_interpolation
             │                   │   ├── opening_loc: (156,5)-(156,6) = "\""
             │                   │   ├── parts: (length: 2)
             │                   │   │   ├── @ StringNode (location: (156,6)-(156,7))

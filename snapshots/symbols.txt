@@ -12,7 +12,7 @@
         │   ├── closing_loc: (1,5)-(1,6) = "'"
         │   └── unescaped: "abc"
         ├── @ InterpolatedSymbolNode (location: (3,0)-(3,9))
-        │   ├── flags: newline
+        │   ├── flags: newline, contains_interpolation
         │   ├── opening_loc: (3,0)-(3,2) = ":\""
         │   ├── parts: (length: 1)
         │   │   └── @ EmbeddedStatementsNode (location: (3,2)-(3,8))
@@ -36,7 +36,7 @@
         │   │       └── closing_loc: (3,7)-(3,8) = "}"
         │   └── closing_loc: (3,8)-(3,9) = "\""
         ├── @ InterpolatedSymbolNode (location: (5,0)-(5,10))
-        │   ├── flags: newline
+        │   ├── flags: newline, contains_interpolation
         │   ├── opening_loc: (5,0)-(5,2) = ":\""
         │   ├── parts: (length: 2)
         │   │   ├── @ StringNode (location: (5,2)-(5,5))
@@ -64,7 +64,7 @@
         │   ├── closing_loc: (10,0)-(10,1) = "\""
         │   └── unescaped: "\nfoob\nar\n"
         ├── @ InterpolatedSymbolNode (location: (12,0)-(16,1))
-        │   ├── flags: newline
+        │   ├── flags: newline, contains_interpolation
         │   ├── opening_loc: (12,0)-(12,2) = ":\""
         │   ├── parts: (length: 3)
         │   │   ├── @ StringNode (location: (12,2)-(15,0))
@@ -269,7 +269,7 @@
         │   │   │   ├── closing_loc: ∅
         │   │   │   └── unescaped: "a"
         │   │   ├── @ InterpolatedSymbolNode (location: (50,5)-(50,10))
-        │   │   │   ├── flags: ∅
+        │   │   │   ├── flags: contains_interpolation
         │   │   │   ├── opening_loc: ∅
         │   │   │   ├── parts: (length: 2)
         │   │   │   │   ├── @ StringNode (location: (50,5)-(50,6))
@@ -291,7 +291,7 @@
         │   │   │   │       └── closing_loc: (50,9)-(50,10) = "}"
         │   │   │   └── closing_loc: ∅
         │   │   ├── @ InterpolatedSymbolNode (location: (50,11)-(50,16))
-        │   │   │   ├── flags: ∅
+        │   │   │   ├── flags: contains_interpolation
         │   │   │   ├── opening_loc: ∅
         │   │   │   ├── parts: (length: 2)
         │   │   │   │   ├── @ EmbeddedStatementsNode (location: (50,11)-(50,15))
@@ -313,7 +313,7 @@
         │   │   │   │       └── unescaped: "c"
         │   │   │   └── closing_loc: ∅
         │   │   └── @ InterpolatedSymbolNode (location: (50,17)-(50,23))
-        │   │       ├── flags: ∅
+        │   │       ├── flags: contains_interpolation
         │   │       ├── opening_loc: ∅
         │   │       ├── parts: (length: 3)
         │   │       │   ├── @ StringNode (location: (50,17)-(50,18))

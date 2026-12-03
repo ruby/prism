@@ -18,7 +18,7 @@
         │   ├── closing_loc: (27,0)-(27,1) = "}"
         │   └── unescaped: "\n  \\n\n  \\n\n  exit\n  \\\\n\n  \\n\\n\\n\\n\n  argh\n  \\\\\n  \\\\  foo\\nbar\n  \\f\n  ok\n"
         └── @ InterpolatedRegularExpressionNode (location: (29,0)-(41,1))
-            ├── flags: newline
+            ├── flags: newline, contains_interpolation
             ├── opening_loc: (29,0)-(29,3) = "%r{"
             ├── parts: (length: 9)
             │   ├── @ StringNode (location: (29,3)-(30,2))

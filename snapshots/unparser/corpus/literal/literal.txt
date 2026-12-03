@@ -395,7 +395,7 @@
         │       ├── numerator: 1
         │       └── denominator: 1
         ├── @ InterpolatedStringNode (location: (28,0)-(28,11))
-        │   ├── flags: newline
+        │   ├── flags: newline, literal_content
         │   ├── opening_loc: ∅
         │   ├── parts: (length: 2)
         │   │   ├── @ StringNode (location: (28,0)-(28,5))
@@ -636,7 +636,7 @@
         │   ├── closing_loc: (50,27)-(50,28) = "/"
         │   └── unescaped: "[^-+',./:@[:alnum:]\\[\\]]+"
         ├── @ InterpolatedRegularExpressionNode (location: (51,0)-(51,12))
-        │   ├── flags: newline
+        │   ├── flags: newline, contains_interpolation
         │   ├── opening_loc: (51,0)-(51,1) = "/"
         │   ├── parts: (length: 2)
         │   │   ├── @ StringNode (location: (51,1)-(51,4))
@@ -658,7 +658,7 @@
         │   │       └── closing_loc: (51,10)-(51,11) = "}"
         │   └── closing_loc: (51,11)-(51,12) = "/"
         ├── @ InterpolatedRegularExpressionNode (location: (52,0)-(52,15))
-        │   ├── flags: newline, ignore_case, extended, multi_line
+        │   ├── flags: newline, ignore_case, extended, multi_line, contains_interpolation
         │   ├── opening_loc: (52,0)-(52,1) = "/"
         │   ├── parts: (length: 2)
         │   │   ├── @ StringNode (location: (52,1)-(52,4))
@@ -680,11 +680,11 @@
         │   │       └── closing_loc: (52,10)-(52,11) = "}"
         │   └── closing_loc: (52,11)-(52,15) = "/imx"
         ├── @ InterpolatedRegularExpressionNode (location: (53,0)-(53,13))
-        │   ├── flags: newline, static_literal
+        │   ├── flags: newline, static_literal, contains_interpolation
         │   ├── opening_loc: (53,0)-(53,1) = "/"
         │   ├── parts: (length: 1)
         │   │   └── @ EmbeddedStatementsNode (location: (53,1)-(53,12))
-        │   │       ├── flags: ∅
+        │   │       ├── flags: literal_content
         │   │       ├── opening_loc: (53,1)-(53,3) = "\#{"
         │   │       ├── statements:
         │   │       │   @ StatementsNode (location: (53,3)-(53,11))
@@ -723,7 +723,7 @@
         │   ├── closing_loc: (57,5)-(57,7) = "/x"
         │   └── unescaped: "//"
         ├── @ InterpolatedSymbolNode (location: (58,0)-(58,15))
-        │   ├── flags: newline
+        │   ├── flags: newline, contains_interpolation
         │   ├── opening_loc: (58,0)-(58,2) = ":\""
         │   ├── parts: (length: 3)
         │   │   ├── @ StringNode (location: (58,2)-(58,5))
@@ -759,11 +759,11 @@
         │   │       └── unescaped: "baz"
         │   └── closing_loc: (58,14)-(58,15) = "\""
         ├── @ InterpolatedSymbolNode (location: (59,0)-(59,11))
-        │   ├── flags: newline, static_literal
+        │   ├── flags: newline, static_literal, contains_interpolation
         │   ├── opening_loc: (59,0)-(59,2) = ":\""
         │   ├── parts: (length: 1)
         │   │   └── @ EmbeddedStatementsNode (location: (59,2)-(59,10))
-        │   │       ├── flags: ∅
+        │   │       ├── flags: literal_content
         │   │       ├── opening_loc: (59,2)-(59,4) = "\#{"
         │   │       ├── statements:
         │   │       │   @ StatementsNode (location: (59,4)-(59,9))
