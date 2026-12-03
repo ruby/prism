@@ -406,24 +406,20 @@ namespace :typecheck do
 
     File.write("sorbet/config", <<~CONFIG)
       --dir=.
-      --ignore=tmp/
-      --ignore=vendor/
-      --ignore=ext/
-      --ignore=test/
-      --ignore=rakelib/
-      --ignore=Rakefile
-      --ignore=top-100-gems/
-      #{Dir.glob("*.rb").map { |f| "--ignore=/#{f}" }.join("\n")}
+      --ignore=/tmp/
+      --ignore=/vendor/
+      --ignore=/top-100-gems/
+      --ignore=/test.rb
+      --ignore=/test/
+      # The extension build script uses mkmf's top-level DSL.
+      --ignore=/ext/prism/extconf.rb
       # Treat all files as "typed: true" by default
       --typed=true
-      # Use the typed-override file to revert some files to "typed: false"
       --typed-override=sorbet/typed_overrides.yml
       # We want to permit initializing a class by constant assignment
       --suppress-error-code=4022
       # We want to permit redefining the existing method as a method alias
       --suppress-error-code=5037
-      # We want to permit changing the type of a variable in a loop
-      --suppress-error-code=7001
     CONFIG
 
     with_gemfile do
