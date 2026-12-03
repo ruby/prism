@@ -15,7 +15,7 @@
             │   │   ├── closing_loc: ∅
             │   │   └── unescaped: "a"
             │   ├── @ InterpolatedSymbolNode (location: (1,5)-(1,12))
-            │   │   ├── flags: ∅
+            │   │   ├── flags: contains_interpolation
             │   │   ├── opening_loc: ∅
             │   │   ├── parts: (length: 2)
             │   │   │   ├── @ StringNode (location: (1,5)-(1,6))

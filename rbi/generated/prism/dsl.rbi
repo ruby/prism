@@ -681,6 +681,10 @@ module Prism
     sig { params(name: Symbol).returns(Integer) }
     def call_node_flag(name); end
 
+    # Retrieve the value of one of the EmbeddedStatementsNodeFlags flags.
+    sig { params(name: Symbol).returns(Integer) }
+    def embedded_statements_node_flag(name); end
+
     # Retrieve the value of one of the EncodingFlags flags.
     sig { params(name: Symbol).returns(Integer) }
     def encoding_flag(name); end
@@ -692,6 +696,14 @@ module Prism
     # Retrieve the value of one of the InterpolatedStringNodeFlags flags.
     sig { params(name: Symbol).returns(Integer) }
     def interpolated_string_node_flag(name); end
+
+    # Retrieve the value of one of the InterpolatedSymbolNodeFlags flags.
+    sig { params(name: Symbol).returns(Integer) }
+    def interpolated_symbol_node_flag(name); end
+
+    # Retrieve the value of one of the InterpolatedXStringNodeFlags flags.
+    sig { params(name: Symbol).returns(Integer) }
+    def interpolated_x_string_node_flag(name); end
 
     # Retrieve the value of one of the KeywordHashNodeFlags flags.
     sig { params(name: Symbol).returns(Integer) }

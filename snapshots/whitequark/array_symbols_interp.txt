@@ -15,7 +15,7 @@
         │   │   │   ├── closing_loc: ∅
         │   │   │   └── unescaped: "foo"
         │   │   └── @ InterpolatedSymbolNode (location: (1,7)-(1,13))
-        │   │       ├── flags: ∅
+        │   │       ├── flags: contains_interpolation
         │   │       ├── opening_loc: ∅
         │   │       ├── parts: (length: 1)
         │   │       │   └── @ EmbeddedStatementsNode (location: (1,7)-(1,13))
@@ -44,7 +44,7 @@
             ├── flags: newline
             ├── elements: (length: 1)
             │   └── @ InterpolatedSymbolNode (location: (3,3)-(3,12))
-            │       ├── flags: ∅
+            │       ├── flags: contains_interpolation
             │       ├── opening_loc: ∅
             │       ├── parts: (length: 2)
             │       │   ├── @ StringNode (location: (3,3)-(3,6))

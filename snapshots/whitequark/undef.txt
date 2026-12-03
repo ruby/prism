@@ -21,7 +21,7 @@
             │   │   ├── closing_loc: ∅
             │   │   └── unescaped: "bar"
             │   └── @ InterpolatedSymbolNode (location: (1,17)-(1,27))
-            │       ├── flags: ∅
+            │       ├── flags: contains_interpolation
             │       ├── opening_loc: (1,17)-(1,19) = ":\""
             │       ├── parts: (length: 2)
             │       │   ├── @ StringNode (location: (1,19)-(1,22))

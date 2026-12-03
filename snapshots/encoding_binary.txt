@@ -18,11 +18,11 @@
         │   ├── closing_loc: (5,6)-(5,7) = "\""
         │   └── unescaped: "\xCD"
         ├── @ InterpolatedRegularExpressionNode (location: (7,0)-(7,11))
-        │   ├── flags: newline, static_literal
+        │   ├── flags: newline, static_literal, contains_interpolation
         │   ├── opening_loc: (7,0)-(7,1) = "/"
         │   ├── parts: (length: 1)
         │   │   └── @ EmbeddedStatementsNode (location: (7,1)-(7,10))
-        │   │       ├── flags: ∅
+        │   │       ├── flags: literal_content
         │   │       ├── opening_loc: (7,1)-(7,3) = "\#{"
         │   │       ├── statements:
         │   │       │   @ StatementsNode (location: (7,3)-(7,9))

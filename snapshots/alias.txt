@@ -60,7 +60,7 @@
         │   ├── flags: newline
         │   ├── new_name:
         │   │   @ InterpolatedSymbolNode (location: (7,6)-(7,16))
-        │   │   ├── flags: ∅
+        │   │   ├── flags: contains_interpolation
         │   │   ├── opening_loc: (7,6)-(7,8) = ":\""
         │   │   ├── parts: (length: 2)
         │   │   │   ├── @ StringNode (location: (7,8)-(7,11))

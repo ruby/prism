@@ -555,6 +555,11 @@ module Prism
     sig { params(node: ::T.any(CallAndWriteNode, CallNode, CallOperatorWriteNode, CallOrWriteNode, CallTargetNode, IndexAndWriteNode, IndexOperatorWriteNode, IndexOrWriteNode, IndexTargetNode)).returns(String) }
     private def call_node_flags_inspect(node); end
 
+    # Inspect a node that has embedded_statements_node_flags flags to display the flags as a
+    # comma-separated list.
+    sig { params(node: EmbeddedStatementsNode).returns(String) }
+    private def embedded_statements_node_flags_inspect(node); end
+
     # Inspect a node that has encoding_flags flags to display the flags as a
     # comma-separated list.
     sig { params(node: XStringNode).returns(String) }
@@ -569,6 +574,16 @@ module Prism
     # comma-separated list.
     sig { params(node: InterpolatedStringNode).returns(String) }
     private def interpolated_string_node_flags_inspect(node); end
+
+    # Inspect a node that has interpolated_symbol_node_flags flags to display the flags as a
+    # comma-separated list.
+    sig { params(node: InterpolatedSymbolNode).returns(String) }
+    private def interpolated_symbol_node_flags_inspect(node); end
+
+    # Inspect a node that has interpolated_x_string_node_flags flags to display the flags as a
+    # comma-separated list.
+    sig { params(node: InterpolatedXStringNode).returns(String) }
+    private def interpolated_x_string_node_flags_inspect(node); end
 
     # Inspect a node that has keyword_hash_node_flags flags to display the flags as a
     # comma-separated list.

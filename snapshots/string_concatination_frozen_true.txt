@@ -6,7 +6,7 @@
     ├── flags: ∅
     └── body: (length: 2)
         ├── @ InterpolatedStringNode (location: (3,0)-(3,11))
-        │   ├── flags: newline, static_literal, frozen
+        │   ├── flags: newline, static_literal, frozen, literal_content
         │   ├── opening_loc: ∅
         │   ├── parts: (length: 2)
         │   │   ├── @ StringNode (location: (3,0)-(3,5))

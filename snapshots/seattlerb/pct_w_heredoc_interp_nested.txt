@@ -19,7 +19,7 @@
             │   │   ├── opening_loc: ∅
             │   │   ├── parts: (length: 1)
             │   │   │   └── @ EmbeddedStatementsNode (location: (1,6)-(1,12))
-            │   │   │       ├── flags: ∅
+            │   │   │       ├── flags: literal_content
             │   │   │       ├── opening_loc: (1,6)-(1,8) = "\#{"
             │   │   │       ├── statements:
             │   │   │       │   @ StatementsNode (location: (1,8)-(1,11))

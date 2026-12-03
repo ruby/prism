@@ -159,7 +159,20 @@ module Prism
     # : () -> bool
     def newline?: () -> bool
 
-    # Returns true if the node has the static literal flag set.
+    # Returns whether the parser identified a static literal. The node type
+    # determines what the parser knows at parse time.
+    #
+    # * For an integer such as `1`, the value itself is known.
+    # * For an array or hash, the entries can be precomputed. Each evaluation
+    #   still creates a fresh container. For example, `[1]` has the flag and
+    #   `[[1]]` does not, because the inner array must also be fresh.
+    # * A range has the flag when both endpoints are integers, nil, or omitted.
+    #   A range used as an array element or hash entry keeps the container's
+    #   flag clear.
+    # * For an interpolated string, symbol, or regexp, the flag describes the
+    #   contents. For example, `:"a#{"b"}"` has the flag because its text is
+    #   known. Ruby interns the symbol at evaluation time, so the enclosing
+    #   array in `[:"a#{"b"}"]` has the flag clear.
     #
     # : () -> bool
     def static_literal?: () -> bool
@@ -936,6 +949,9 @@ module Prism
   end
 
   # Represents an array literal. This can be a regular array using brackets or a special array using % like %w or %i.
+  #
+  # When `static_literal?` is set, each evaluation can shallow-copy an array
+  # of precomputed elements.
   #
   # ```rb
   # [1, 2, 3]
@@ -7566,9 +7582,13 @@ module Prism
   # ```rb
   # "foo #{bar}"
   #      ^^^^^^
+  #
   # ```
   #
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ImZvbyAje2Jhcn0iCg)
+  # The `literal_content?` flag is set on `#{begin "a" end}`, which folds
+  # into the enclosing literal. A leading semicolon in `#{; "a"}` keeps
+  # the interpolation as a runtime expression.
   class EmbeddedStatementsNode < Node
     @closing_loc: Location
 
@@ -7628,6 +7648,12 @@ module Prism
 
     # : () -> String
     def inspect: () -> String
+
+    # :category: Flags
+    # the interpolation contributes literal string content to the enclosing literal
+    #
+    # : () -> bool
+    def literal_content?: () -> bool
 
     # :category: Locations
     # :call-seq:
@@ -9688,6 +9714,10 @@ module Prism
   end
 
   # Represents a hash literal.
+  #
+  # When `static_literal?` is set, each evaluation can shallow-copy a hash
+  # of precomputed keys and values. Ruby freezes literal string keys, so
+  # `{"a" "b" => 1}` has the flag even when string literals are mutable.
   #
   # ```rb
   # { a => b }
@@ -12499,6 +12529,12 @@ module Prism
     # : () -> bool
     def forced_us_ascii_encoding?: () -> bool
 
+    # :category: Flags
+    # the regexp contains an embedded expression or variable
+    #
+    # : () -> bool
+    def contains_interpolation?: () -> bool
+
     # :category: Locations
     # :call-seq:
     #   opening_loc -> Location
@@ -12693,6 +12729,12 @@ module Prism
     # : () -> bool
     def forced_us_ascii_encoding?: () -> bool
 
+    # :category: Flags
+    # the regexp contains an embedded expression or variable
+    #
+    # : () -> bool
+    def contains_interpolation?: () -> bool
+
     # :category: Locations
     # :call-seq:
     #   opening_loc -> Location
@@ -12758,9 +12800,13 @@ module Prism
   # ```rb
   # "foo #{bar} baz"
   # ^^^^^^^^^^^^^^^^
+  #
   # ```
   #
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ImZvbyAje2Jhcn0gYmF6Igo)
+  # Adjacent literals such as `"a" "b"` have `literal_content?` set. In
+  # `"a#{"b"}"`, only the interpolation has the flag. Dedenting a squiggly
+  # heredoc can fold such an interpolation into the surrounding literal.
   class InterpolatedStringNode < Node
     @closing_loc: Location?
 
@@ -12832,6 +12878,12 @@ module Prism
     #
     # : () -> bool
     def mutable?: () -> bool
+
+    # :category: Flags
+    # Ruby treats the entire string as a single string literal
+    #
+    # : () -> bool
+    def literal_content?: () -> bool
 
     # :category: Locations
     # :call-seq:
@@ -12961,6 +13013,12 @@ module Prism
     # : () -> String
     def inspect: () -> String
 
+    # :category: Flags
+    # the symbol contains an embedded expression or variable
+    #
+    # : () -> bool
+    def contains_interpolation?: () -> bool
+
     # :category: Locations
     # :call-seq:
     #   opening_loc -> Location | nil
@@ -13026,9 +13084,12 @@ module Prism
   # ```rb
   # `foo #{bar} baz`
   # ^^^^^^^^^^^^^^^^
+  #
   # ```
   #
   # [Explore code sample](https://ruby.github.io/prism/playground.html#YGZvbyAje2Jhcn0gYmF6YAo)
+  # The `literal_content?` flag describes the command text passed to
+  # backtick. The backtick call itself is evaluated at runtime.
   class InterpolatedXStringNode < Node
     @closing_loc: Location
 
@@ -13088,6 +13149,12 @@ module Prism
 
     # : () -> String
     def inspect: () -> String
+
+    # :category: Flags
+    # Ruby treats the command text passed to backtick as a single string literal
+    #
+    # : () -> bool
+    def literal_content?: () -> bool
 
     # :category: Locations
     # :call-seq:
@@ -13346,7 +13413,7 @@ module Prism
     def inspect: () -> String
 
     # :category: Flags
-    # a keyword hash which only has `AssocNode` elements all with symbol keys, which means the elements can be treated as keyword arguments
+    # all entries are associations with literal symbol keys, including symbol text split by a heredoc
     #
     # : () -> bool
     def symbol_keys?: () -> bool
@@ -14612,6 +14679,12 @@ module Prism
     #
     # : () -> bool
     def forced_us_ascii_encoding?: () -> bool
+
+    # :category: Flags
+    # the regexp contains an embedded expression or variable
+    #
+    # : () -> bool
+    def contains_interpolation?: () -> bool
 
     # :category: Locations
     # :call-seq:
@@ -18105,6 +18178,12 @@ module Prism
     # : () -> bool
     def forced_us_ascii_encoding?: () -> bool
 
+    # :category: Flags
+    # the regexp contains an embedded expression or variable
+    #
+    # : () -> bool
+    def contains_interpolation?: () -> bool
+
     # :category: Locations
     # :call-seq:
     #   opening_loc -> Location
@@ -21493,6 +21572,12 @@ module Prism
     IGNORE_VISIBILITY: untyped
   end
 
+  # Flags for embedded statements nodes.
+  module EmbeddedStatementsNodeFlags
+    # the interpolation contributes literal string content to the enclosing literal
+    LITERAL_CONTENT: untyped
+  end
+
   # Flags for nodes that have unescaped content.
   module EncodingFlags
     # internal bytes forced the encoding to UTF-8
@@ -21517,18 +21602,33 @@ module Prism
     HEXADECIMAL: untyped
   end
 
-  # Flags for interpolated string nodes that indicated mutability if they are also marked as literals.
+  # Flags for interpolated string nodes.
   module InterpolatedStringNodeFlags
     # frozen by virtue of a `frozen_string_literal: true` comment or `--enable-frozen-string-literal`; only for adjacent string literals like `'a' 'b'`
     FROZEN: untyped
 
     # mutable by virtue of a `frozen_string_literal: false` comment or `--disable-frozen-string-literal`; only for adjacent string literals like `'a' 'b'`
     MUTABLE: untyped
+
+    # Ruby treats the entire string as a single string literal
+    LITERAL_CONTENT: untyped
+  end
+
+  # Flags for interpolated symbol nodes.
+  module InterpolatedSymbolNodeFlags
+    # the symbol contains an embedded expression or variable
+    CONTAINS_INTERPOLATION: untyped
+  end
+
+  # Flags for interpolated xstring nodes.
+  module InterpolatedXStringNodeFlags
+    # Ruby treats the command text passed to backtick as a single string literal
+    LITERAL_CONTENT: untyped
   end
 
   # Flags for keyword hash nodes.
   module KeywordHashNodeFlags
-    # a keyword hash which only has `AssocNode` elements all with symbol keys, which means the elements can be treated as keyword arguments
+    # all entries are associations with literal symbol keys, including symbol text split by a heredoc
     SYMBOL_KEYS: untyped
   end
 
@@ -21590,6 +21690,9 @@ module Prism
 
     # internal bytes forced the encoding to US-ASCII
     FORCED_US_ASCII_ENCODING: untyped
+
+    # the regexp contains an embedded expression or variable
+    CONTAINS_INTERPOLATION: untyped
   end
 
   # Flags for shareable constant nodes.
@@ -21646,8 +21749,7 @@ module Prism
     # through tracepoint when compiled.
     NEWLINE: ::Integer
 
-    # A flag to indicate that the value that the node represents is a value that
-    # can be determined at parse-time.
+    # Marks a static literal according to its node type. See Node#static_literal?.
     STATIC_LITERAL: ::Integer
   end
 end

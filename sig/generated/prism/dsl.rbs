@@ -838,6 +838,11 @@ module Prism
     # : (Symbol name) -> Integer
     def call_node_flag: (Symbol name) -> Integer
 
+    # Retrieve the value of one of the EmbeddedStatementsNodeFlags flags.
+    #
+    # : (Symbol name) -> Integer
+    def embedded_statements_node_flag: (Symbol name) -> Integer
+
     # Retrieve the value of one of the EncodingFlags flags.
     #
     # : (Symbol name) -> Integer
@@ -852,6 +857,16 @@ module Prism
     #
     # : (Symbol name) -> Integer
     def interpolated_string_node_flag: (Symbol name) -> Integer
+
+    # Retrieve the value of one of the InterpolatedSymbolNodeFlags flags.
+    #
+    # : (Symbol name) -> Integer
+    def interpolated_symbol_node_flag: (Symbol name) -> Integer
+
+    # Retrieve the value of one of the InterpolatedXStringNodeFlags flags.
+    #
+    # : (Symbol name) -> Integer
+    def interpolated_x_string_node_flag: (Symbol name) -> Integer
 
     # Retrieve the value of one of the KeywordHashNodeFlags flags.
     #
