@@ -124,11 +124,11 @@ module Prism
     attr_reader :flags
 
     # Returns true if the node has the newline flag set.
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def newline?; end
 
     # Returns true if the node has the static literal flag set.
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def static_literal?; end
 
     # Similar to inspect, but respects the current level of indentation given by
@@ -154,10 +154,10 @@ module Prism
     # particular condition.
     #
     #     node.breadth_first_search { |node| node.node_id == node_id }
-    sig { params(blk: ::T.proc.params(arg0: Node).returns(T::Boolean)).returns(::T.nilable(Node)) }
+    sig { params(blk: ::T.proc.params(arg0: Node).returns(::T::Boolean)).returns(::T.nilable(Node)) }
     def breadth_first_search(&blk); end
 
-    sig { params(blk: ::T.proc.params(arg0: Node).returns(T::Boolean)).returns(::T.nilable(Node)) }
+    sig { params(blk: ::T.proc.params(arg0: Node).returns(::T::Boolean)).returns(::T.nilable(Node)) }
     def find(&blk); end
 
     # Returns all of the nodes that match the given block when visited in a
@@ -165,10 +165,10 @@ module Prism
     # particular condition.
     #
     #     node.breadth_first_search_all { |node| node.is_a?(Prism::CallNode) }
-    sig { params(blk: ::T.proc.params(arg0: Node).returns(T::Boolean)).returns(T::Array[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).returns(::T::Boolean)).returns(T::Array[Node]) }
     def breadth_first_search_all(&blk); end
 
-    sig { params(blk: ::T.proc.params(arg0: Node).returns(T::Boolean)).returns(T::Array[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).returns(::T::Boolean)).returns(T::Array[Node]) }
     def find_all(&blk); end
 
     # Returns a list of the fields that exist for this node class. Fields
@@ -242,41 +242,41 @@ module Prism
     def initialize(source, node_id, location, flags, new_name, old_name, keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, new_name: ::T.any(GlobalVariableReadNode, BackReferenceReadNode, NumberedReferenceReadNode), old_name: ::T.any(GlobalVariableReadNode, BackReferenceReadNode, NumberedReferenceReadNode), keyword_loc: Location).returns(AliasGlobalVariableNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), new_name: T.unsafe(nil), old_name: T.unsafe(nil), keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Represents the new name of the global variable that can be used after aliasing.
@@ -321,7 +321,7 @@ module Prism
     sig { returns(String) }
     def keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -339,41 +339,41 @@ module Prism
     def initialize(source, node_id, location, flags, new_name, old_name, keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, new_name: ::T.any(SymbolNode, InterpolatedSymbolNode), old_name: ::T.any(SymbolNode, InterpolatedSymbolNode), keyword_loc: Location).returns(AliasMethodNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), new_name: T.unsafe(nil), old_name: T.unsafe(nil), keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Represents the new name of the method that will be aliased.
@@ -430,7 +430,7 @@ module Prism
     sig { returns(String) }
     def keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -448,41 +448,41 @@ module Prism
     def initialize(source, node_id, location, flags, left, right, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, left: Node, right: Node, operator_loc: Location).returns(AlternationPatternNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), left: T.unsafe(nil), right: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Represents the left side of the expression.
@@ -527,7 +527,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -545,41 +545,41 @@ module Prism
     def initialize(source, node_id, location, flags, left, right, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, left: Node, right: Node, operator_loc: Location).returns(AndNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), left: T.unsafe(nil), right: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Represents the left side of the expression. It can be any [non-void expression](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#non-void-expression).
@@ -630,7 +630,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -648,61 +648,61 @@ module Prism
     def initialize(source, node_id, location, flags, arguments); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, arguments: T::Array[Node]).returns(ArgumentsNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), arguments: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # if the arguments contain forwarding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def contains_forwarding?; end
 
     # if the arguments contain keywords
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def contains_keywords?; end
 
     # if the arguments contain a keyword splat
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def contains_keyword_splat?; end
 
     # if the arguments contain a splat
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def contains_splat?; end
 
     # if the arguments contain multiple splats
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def contains_multiple_splats?; end
 
     # The list of arguments, if present. These can be any [non-void expressions](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#non-void-expression).
@@ -716,7 +716,7 @@ module Prism
     sig { returns(T::Array[Node]) }
     def arguments; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -734,45 +734,45 @@ module Prism
     def initialize(source, node_id, location, flags, elements, opening_loc, closing_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, elements: T::Array[Node], opening_loc: ::T.nilable(Location), closing_loc: ::T.nilable(Location)).returns(ArrayNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), elements: T.unsafe(nil), opening_loc: T.unsafe(nil), closing_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # if array contains splat nodes
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def contains_splat?; end
 
     # Represent the list of zero or more [non-void expressions](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#non-void-expression) within the array.
@@ -823,7 +823,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -853,41 +853,41 @@ module Prism
     def initialize(source, node_id, location, flags, constant, requireds, rest, posts, opening_loc, closing_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, constant: ::T.nilable(::T.any(ConstantPathNode, ConstantReadNode)), requireds: T::Array[Node], rest: ::T.nilable(::T.any(ImplicitRestNode, SplatNode)), posts: T::Array[Node], opening_loc: ::T.nilable(Location), closing_loc: ::T.nilable(Location)).returns(ArrayPatternNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), constant: T.unsafe(nil), requireds: T.unsafe(nil), rest: T.unsafe(nil), posts: T.unsafe(nil), opening_loc: T.unsafe(nil), closing_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Represents the optional constant preceding the Array
@@ -980,7 +980,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -998,41 +998,41 @@ module Prism
     def initialize(source, node_id, location, flags, key, value, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, key: Node, value: Node, operator_loc: ::T.nilable(Location)).returns(AssocNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), key: T.unsafe(nil), value: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The key of the association. This can be any [non-void expression](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#non-void-expression).
@@ -1086,7 +1086,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -1104,41 +1104,41 @@ module Prism
     def initialize(source, node_id, location, flags, value, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, value: ::T.nilable(Node), operator_loc: Location).returns(AssocSplatNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), value: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The value to be splatted, if present. Will be missing when keyword rest argument forwarding is used.
@@ -1172,7 +1172,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -1190,41 +1190,41 @@ module Prism
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol).returns(BackReferenceReadNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The name of the back-reference variable, including the leading `$`.
@@ -1239,7 +1239,7 @@ module Prism
     sig { returns(Symbol) }
     def name; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -1259,41 +1259,41 @@ module Prism
     def initialize(source, node_id, location, flags, begin_keyword_loc, statements, rescue_clause, else_clause, ensure_clause, end_keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, begin_keyword_loc: ::T.nilable(Location), statements: ::T.nilable(StatementsNode), rescue_clause: ::T.nilable(RescueNode), else_clause: ::T.nilable(ElseNode), ensure_clause: ::T.nilable(EnsureNode), end_keyword_loc: ::T.nilable(Location)).returns(BeginNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), begin_keyword_loc: T.unsafe(nil), statements: T.unsafe(nil), rescue_clause: T.unsafe(nil), else_clause: T.unsafe(nil), ensure_clause: T.unsafe(nil), end_keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Represents the Location of the `begin` keyword.
@@ -1380,7 +1380,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def end_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -1398,41 +1398,41 @@ module Prism
     def initialize(source, node_id, location, flags, expression, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, expression: ::T.nilable(Node), operator_loc: Location).returns(BlockArgumentNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), expression: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The expression that is being passed as a block argument. This can be any [non-void expression](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#non-void-expression).
@@ -1466,7 +1466,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -1484,45 +1484,45 @@ module Prism
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol).returns(BlockLocalVariableNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # a parameter name that has been repeated in the method signature
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def repeated_parameter?; end
 
     # The name of the block local variable.
@@ -1536,7 +1536,7 @@ module Prism
     sig { returns(Symbol) }
     def name; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -1554,41 +1554,41 @@ module Prism
     def initialize(source, node_id, location, flags, locals, parameters, body, opening_loc, closing_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, locals: T::Array[Symbol], parameters: ::T.nilable(::T.any(BlockParametersNode, NumberedParametersNode, ItParametersNode)), body: ::T.nilable(::T.any(StatementsNode, BeginNode)), opening_loc: Location, closing_loc: Location).returns(BlockNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), locals: T.unsafe(nil), parameters: T.unsafe(nil), body: T.unsafe(nil), opening_loc: T.unsafe(nil), closing_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The local variables declared in the block.
@@ -1668,7 +1668,7 @@ module Prism
     sig { returns(String) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -1687,45 +1687,45 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: ::T.nilable(Symbol), name_loc: ::T.nilable(Location), operator_loc: Location).returns(BlockParameterNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # a parameter name that has been repeated in the method signature
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def repeated_parameter?; end
 
     # The name of the block parameter.
@@ -1777,7 +1777,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -1799,41 +1799,41 @@ module Prism
     def initialize(source, node_id, location, flags, parameters, locals, opening_loc, closing_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, parameters: ::T.nilable(ParametersNode), locals: T::Array[BlockLocalVariableNode], opening_loc: ::T.nilable(Location), closing_loc: ::T.nilable(Location)).returns(BlockParametersNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), parameters: T.unsafe(nil), locals: T.unsafe(nil), opening_loc: T.unsafe(nil), closing_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Represents the parameters of the block.
@@ -1914,7 +1914,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -1932,41 +1932,41 @@ module Prism
     def initialize(source, node_id, location, flags, arguments, keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, arguments: ::T.nilable(ArgumentsNode), keyword_loc: Location).returns(BreakNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), arguments: T.unsafe(nil), keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The arguments to the break statement, if present. These can be any [non-void expressions](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#non-void-expression).
@@ -2000,7 +2000,7 @@ module Prism
     sig { returns(String) }
     def keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -2018,57 +2018,57 @@ module Prism
     def initialize(source, node_id, location, flags, receiver, call_operator_loc, message_loc, read_name, write_name, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(Location), message_loc: ::T.nilable(Location), read_name: Symbol, write_name: Symbol, operator_loc: Location, value: Node).returns(CallAndWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), receiver: T.unsafe(nil), call_operator_loc: T.unsafe(nil), message_loc: T.unsafe(nil), read_name: T.unsafe(nil), write_name: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # &. operator
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def safe_navigation?; end
 
     # a call that could have been a local variable
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def variable_call?; end
 
     # a call that is an attribute write, so the value being written should be returned
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def attribute_write?; end
 
     # a call that ignores method visibility
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ignore_visibility?; end
 
     # The object that the method is being called on. This can be either `nil` or any [non-void expression](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#non-void-expression).
@@ -2175,7 +2175,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -2208,57 +2208,57 @@ module Prism
     def initialize(source, node_id, location, flags, receiver, call_operator_loc, name, message_loc, opening_loc, arguments, closing_loc, equal_loc, block); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(Location), name: Symbol, message_loc: ::T.nilable(Location), opening_loc: ::T.nilable(Location), arguments: ::T.nilable(ArgumentsNode), closing_loc: ::T.nilable(Location), equal_loc: ::T.nilable(Location), block: ::T.nilable(::T.any(BlockNode, BlockArgumentNode))).returns(CallNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), receiver: T.unsafe(nil), call_operator_loc: T.unsafe(nil), name: T.unsafe(nil), message_loc: T.unsafe(nil), opening_loc: T.unsafe(nil), arguments: T.unsafe(nil), closing_loc: T.unsafe(nil), equal_loc: T.unsafe(nil), block: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # &. operator
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def safe_navigation?; end
 
     # a call that could have been a local variable
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def variable_call?; end
 
     # a call that is an attribute write, so the value being written should be returned
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def attribute_write?; end
 
     # a call that ignores method visibility
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ignore_visibility?; end
 
     # The object that the method is being called on. This can be either `nil` or any [non-void expression](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#non-void-expression).
@@ -2417,7 +2417,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def equal; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -2435,57 +2435,57 @@ module Prism
     def initialize(source, node_id, location, flags, receiver, call_operator_loc, message_loc, read_name, write_name, binary_operator, binary_operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(Location), message_loc: ::T.nilable(Location), read_name: Symbol, write_name: Symbol, binary_operator: Symbol, binary_operator_loc: Location, value: Node).returns(CallOperatorWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), receiver: T.unsafe(nil), call_operator_loc: T.unsafe(nil), message_loc: T.unsafe(nil), read_name: T.unsafe(nil), write_name: T.unsafe(nil), binary_operator: T.unsafe(nil), binary_operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # &. operator
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def safe_navigation?; end
 
     # a call that could have been a local variable
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def variable_call?; end
 
     # a call that is an attribute write, so the value being written should be returned
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def attribute_write?; end
 
     # a call that ignores method visibility
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ignore_visibility?; end
 
     # The object that the method is being called on. This can be either `nil` or any [non-void expressions](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#non-void-expression).
@@ -2599,7 +2599,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def message; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -2617,57 +2617,57 @@ module Prism
     def initialize(source, node_id, location, flags, receiver, call_operator_loc, message_loc, read_name, write_name, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(Location), message_loc: ::T.nilable(Location), read_name: Symbol, write_name: Symbol, operator_loc: Location, value: Node).returns(CallOrWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), receiver: T.unsafe(nil), call_operator_loc: T.unsafe(nil), message_loc: T.unsafe(nil), read_name: T.unsafe(nil), write_name: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # &. operator
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def safe_navigation?; end
 
     # a call that could have been a local variable
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def variable_call?; end
 
     # a call that is an attribute write, so the value being written should be returned
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def attribute_write?; end
 
     # a call that ignores method visibility
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ignore_visibility?; end
 
     # The object that the method is being called on. This can be either `nil` or any [non-void expressions](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#non-void-expression).
@@ -2774,7 +2774,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -2800,57 +2800,57 @@ module Prism
     def initialize(source, node_id, location, flags, receiver, call_operator_loc, name, message_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, receiver: Node, call_operator_loc: Location, name: Symbol, message_loc: Location).returns(CallTargetNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), receiver: T.unsafe(nil), call_operator_loc: T.unsafe(nil), name: T.unsafe(nil), message_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # &. operator
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def safe_navigation?; end
 
     # a call that could have been a local variable
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def variable_call?; end
 
     # a call that is an attribute write, so the value being written should be returned
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def attribute_write?; end
 
     # a call that ignores method visibility
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ignore_visibility?; end
 
     # The object that the method is being called on. This can be any [non-void expression](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#non-void-expression).
@@ -2915,7 +2915,7 @@ module Prism
     sig { returns(String) }
     def message; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -2933,41 +2933,41 @@ module Prism
     def initialize(source, node_id, location, flags, value, target, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, value: Node, target: LocalVariableTargetNode, operator_loc: Location).returns(CapturePatternNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), value: T.unsafe(nil), target: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Represents the value to capture.
@@ -3012,7 +3012,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -3032,41 +3032,41 @@ module Prism
     def initialize(source, node_id, location, flags, predicate, conditions, else_clause, case_keyword_loc, end_keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, predicate: ::T.nilable(Node), conditions: T::Array[InNode], else_clause: ::T.nilable(ElseNode), case_keyword_loc: Location, end_keyword_loc: Location).returns(CaseMatchNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), predicate: T.unsafe(nil), conditions: T.unsafe(nil), else_clause: T.unsafe(nil), case_keyword_loc: T.unsafe(nil), end_keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Represents the predicate of the case match. This can be either `nil` or any [non-void expressions](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#non-void-expression).
@@ -3142,7 +3142,7 @@ module Prism
     sig { returns(String) }
     def end_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -3162,41 +3162,41 @@ module Prism
     def initialize(source, node_id, location, flags, predicate, conditions, else_clause, case_keyword_loc, end_keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, predicate: ::T.nilable(Node), conditions: T::Array[WhenNode], else_clause: ::T.nilable(ElseNode), case_keyword_loc: Location, end_keyword_loc: Location).returns(CaseNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), predicate: T.unsafe(nil), conditions: T.unsafe(nil), else_clause: T.unsafe(nil), case_keyword_loc: T.unsafe(nil), end_keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Represents the predicate of the case statement. This can be either `nil` or any [non-void expressions](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#non-void-expression).
@@ -3272,7 +3272,7 @@ module Prism
     sig { returns(String) }
     def end_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -3290,41 +3290,41 @@ module Prism
     def initialize(source, node_id, location, flags, locals, class_keyword_loc, constant_path, inheritance_operator_loc, superclass, body, end_keyword_loc, name); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, locals: T::Array[Symbol], class_keyword_loc: Location, constant_path: ::T.any(ConstantReadNode, ConstantPathNode), inheritance_operator_loc: ::T.nilable(Location), superclass: ::T.nilable(Node), body: ::T.nilable(::T.any(StatementsNode, BeginNode)), end_keyword_loc: Location, name: Symbol).returns(ClassNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), locals: T.unsafe(nil), class_keyword_loc: T.unsafe(nil), constant_path: T.unsafe(nil), inheritance_operator_loc: T.unsafe(nil), superclass: T.unsafe(nil), body: T.unsafe(nil), end_keyword_loc: T.unsafe(nil), name: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `locals` attribute.
@@ -3427,7 +3427,7 @@ module Prism
     sig { returns(String) }
     def end_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -3445,41 +3445,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).returns(ClassVariableAndWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The name of the class variable, which is a `@@` followed by an [identifier](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#identifiers).
@@ -3540,7 +3540,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -3558,41 +3558,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, binary_operator_loc, value, binary_operator); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, binary_operator_loc: Location, value: Node, binary_operator: Symbol).returns(ClassVariableOperatorWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), binary_operator_loc: T.unsafe(nil), value: T.unsafe(nil), binary_operator: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
@@ -3625,7 +3625,7 @@ module Prism
     sig { returns(Symbol) }
     def binary_operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -3643,41 +3643,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).returns(ClassVariableOrWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
@@ -3710,7 +3710,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -3728,41 +3728,41 @@ module Prism
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol).returns(ClassVariableReadNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The name of the class variable, which is a `@@` followed by an [identifier](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#identifiers).
@@ -3777,7 +3777,7 @@ module Prism
     sig { returns(Symbol) }
     def name; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -3795,48 +3795,48 @@ module Prism
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol).returns(ClassVariableTargetNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
     sig { returns(Symbol) }
     def name; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -3854,41 +3854,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, value, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, value: Node, operator_loc: Location).returns(ClassVariableWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), value: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The name of the class variable, which is a `@@` followed by an [identifier](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#identifiers).
@@ -3953,7 +3953,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -3971,41 +3971,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).returns(ConstantAndWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
@@ -4038,7 +4038,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -4056,41 +4056,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, binary_operator_loc, value, binary_operator); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, binary_operator_loc: Location, value: Node, binary_operator: Symbol).returns(ConstantOperatorWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), binary_operator_loc: T.unsafe(nil), value: T.unsafe(nil), binary_operator: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
@@ -4123,7 +4123,7 @@ module Prism
     sig { returns(Symbol) }
     def binary_operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -4141,41 +4141,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).returns(ConstantOrWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
@@ -4208,7 +4208,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -4226,41 +4226,41 @@ module Prism
     def initialize(source, node_id, location, flags, target, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, target: ConstantPathNode, operator_loc: Location, value: Node).returns(ConstantPathAndWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), target: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `target` attribute.
@@ -4284,7 +4284,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -4302,41 +4302,41 @@ module Prism
     def initialize(source, node_id, location, flags, parent, name, delimiter_loc, name_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, parent: ::T.nilable(Node), name: ::T.nilable(Symbol), delimiter_loc: Location, name_loc: Location).returns(ConstantPathNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), parent: T.unsafe(nil), name: T.unsafe(nil), delimiter_loc: T.unsafe(nil), name_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The left-hand node of the path, if present. It can be `nil` or any [non-void expression](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#non-void-expression). It will be `nil` when the constant lookup is at the root of the module tree.
@@ -4400,7 +4400,7 @@ module Prism
     sig { returns(String) }
     def delimiter; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -4418,41 +4418,41 @@ module Prism
     def initialize(source, node_id, location, flags, target, binary_operator_loc, value, binary_operator); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, target: ConstantPathNode, binary_operator_loc: Location, value: Node, binary_operator: Symbol).returns(ConstantPathOperatorWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), target: T.unsafe(nil), binary_operator_loc: T.unsafe(nil), value: T.unsafe(nil), binary_operator: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `target` attribute.
@@ -4476,7 +4476,7 @@ module Prism
     sig { returns(Symbol) }
     def binary_operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -4494,41 +4494,41 @@ module Prism
     def initialize(source, node_id, location, flags, target, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, target: ConstantPathNode, operator_loc: Location, value: Node).returns(ConstantPathOrWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), target: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `target` attribute.
@@ -4552,7 +4552,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -4570,41 +4570,41 @@ module Prism
     def initialize(source, node_id, location, flags, parent, name, delimiter_loc, name_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, parent: ::T.nilable(Node), name: ::T.nilable(Symbol), delimiter_loc: Location, name_loc: Location).returns(ConstantPathTargetNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), parent: T.unsafe(nil), name: T.unsafe(nil), delimiter_loc: T.unsafe(nil), name_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `parent` attribute.
@@ -4637,7 +4637,7 @@ module Prism
     sig { returns(String) }
     def delimiter; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -4658,41 +4658,41 @@ module Prism
     def initialize(source, node_id, location, flags, target, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, target: ConstantPathNode, operator_loc: Location, value: Node).returns(ConstantPathWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), target: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # A node representing the constant path being written to.
@@ -4737,7 +4737,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -4755,41 +4755,41 @@ module Prism
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol).returns(ConstantReadNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The name of the [constant](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#constants).
@@ -4804,7 +4804,7 @@ module Prism
     sig { returns(Symbol) }
     def name; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -4822,48 +4822,48 @@ module Prism
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol).returns(ConstantTargetNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
     sig { returns(Symbol) }
     def name; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -4881,41 +4881,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, value, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, value: Node, operator_loc: Location).returns(ConstantWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), value: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The name of the [constant](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#constants).
@@ -4980,7 +4980,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -4999,41 +4999,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, receiver, parameters, body, locals, def_keyword_loc, operator_loc, lparen_loc, rparen_loc, equal_loc, end_keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, receiver: ::T.nilable(Node), parameters: ::T.nilable(ParametersNode), body: ::T.nilable(::T.any(StatementsNode, BeginNode)), locals: T::Array[Symbol], def_keyword_loc: Location, operator_loc: ::T.nilable(Location), lparen_loc: ::T.nilable(Location), rparen_loc: ::T.nilable(Location), equal_loc: ::T.nilable(Location), end_keyword_loc: ::T.nilable(Location)).returns(DefNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), receiver: T.unsafe(nil), parameters: T.unsafe(nil), body: T.unsafe(nil), locals: T.unsafe(nil), def_keyword_loc: T.unsafe(nil), operator_loc: T.unsafe(nil), lparen_loc: T.unsafe(nil), rparen_loc: T.unsafe(nil), equal_loc: T.unsafe(nil), end_keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
@@ -5143,7 +5143,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def end_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -5161,41 +5161,41 @@ module Prism
     def initialize(source, node_id, location, flags, lparen_loc, value, rparen_loc, keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, lparen_loc: ::T.nilable(Location), value: Node, rparen_loc: ::T.nilable(Location), keyword_loc: Location).returns(DefinedNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), lparen_loc: T.unsafe(nil), value: T.unsafe(nil), rparen_loc: T.unsafe(nil), keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `lparen_loc`.
@@ -5241,7 +5241,7 @@ module Prism
     sig { returns(String) }
     def keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -5259,41 +5259,41 @@ module Prism
     def initialize(source, node_id, location, flags, else_keyword_loc, statements, end_keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, else_keyword_loc: Location, statements: ::T.nilable(StatementsNode), end_keyword_loc: ::T.nilable(Location)).returns(ElseNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), else_keyword_loc: T.unsafe(nil), statements: T.unsafe(nil), end_keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `else_keyword_loc`.
@@ -5326,7 +5326,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def end_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -5344,41 +5344,41 @@ module Prism
     def initialize(source, node_id, location, flags, opening_loc, statements, closing_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, opening_loc: Location, statements: ::T.nilable(StatementsNode), closing_loc: Location).returns(EmbeddedStatementsNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), opening_loc: T.unsafe(nil), statements: T.unsafe(nil), closing_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `opening_loc`.
@@ -5411,7 +5411,7 @@ module Prism
     sig { returns(String) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -5429,41 +5429,41 @@ module Prism
     def initialize(source, node_id, location, flags, operator_loc, variable); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, operator_loc: Location, variable: ::T.any(InstanceVariableReadNode, ClassVariableReadNode, GlobalVariableReadNode, BackReferenceReadNode, NumberedReferenceReadNode)).returns(EmbeddedVariableNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), operator_loc: T.unsafe(nil), variable: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `operator_loc`.
@@ -5483,7 +5483,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -5505,41 +5505,41 @@ module Prism
     def initialize(source, node_id, location, flags, ensure_keyword_loc, statements, end_keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, ensure_keyword_loc: Location, statements: ::T.nilable(StatementsNode), end_keyword_loc: Location).returns(EnsureNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), ensure_keyword_loc: T.unsafe(nil), statements: T.unsafe(nil), end_keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `ensure_keyword_loc`.
@@ -5572,7 +5572,7 @@ module Prism
     sig { returns(String) }
     def end_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -5583,48 +5583,48 @@ module Prism
     def initialize(source, node_id, location, flags, unexpected); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, unexpected: ::T.nilable(Node)).returns(ErrorRecoveryNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), unexpected: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The unexpected node that was found in the tree, if there was one.
     sig { returns(::T.nilable(Node)) }
     def unexpected; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -5642,44 +5642,44 @@ module Prism
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer).returns(FalseNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -5706,41 +5706,41 @@ module Prism
     def initialize(source, node_id, location, flags, constant, left, requireds, right, opening_loc, closing_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, constant: ::T.nilable(::T.any(ConstantPathNode, ConstantReadNode)), left: SplatNode, requireds: T::Array[Node], right: SplatNode, opening_loc: ::T.nilable(Location), closing_loc: ::T.nilable(Location)).returns(FindPatternNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), constant: T.unsafe(nil), left: T.unsafe(nil), requireds: T.unsafe(nil), right: T.unsafe(nil), opening_loc: T.unsafe(nil), closing_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Represents the optional constant preceding the pattern
@@ -5842,7 +5842,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -5860,45 +5860,45 @@ module Prism
     def initialize(source, node_id, location, flags, left, right, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, left: ::T.nilable(Node), right: ::T.nilable(Node), operator_loc: Location).returns(FlipFlopNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), left: T.unsafe(nil), right: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # ... operator
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def exclude_end?; end
 
     # Returns the `left` attribute.
@@ -5922,7 +5922,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -5940,48 +5940,48 @@ module Prism
     def initialize(source, node_id, location, flags, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, value: Float).returns(FloatNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The value of the floating point number as a Float.
     sig { returns(Float) }
     def value; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -5999,41 +5999,41 @@ module Prism
     def initialize(source, node_id, location, flags, index, collection, statements, for_keyword_loc, in_keyword_loc, do_keyword_loc, end_keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, index: ::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode, MultiTargetNode), collection: Node, statements: ::T.nilable(StatementsNode), for_keyword_loc: Location, in_keyword_loc: Location, do_keyword_loc: ::T.nilable(Location), end_keyword_loc: Location).returns(ForNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), index: T.unsafe(nil), collection: T.unsafe(nil), statements: T.unsafe(nil), for_keyword_loc: T.unsafe(nil), in_keyword_loc: T.unsafe(nil), do_keyword_loc: T.unsafe(nil), end_keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The index expression for `for` loops.
@@ -6151,7 +6151,7 @@ module Prism
     sig { returns(String) }
     def end_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -6171,44 +6171,44 @@ module Prism
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer).returns(ForwardingArgumentsNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -6227,44 +6227,44 @@ module Prism
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer).returns(ForwardingParameterNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -6287,41 +6287,41 @@ module Prism
     def initialize(source, node_id, location, flags, keyword_loc, block); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, keyword_loc: Location, block: ::T.nilable(BlockNode)).returns(ForwardingSuperNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), keyword_loc: T.unsafe(nil), block: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # super
@@ -6345,7 +6345,7 @@ module Prism
     sig { returns(String) }
     def keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -6363,41 +6363,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).returns(GlobalVariableAndWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
@@ -6430,7 +6430,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -6448,41 +6448,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, binary_operator_loc, value, binary_operator); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, binary_operator_loc: Location, value: Node, binary_operator: Symbol).returns(GlobalVariableOperatorWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), binary_operator_loc: T.unsafe(nil), value: T.unsafe(nil), binary_operator: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
@@ -6515,7 +6515,7 @@ module Prism
     sig { returns(Symbol) }
     def binary_operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -6533,41 +6533,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).returns(GlobalVariableOrWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
@@ -6600,7 +6600,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -6618,41 +6618,41 @@ module Prism
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol).returns(GlobalVariableReadNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The name of the global variable, which is a `$` followed by an [identifier](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#identifier). Alternatively, it can be one of the special global variables designated by a symbol.
@@ -6667,7 +6667,7 @@ module Prism
     sig { returns(Symbol) }
     def name; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -6685,48 +6685,48 @@ module Prism
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol).returns(GlobalVariableTargetNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
     sig { returns(Symbol) }
     def name; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -6744,41 +6744,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, value, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, value: Node, operator_loc: Location).returns(GlobalVariableWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), value: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The name of the global variable, which is a `$` followed by an [identifier](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#identifier). Alternatively, it can be one of the special global variables designated by a symbol.
@@ -6843,7 +6843,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -6861,41 +6861,41 @@ module Prism
     def initialize(source, node_id, location, flags, opening_loc, elements, closing_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, opening_loc: Location, elements: T::Array[::T.any(AssocNode, AssocSplatNode)], closing_loc: Location).returns(HashNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), opening_loc: T.unsafe(nil), elements: T.unsafe(nil), closing_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The Location of the opening brace.
@@ -6952,7 +6952,7 @@ module Prism
     sig { returns(String) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -6979,41 +6979,41 @@ module Prism
     def initialize(source, node_id, location, flags, constant, elements, rest, opening_loc, closing_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, constant: ::T.nilable(::T.any(ConstantPathNode, ConstantReadNode)), elements: T::Array[AssocNode], rest: ::T.nilable(::T.any(AssocSplatNode, NoKeywordsParameterNode)), opening_loc: ::T.nilable(Location), closing_loc: ::T.nilable(Location)).returns(HashPatternNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), constant: T.unsafe(nil), elements: T.unsafe(nil), rest: T.unsafe(nil), opening_loc: T.unsafe(nil), closing_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Represents the optional constant preceding the Hash.
@@ -7104,7 +7104,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -7128,41 +7128,41 @@ module Prism
     def initialize(source, node_id, location, flags, if_keyword_loc, predicate, then_keyword_loc, statements, subsequent, end_keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, if_keyword_loc: ::T.nilable(Location), predicate: Node, then_keyword_loc: ::T.nilable(Location), statements: ::T.nilable(StatementsNode), subsequent: ::T.nilable(::T.any(ElseNode, IfNode)), end_keyword_loc: ::T.nilable(Location)).returns(IfNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), if_keyword_loc: T.unsafe(nil), predicate: T.unsafe(nil), then_keyword_loc: T.unsafe(nil), statements: T.unsafe(nil), subsequent: T.unsafe(nil), end_keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The Location of the `if` keyword if present.
@@ -7286,7 +7286,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def end_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -7304,48 +7304,48 @@ module Prism
     def initialize(source, node_id, location, flags, numeric); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, numeric: ::T.any(FloatNode, IntegerNode, RationalNode)).returns(ImaginaryNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), numeric: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `numeric` attribute.
     sig { returns(::T.any(FloatNode, IntegerNode, RationalNode)) }
     def numeric; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -7369,48 +7369,48 @@ module Prism
     def initialize(source, node_id, location, flags, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, value: ::T.any(LocalVariableReadNode, ItLocalVariableReadNode, CallNode, ConstantReadNode, LocalVariableTargetNode)).returns(ImplicitNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `value` attribute.
     sig { returns(::T.any(LocalVariableReadNode, ItLocalVariableReadNode, CallNode, ConstantReadNode, LocalVariableTargetNode)) }
     def value; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -7437,44 +7437,44 @@ module Prism
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer).returns(ImplicitRestNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -7492,41 +7492,41 @@ module Prism
     def initialize(source, node_id, location, flags, pattern, statements, in_keyword_loc, then_keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, pattern: Node, statements: ::T.nilable(StatementsNode), in_keyword_loc: Location, then_keyword_loc: ::T.nilable(Location)).returns(InNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), pattern: T.unsafe(nil), statements: T.unsafe(nil), in_keyword_loc: T.unsafe(nil), then_keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `pattern` attribute.
@@ -7563,7 +7563,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def then_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -7581,57 +7581,57 @@ module Prism
     def initialize(source, node_id, location, flags, receiver, call_operator_loc, opening_loc, arguments, closing_loc, block, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(Location), opening_loc: Location, arguments: ::T.nilable(ArgumentsNode), closing_loc: Location, block: ::T.nilable(BlockArgumentNode), operator_loc: Location, value: Node).returns(IndexAndWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), receiver: T.unsafe(nil), call_operator_loc: T.unsafe(nil), opening_loc: T.unsafe(nil), arguments: T.unsafe(nil), closing_loc: T.unsafe(nil), block: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # &. operator
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def safe_navigation?; end
 
     # a call that could have been a local variable
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def variable_call?; end
 
     # a call that is an attribute write, so the value being written should be returned
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def attribute_write?; end
 
     # a call that ignores method visibility
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ignore_visibility?; end
 
     # Returns the `receiver` attribute.
@@ -7702,7 +7702,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -7720,57 +7720,57 @@ module Prism
     def initialize(source, node_id, location, flags, receiver, call_operator_loc, opening_loc, arguments, closing_loc, block, binary_operator, binary_operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(Location), opening_loc: Location, arguments: ::T.nilable(ArgumentsNode), closing_loc: Location, block: ::T.nilable(BlockArgumentNode), binary_operator: Symbol, binary_operator_loc: Location, value: Node).returns(IndexOperatorWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), receiver: T.unsafe(nil), call_operator_loc: T.unsafe(nil), opening_loc: T.unsafe(nil), arguments: T.unsafe(nil), closing_loc: T.unsafe(nil), block: T.unsafe(nil), binary_operator: T.unsafe(nil), binary_operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # &. operator
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def safe_navigation?; end
 
     # a call that could have been a local variable
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def variable_call?; end
 
     # a call that is an attribute write, so the value being written should be returned
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def attribute_write?; end
 
     # a call that ignores method visibility
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ignore_visibility?; end
 
     # Returns the `receiver` attribute.
@@ -7841,7 +7841,7 @@ module Prism
     sig { returns(String) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -7859,57 +7859,57 @@ module Prism
     def initialize(source, node_id, location, flags, receiver, call_operator_loc, opening_loc, arguments, closing_loc, block, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(Location), opening_loc: Location, arguments: ::T.nilable(ArgumentsNode), closing_loc: Location, block: ::T.nilable(BlockArgumentNode), operator_loc: Location, value: Node).returns(IndexOrWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), receiver: T.unsafe(nil), call_operator_loc: T.unsafe(nil), opening_loc: T.unsafe(nil), arguments: T.unsafe(nil), closing_loc: T.unsafe(nil), block: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # &. operator
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def safe_navigation?; end
 
     # a call that could have been a local variable
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def variable_call?; end
 
     # a call that is an attribute write, so the value being written should be returned
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def attribute_write?; end
 
     # a call that ignores method visibility
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ignore_visibility?; end
 
     # Returns the `receiver` attribute.
@@ -7980,7 +7980,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -8006,57 +8006,57 @@ module Prism
     def initialize(source, node_id, location, flags, receiver, opening_loc, arguments, closing_loc, block); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, receiver: Node, opening_loc: Location, arguments: ::T.nilable(ArgumentsNode), closing_loc: Location, block: ::T.nilable(BlockArgumentNode)).returns(IndexTargetNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), receiver: T.unsafe(nil), opening_loc: T.unsafe(nil), arguments: T.unsafe(nil), closing_loc: T.unsafe(nil), block: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # &. operator
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def safe_navigation?; end
 
     # a call that could have been a local variable
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def variable_call?; end
 
     # a call that is an attribute write, so the value being written should be returned
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def attribute_write?; end
 
     # a call that ignores method visibility
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ignore_visibility?; end
 
     # Returns the `receiver` attribute.
@@ -8097,7 +8097,7 @@ module Prism
     sig { returns(String) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -8115,41 +8115,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).returns(InstanceVariableAndWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
@@ -8182,7 +8182,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -8200,41 +8200,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, binary_operator_loc, value, binary_operator); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, binary_operator_loc: Location, value: Node, binary_operator: Symbol).returns(InstanceVariableOperatorWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), binary_operator_loc: T.unsafe(nil), value: T.unsafe(nil), binary_operator: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
@@ -8267,7 +8267,7 @@ module Prism
     sig { returns(Symbol) }
     def binary_operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -8285,41 +8285,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).returns(InstanceVariableOrWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
@@ -8352,7 +8352,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -8370,41 +8370,41 @@ module Prism
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol).returns(InstanceVariableReadNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The name of the instance variable, which is a `@` followed by an [identifier](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#identifiers).
@@ -8419,7 +8419,7 @@ module Prism
     sig { returns(Symbol) }
     def name; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -8437,48 +8437,48 @@ module Prism
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol).returns(InstanceVariableTargetNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
     sig { returns(Symbol) }
     def name; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -8496,41 +8496,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, value, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, value: Node, operator_loc: Location).returns(InstanceVariableWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), value: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The name of the instance variable, which is a `@` followed by an [identifier](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#identifiers).
@@ -8595,7 +8595,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -8613,64 +8613,64 @@ module Prism
     def initialize(source, node_id, location, flags, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, value: Integer).returns(IntegerNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # 0b prefix
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def binary?; end
 
     # 0d or no prefix
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def decimal?; end
 
     # 0o or 0 prefix
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def octal?; end
 
     # 0x prefix
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def hexadecimal?; end
 
     # The value of the integer literal as a number.
     sig { returns(Integer) }
     def value; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -8688,85 +8688,85 @@ module Prism
     def initialize(source, node_id, location, flags, opening_loc, parts, closing_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, opening_loc: Location, parts: T::Array[::T.any(StringNode, EmbeddedStatementsNode, EmbeddedVariableNode)], closing_loc: Location).returns(InterpolatedMatchLastLineNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), opening_loc: T.unsafe(nil), parts: T.unsafe(nil), closing_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # i - ignores the case of characters when matching
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ignore_case?; end
 
     # x - ignores whitespace and allows comments in regular expressions
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def extended?; end
 
     # m - allows $ to match the end of lines within strings
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def multi_line?; end
 
     # o - only interpolates values into the regular expression once
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def once?; end
 
     # e - forces the EUC-JP encoding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def euc_jp?; end
 
     # n - forces the ASCII-8BIT encoding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ascii_8bit?; end
 
     # s - forces the Windows-31J encoding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def windows_31j?; end
 
     # u - forces the UTF-8 encoding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def utf_8?; end
 
     # internal bytes forced the encoding to UTF-8
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_utf8_encoding?; end
 
     # internal bytes forced the encoding to binary
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_binary_encoding?; end
 
     # internal bytes forced the encoding to US-ASCII
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_us_ascii_encoding?; end
 
     # Returns the Location represented by `opening_loc`.
@@ -8799,7 +8799,7 @@ module Prism
     sig { returns(String) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -8817,85 +8817,85 @@ module Prism
     def initialize(source, node_id, location, flags, opening_loc, parts, closing_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, opening_loc: Location, parts: T::Array[::T.any(StringNode, EmbeddedStatementsNode, EmbeddedVariableNode)], closing_loc: Location).returns(InterpolatedRegularExpressionNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), opening_loc: T.unsafe(nil), parts: T.unsafe(nil), closing_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # i - ignores the case of characters when matching
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ignore_case?; end
 
     # x - ignores whitespace and allows comments in regular expressions
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def extended?; end
 
     # m - allows $ to match the end of lines within strings
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def multi_line?; end
 
     # o - only interpolates values into the regular expression once
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def once?; end
 
     # e - forces the EUC-JP encoding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def euc_jp?; end
 
     # n - forces the ASCII-8BIT encoding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ascii_8bit?; end
 
     # s - forces the Windows-31J encoding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def windows_31j?; end
 
     # u - forces the UTF-8 encoding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def utf_8?; end
 
     # internal bytes forced the encoding to UTF-8
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_utf8_encoding?; end
 
     # internal bytes forced the encoding to binary
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_binary_encoding?; end
 
     # internal bytes forced the encoding to US-ASCII
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_us_ascii_encoding?; end
 
     # Returns the Location represented by `opening_loc`.
@@ -8928,7 +8928,7 @@ module Prism
     sig { returns(String) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -8946,49 +8946,49 @@ module Prism
     def initialize(source, node_id, location, flags, opening_loc, parts, closing_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, opening_loc: ::T.nilable(Location), parts: T::Array[::T.any(StringNode, EmbeddedStatementsNode, EmbeddedVariableNode, InterpolatedStringNode)], closing_loc: ::T.nilable(Location)).returns(InterpolatedStringNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), opening_loc: T.unsafe(nil), parts: T.unsafe(nil), closing_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # frozen by virtue of a `frozen_string_literal: true` comment or `--enable-frozen-string-literal`; only for adjacent string literals like `'a' 'b'`
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def frozen?; end
 
     # mutable by virtue of a `frozen_string_literal: false` comment or `--disable-frozen-string-literal`; only for adjacent string literals like `'a' 'b'`
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def mutable?; end
 
     # Returns the Location represented by `opening_loc`.
@@ -9021,7 +9021,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -9038,41 +9038,41 @@ module Prism
     def initialize(source, node_id, location, flags, opening_loc, parts, closing_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, opening_loc: ::T.nilable(Location), parts: T::Array[::T.any(StringNode, EmbeddedStatementsNode, EmbeddedVariableNode)], closing_loc: ::T.nilable(Location)).returns(InterpolatedSymbolNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), opening_loc: T.unsafe(nil), parts: T.unsafe(nil), closing_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `opening_loc`.
@@ -9105,7 +9105,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -9123,41 +9123,41 @@ module Prism
     def initialize(source, node_id, location, flags, opening_loc, parts, closing_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, opening_loc: Location, parts: T::Array[::T.any(StringNode, EmbeddedStatementsNode, EmbeddedVariableNode)], closing_loc: Location).returns(InterpolatedXStringNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), opening_loc: T.unsafe(nil), parts: T.unsafe(nil), closing_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `opening_loc`.
@@ -9190,7 +9190,7 @@ module Prism
     sig { returns(String) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -9208,44 +9208,44 @@ module Prism
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer).returns(ItLocalVariableReadNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -9263,44 +9263,44 @@ module Prism
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer).returns(ItParametersNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -9318,52 +9318,52 @@ module Prism
     def initialize(source, node_id, location, flags, elements); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, elements: T::Array[::T.any(AssocNode, AssocSplatNode)]).returns(KeywordHashNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), elements: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # a keyword hash which only has `AssocNode` elements all with symbol keys, which means the elements can be treated as keyword arguments
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def symbol_keys?; end
 
     # Returns the `elements` attribute.
     sig { returns(T::Array[::T.any(AssocNode, AssocSplatNode)]) }
     def elements; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -9382,45 +9382,45 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: ::T.nilable(Symbol), name_loc: ::T.nilable(Location), operator_loc: Location).returns(KeywordRestParameterNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # a parameter name that has been repeated in the method signature
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def repeated_parameter?; end
 
     # Returns the `name` attribute.
@@ -9449,7 +9449,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -9467,41 +9467,41 @@ module Prism
     def initialize(source, node_id, location, flags, locals, operator_loc, opening_loc, closing_loc, parameters, body); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, locals: T::Array[Symbol], operator_loc: Location, opening_loc: Location, closing_loc: Location, parameters: ::T.nilable(::T.any(BlockParametersNode, NumberedParametersNode, ItParametersNode)), body: ::T.nilable(::T.any(StatementsNode, BeginNode))).returns(LambdaNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), locals: T.unsafe(nil), operator_loc: T.unsafe(nil), opening_loc: T.unsafe(nil), closing_loc: T.unsafe(nil), parameters: T.unsafe(nil), body: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `locals` attribute.
@@ -9555,7 +9555,7 @@ module Prism
     sig { returns(String) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -9573,41 +9573,41 @@ module Prism
     def initialize(source, node_id, location, flags, name_loc, operator_loc, value, name, depth); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name_loc: Location, operator_loc: Location, value: Node, name: Symbol, depth: Integer).returns(LocalVariableAndWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name_loc: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil), name: T.unsafe(nil), depth: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `name_loc`.
@@ -9644,7 +9644,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -9662,41 +9662,41 @@ module Prism
     def initialize(source, node_id, location, flags, name_loc, binary_operator_loc, value, name, binary_operator, depth); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name_loc: Location, binary_operator_loc: Location, value: Node, name: Symbol, binary_operator: Symbol, depth: Integer).returns(LocalVariableOperatorWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name_loc: T.unsafe(nil), binary_operator_loc: T.unsafe(nil), value: T.unsafe(nil), name: T.unsafe(nil), binary_operator: T.unsafe(nil), depth: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `name_loc`.
@@ -9733,7 +9733,7 @@ module Prism
     sig { returns(Integer) }
     def depth; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -9751,41 +9751,41 @@ module Prism
     def initialize(source, node_id, location, flags, name_loc, operator_loc, value, name, depth); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name_loc: Location, operator_loc: Location, value: Node, name: Symbol, depth: Integer).returns(LocalVariableOrWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name_loc: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil), name: T.unsafe(nil), depth: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `name_loc`.
@@ -9822,7 +9822,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -9840,41 +9840,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, depth); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, depth: Integer).returns(LocalVariableReadNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), depth: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The name of the local variable, which is an [identifier](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#identifiers).
@@ -9911,7 +9911,7 @@ module Prism
     sig { returns(Integer) }
     def depth; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -9932,41 +9932,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, depth); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, depth: Integer).returns(LocalVariableTargetNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), depth: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `name` attribute.
@@ -9977,7 +9977,7 @@ module Prism
     sig { returns(Integer) }
     def depth; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -9995,41 +9995,41 @@ module Prism
     def initialize(source, node_id, location, flags, name, depth, name_loc, value, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, depth: Integer, name_loc: Location, value: Node, operator_loc: Location).returns(LocalVariableWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), depth: T.unsafe(nil), name_loc: T.unsafe(nil), value: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The name of the local variable, which is an [identifier](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#identifiers).
@@ -10116,7 +10116,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -10134,85 +10134,85 @@ module Prism
     def initialize(source, node_id, location, flags, opening_loc, content_loc, closing_loc, unescaped); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, opening_loc: Location, content_loc: Location, closing_loc: Location, unescaped: String).returns(MatchLastLineNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), opening_loc: T.unsafe(nil), content_loc: T.unsafe(nil), closing_loc: T.unsafe(nil), unescaped: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # i - ignores the case of characters when matching
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ignore_case?; end
 
     # x - ignores whitespace and allows comments in regular expressions
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def extended?; end
 
     # m - allows $ to match the end of lines within strings
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def multi_line?; end
 
     # o - only interpolates values into the regular expression once
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def once?; end
 
     # e - forces the EUC-JP encoding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def euc_jp?; end
 
     # n - forces the ASCII-8BIT encoding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ascii_8bit?; end
 
     # s - forces the Windows-31J encoding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def windows_31j?; end
 
     # u - forces the UTF-8 encoding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def utf_8?; end
 
     # internal bytes forced the encoding to UTF-8
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_utf8_encoding?; end
 
     # internal bytes forced the encoding to binary
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_binary_encoding?; end
 
     # internal bytes forced the encoding to US-ASCII
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_us_ascii_encoding?; end
 
     # Returns the Location represented by `opening_loc`.
@@ -10258,7 +10258,7 @@ module Prism
     sig { returns(String) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -10276,41 +10276,41 @@ module Prism
     def initialize(source, node_id, location, flags, value, pattern, keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, value: Node, pattern: Node, keyword_loc: Location).returns(MatchPredicateNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), value: T.unsafe(nil), pattern: T.unsafe(nil), keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `value` attribute.
@@ -10334,7 +10334,7 @@ module Prism
     sig { returns(String) }
     def keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -10352,41 +10352,41 @@ module Prism
     def initialize(source, node_id, location, flags, value, pattern, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, value: Node, pattern: Node, operator_loc: Location).returns(MatchRequiredNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), value: T.unsafe(nil), pattern: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Represents the left-hand side of the operator.
@@ -10494,7 +10494,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -10512,41 +10512,41 @@ module Prism
     def initialize(source, node_id, location, flags, call, targets); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, call: CallNode, targets: T::Array[LocalVariableTargetNode]).returns(MatchWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), call: T.unsafe(nil), targets: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `call` attribute.
@@ -10557,7 +10557,7 @@ module Prism
     sig { returns(T::Array[LocalVariableTargetNode]) }
     def targets; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -10575,41 +10575,41 @@ module Prism
     def initialize(source, node_id, location, flags, locals, module_keyword_loc, constant_path, body, end_keyword_loc, name); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, locals: T::Array[Symbol], module_keyword_loc: Location, constant_path: ::T.any(ConstantReadNode, ConstantPathNode), body: ::T.nilable(::T.any(StatementsNode, BeginNode)), end_keyword_loc: Location, name: Symbol).returns(ModuleNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), locals: T.unsafe(nil), module_keyword_loc: T.unsafe(nil), constant_path: T.unsafe(nil), body: T.unsafe(nil), end_keyword_loc: T.unsafe(nil), name: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `locals` attribute.
@@ -10654,7 +10654,7 @@ module Prism
     sig { returns(String) }
     def end_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -10681,41 +10681,41 @@ module Prism
     def initialize(source, node_id, location, flags, lefts, rest, rights, lparen_loc, rparen_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, lefts: T::Array[::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode, MultiTargetNode, RequiredParameterNode)], rest: ::T.nilable(::T.any(ImplicitRestNode, SplatNode)), rights: T::Array[::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode, MultiTargetNode, RequiredParameterNode)], lparen_loc: ::T.nilable(Location), rparen_loc: ::T.nilable(Location)).returns(MultiTargetNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), lefts: T.unsafe(nil), rest: T.unsafe(nil), rights: T.unsafe(nil), lparen_loc: T.unsafe(nil), rparen_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Represents the targets expressions before a splat node.
@@ -10818,7 +10818,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def rparen; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -10836,41 +10836,41 @@ module Prism
     def initialize(source, node_id, location, flags, lefts, rest, rights, lparen_loc, rparen_loc, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, lefts: T::Array[::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode, MultiTargetNode)], rest: ::T.nilable(::T.any(ImplicitRestNode, SplatNode)), rights: T::Array[::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode, MultiTargetNode)], lparen_loc: ::T.nilable(Location), rparen_loc: ::T.nilable(Location), operator_loc: Location, value: Node).returns(MultiWriteNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), lefts: T.unsafe(nil), rest: T.unsafe(nil), rights: T.unsafe(nil), lparen_loc: T.unsafe(nil), rparen_loc: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Represents the targets expressions before a splat node.
@@ -11004,7 +11004,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -11022,41 +11022,41 @@ module Prism
     def initialize(source, node_id, location, flags, arguments, keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, arguments: ::T.nilable(ArgumentsNode), keyword_loc: Location).returns(NextNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), arguments: T.unsafe(nil), keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `arguments` attribute.
@@ -11076,7 +11076,7 @@ module Prism
     sig { returns(String) }
     def keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -11094,44 +11094,44 @@ module Prism
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer).returns(NilNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -11150,41 +11150,41 @@ module Prism
     def initialize(source, node_id, location, flags, operator_loc, keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, operator_loc: Location, keyword_loc: Location).returns(NoBlockParameterNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), operator_loc: T.unsafe(nil), keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `operator_loc`.
@@ -11213,7 +11213,7 @@ module Prism
     sig { returns(String) }
     def keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -11232,41 +11232,41 @@ module Prism
     def initialize(source, node_id, location, flags, operator_loc, keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, operator_loc: Location, keyword_loc: Location).returns(NoKeywordsParameterNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), operator_loc: T.unsafe(nil), keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `operator_loc`.
@@ -11295,7 +11295,7 @@ module Prism
     sig { returns(String) }
     def keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -11313,48 +11313,48 @@ module Prism
     def initialize(source, node_id, location, flags, maximum); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, maximum: Integer).returns(NumberedParametersNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), maximum: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `maximum` attribute.
     sig { returns(Integer) }
     def maximum; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -11372,41 +11372,41 @@ module Prism
     def initialize(source, node_id, location, flags, number); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, number: Integer).returns(NumberedReferenceReadNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), number: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The (1-indexed, from the left) number of the capture group. Numbered references that are too large result in this value being `0`.
@@ -11423,7 +11423,7 @@ module Prism
     sig { returns(Integer) }
     def number; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -11442,45 +11442,45 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, value: Node).returns(OptionalKeywordParameterNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # a parameter name that has been repeated in the method signature
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def repeated_parameter?; end
 
     # Returns the `name` attribute.
@@ -11500,7 +11500,7 @@ module Prism
     sig { returns(Node) }
     def value; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -11519,45 +11519,45 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).returns(OptionalParameterNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), operator_loc: T.unsafe(nil), value: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # a parameter name that has been repeated in the method signature
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def repeated_parameter?; end
 
     # Returns the `name` attribute.
@@ -11590,7 +11590,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -11608,41 +11608,41 @@ module Prism
     def initialize(source, node_id, location, flags, left, right, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, left: Node, right: Node, operator_loc: Location).returns(OrNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), left: T.unsafe(nil), right: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Represents the left side of the expression. It can be any [non-void expression](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#non-void-expression).
@@ -11693,7 +11693,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -11712,41 +11712,41 @@ module Prism
     def initialize(source, node_id, location, flags, requireds, optionals, rest, posts, keywords, keyword_rest, block); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, requireds: T::Array[::T.any(RequiredParameterNode, MultiTargetNode)], optionals: T::Array[OptionalParameterNode], rest: ::T.nilable(::T.any(RestParameterNode, ImplicitRestNode)), posts: T::Array[::T.any(RequiredParameterNode, MultiTargetNode)], keywords: T::Array[::T.any(RequiredKeywordParameterNode, OptionalKeywordParameterNode)], keyword_rest: ::T.nilable(::T.any(KeywordRestParameterNode, ForwardingParameterNode, NoKeywordsParameterNode)), block: ::T.nilable(::T.any(BlockParameterNode, NoBlockParameterNode))).returns(ParametersNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), requireds: T.unsafe(nil), optionals: T.unsafe(nil), rest: T.unsafe(nil), posts: T.unsafe(nil), keywords: T.unsafe(nil), keyword_rest: T.unsafe(nil), block: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `requireds` attribute.
@@ -11777,7 +11777,7 @@ module Prism
     sig { returns(::T.nilable(::T.any(BlockParameterNode, NoBlockParameterNode))) }
     def block; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -11795,45 +11795,45 @@ module Prism
     def initialize(source, node_id, location, flags, body, opening_loc, closing_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, body: ::T.nilable(Node), opening_loc: Location, closing_loc: Location).returns(ParenthesesNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), body: T.unsafe(nil), opening_loc: T.unsafe(nil), closing_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # parentheses that contain multiple potentially void statements
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def multiple_statements?; end
 
     # Returns the `body` attribute.
@@ -11866,7 +11866,7 @@ module Prism
     sig { returns(String) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -11884,41 +11884,41 @@ module Prism
     def initialize(source, node_id, location, flags, expression, operator_loc, lparen_loc, rparen_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, expression: Node, operator_loc: Location, lparen_loc: Location, rparen_loc: Location).returns(PinnedExpressionNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), expression: T.unsafe(nil), operator_loc: T.unsafe(nil), lparen_loc: T.unsafe(nil), rparen_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The expression used in the pinned expression
@@ -11992,7 +11992,7 @@ module Prism
     sig { returns(String) }
     def rparen; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -12010,41 +12010,41 @@ module Prism
     def initialize(source, node_id, location, flags, variable, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, variable: ::T.any(LocalVariableReadNode, InstanceVariableReadNode, ClassVariableReadNode, GlobalVariableReadNode, BackReferenceReadNode, NumberedReferenceReadNode, ItLocalVariableReadNode), operator_loc: Location).returns(PinnedVariableNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), variable: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The variable used in the pinned expression
@@ -12078,7 +12078,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -12096,41 +12096,41 @@ module Prism
     def initialize(source, node_id, location, flags, statements, keyword_loc, opening_loc, closing_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, statements: ::T.nilable(StatementsNode), keyword_loc: Location, opening_loc: Location, closing_loc: Location).returns(PostExecutionNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), statements: T.unsafe(nil), keyword_loc: T.unsafe(nil), opening_loc: T.unsafe(nil), closing_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `statements` attribute.
@@ -12176,7 +12176,7 @@ module Prism
     sig { returns(String) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -12194,41 +12194,41 @@ module Prism
     def initialize(source, node_id, location, flags, statements, keyword_loc, opening_loc, closing_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, statements: ::T.nilable(StatementsNode), keyword_loc: Location, opening_loc: Location, closing_loc: Location).returns(PreExecutionNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), statements: T.unsafe(nil), keyword_loc: T.unsafe(nil), opening_loc: T.unsafe(nil), closing_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `statements` attribute.
@@ -12274,7 +12274,7 @@ module Prism
     sig { returns(String) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -12285,41 +12285,41 @@ module Prism
     def initialize(source, node_id, location, flags, locals, statements); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, locals: T::Array[Symbol], statements: StatementsNode).returns(ProgramNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), locals: T.unsafe(nil), statements: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `locals` attribute.
@@ -12330,7 +12330,7 @@ module Prism
     sig { returns(StatementsNode) }
     def statements; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -12351,45 +12351,45 @@ module Prism
     def initialize(source, node_id, location, flags, left, right, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, left: ::T.nilable(Node), right: ::T.nilable(Node), operator_loc: Location).returns(RangeNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), left: T.unsafe(nil), right: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # ... operator
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def exclude_end?; end
 
     # The left-hand side of the range, if present. It can be either `nil` or any [non-void expression](https://github.com/ruby/prism/blob/main/docs/parsing_rules.md#non-void-expression).
@@ -12434,7 +12434,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -12452,57 +12452,57 @@ module Prism
     def initialize(source, node_id, location, flags, numerator, denominator); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, numerator: Integer, denominator: Integer).returns(RationalNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), numerator: T.unsafe(nil), denominator: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # 0b prefix
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def binary?; end
 
     # 0d or no prefix
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def decimal?; end
 
     # 0o or 0 prefix
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def octal?; end
 
     # 0x prefix
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def hexadecimal?; end
 
     # The numerator of the rational number.
@@ -12525,7 +12525,7 @@ module Prism
     sig { returns(Integer) }
     def denominator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -12543,44 +12543,44 @@ module Prism
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer).returns(RedoNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -12598,85 +12598,85 @@ module Prism
     def initialize(source, node_id, location, flags, opening_loc, content_loc, closing_loc, unescaped); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, opening_loc: Location, content_loc: Location, closing_loc: Location, unescaped: String).returns(RegularExpressionNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), opening_loc: T.unsafe(nil), content_loc: T.unsafe(nil), closing_loc: T.unsafe(nil), unescaped: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # i - ignores the case of characters when matching
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ignore_case?; end
 
     # x - ignores whitespace and allows comments in regular expressions
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def extended?; end
 
     # m - allows $ to match the end of lines within strings
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def multi_line?; end
 
     # o - only interpolates values into the regular expression once
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def once?; end
 
     # e - forces the EUC-JP encoding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def euc_jp?; end
 
     # n - forces the ASCII-8BIT encoding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def ascii_8bit?; end
 
     # s - forces the Windows-31J encoding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def windows_31j?; end
 
     # u - forces the UTF-8 encoding
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def utf_8?; end
 
     # internal bytes forced the encoding to UTF-8
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_utf8_encoding?; end
 
     # internal bytes forced the encoding to binary
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_binary_encoding?; end
 
     # internal bytes forced the encoding to US-ASCII
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_us_ascii_encoding?; end
 
     # Returns the Location represented by `opening_loc`.
@@ -12722,7 +12722,7 @@ module Prism
     sig { returns(String) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -12741,45 +12741,45 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location).returns(RequiredKeywordParameterNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # a parameter name that has been repeated in the method signature
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def repeated_parameter?; end
 
     # Returns the `name` attribute.
@@ -12795,7 +12795,7 @@ module Prism
     sig { params(repository: ::T.untyped).returns(Relocation::Entry) }
     def save_name_loc(repository); end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -12814,52 +12814,52 @@ module Prism
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: Symbol).returns(RequiredParameterNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # a parameter name that has been repeated in the method signature
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def repeated_parameter?; end
 
     # Returns the `name` attribute.
     sig { returns(Symbol) }
     def name; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -12877,41 +12877,41 @@ module Prism
     def initialize(source, node_id, location, flags, expression, keyword_loc, rescue_expression); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, expression: Node, keyword_loc: Location, rescue_expression: Node).returns(RescueModifierNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), expression: T.unsafe(nil), keyword_loc: T.unsafe(nil), rescue_expression: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `expression` attribute.
@@ -12935,7 +12935,7 @@ module Prism
     sig { returns(String) }
     def keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -12958,41 +12958,41 @@ module Prism
     def initialize(source, node_id, location, flags, keyword_loc, exceptions, operator_loc, reference, then_keyword_loc, statements, subsequent); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, keyword_loc: Location, exceptions: T::Array[Node], operator_loc: ::T.nilable(Location), reference: ::T.nilable(::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode)), then_keyword_loc: ::T.nilable(Location), statements: ::T.nilable(StatementsNode), subsequent: ::T.nilable(RescueNode)).returns(RescueNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), keyword_loc: T.unsafe(nil), exceptions: T.unsafe(nil), operator_loc: T.unsafe(nil), reference: T.unsafe(nil), then_keyword_loc: T.unsafe(nil), statements: T.unsafe(nil), subsequent: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `keyword_loc`.
@@ -13050,7 +13050,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def then_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -13069,45 +13069,45 @@ module Prism
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, name: ::T.nilable(Symbol), name_loc: ::T.nilable(Location), operator_loc: Location).returns(RestParameterNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), name: T.unsafe(nil), name_loc: T.unsafe(nil), operator_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # a parameter name that has been repeated in the method signature
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def repeated_parameter?; end
 
     # Returns the `name` attribute.
@@ -13136,7 +13136,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -13154,44 +13154,44 @@ module Prism
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer).returns(RetryNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -13209,41 +13209,41 @@ module Prism
     def initialize(source, node_id, location, flags, keyword_loc, arguments); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, keyword_loc: Location, arguments: ::T.nilable(ArgumentsNode)).returns(ReturnNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), keyword_loc: T.unsafe(nil), arguments: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `keyword_loc`.
@@ -13263,7 +13263,7 @@ module Prism
     sig { returns(String) }
     def keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -13281,44 +13281,44 @@ module Prism
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer).returns(SelfNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -13337,60 +13337,60 @@ module Prism
     def initialize(source, node_id, location, flags, write); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, write: ::T.any(ConstantWriteNode, ConstantAndWriteNode, ConstantOrWriteNode, ConstantOperatorWriteNode, ConstantPathWriteNode, ConstantPathAndWriteNode, ConstantPathOrWriteNode, ConstantPathOperatorWriteNode)).returns(ShareableConstantNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), write: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # constant writes that should be modified with shareable constant value literal
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def literal?; end
 
     # constant writes that should be modified with shareable constant value experimental everything
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def experimental_everything?; end
 
     # constant writes that should be modified with shareable constant value experimental copy
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def experimental_copy?; end
 
     # The constant write that should be modified with the shareability state.
     sig { returns(::T.any(ConstantWriteNode, ConstantAndWriteNode, ConstantOrWriteNode, ConstantOperatorWriteNode, ConstantPathWriteNode, ConstantPathAndWriteNode, ConstantPathOrWriteNode, ConstantPathOperatorWriteNode)) }
     def write; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -13408,41 +13408,41 @@ module Prism
     def initialize(source, node_id, location, flags, locals, class_keyword_loc, operator_loc, expression, body, end_keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, locals: T::Array[Symbol], class_keyword_loc: Location, operator_loc: Location, expression: Node, body: ::T.nilable(::T.any(StatementsNode, BeginNode)), end_keyword_loc: Location).returns(SingletonClassNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), locals: T.unsafe(nil), class_keyword_loc: T.unsafe(nil), operator_loc: T.unsafe(nil), expression: T.unsafe(nil), body: T.unsafe(nil), end_keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `locals` attribute.
@@ -13496,7 +13496,7 @@ module Prism
     sig { returns(String) }
     def end_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -13514,44 +13514,44 @@ module Prism
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer).returns(SourceEncodingNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -13569,64 +13569,64 @@ module Prism
     def initialize(source, node_id, location, flags, filepath); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, filepath: String).returns(SourceFileNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), filepath: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # internal bytes forced the encoding to UTF-8
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_utf8_encoding?; end
 
     # internal bytes forced the encoding to binary
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_binary_encoding?; end
 
     # frozen by virtue of a `frozen_string_literal: true` comment or `--enable-frozen-string-literal`
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def frozen?; end
 
     # mutable by virtue of a `frozen_string_literal: false` comment or `--disable-frozen-string-literal`
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def mutable?; end
 
     # Represents the file path being parsed. This corresponds directly to the `filepath` option given to the various `Prism.parse*` APIs.
     sig { returns(String) }
     def filepath; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -13644,44 +13644,44 @@ module Prism
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer).returns(SourceLineNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -13699,41 +13699,41 @@ module Prism
     def initialize(source, node_id, location, flags, operator_loc, expression); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, operator_loc: Location, expression: ::T.nilable(Node)).returns(SplatNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), operator_loc: T.unsafe(nil), expression: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `operator_loc`.
@@ -13753,7 +13753,7 @@ module Prism
     sig { returns(String) }
     def operator; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -13771,56 +13771,56 @@ module Prism
     def initialize(source, node_id, location, flags, body); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, body: T::Array[Node]).returns(StatementsNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), body: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # the statement list directly contains a `BEGIN` block
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def contains_pre_execution?; end
 
     # a semicolon precedes the first statement in the list
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def leading_semicolon?; end
 
     # Returns the `body` attribute.
     sig { returns(T::Array[Node]) }
     def body; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -13844,57 +13844,57 @@ module Prism
     def initialize(source, node_id, location, flags, opening_loc, content_loc, closing_loc, unescaped); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, opening_loc: ::T.nilable(Location), content_loc: Location, closing_loc: ::T.nilable(Location), unescaped: String).returns(StringNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), opening_loc: T.unsafe(nil), content_loc: T.unsafe(nil), closing_loc: T.unsafe(nil), unescaped: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # internal bytes forced the encoding to UTF-8
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_utf8_encoding?; end
 
     # internal bytes forced the encoding to binary
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_binary_encoding?; end
 
     # frozen by virtue of a `frozen_string_literal: true` comment or `--enable-frozen-string-literal`
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def frozen?; end
 
     # mutable by virtue of a `frozen_string_literal: false` comment or `--disable-frozen-string-literal`
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def mutable?; end
 
     # Returns the Location represented by `opening_loc`.
@@ -13940,7 +13940,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -13963,41 +13963,41 @@ module Prism
     def initialize(source, node_id, location, flags, keyword_loc, lparen_loc, arguments, rparen_loc, block); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, keyword_loc: Location, lparen_loc: ::T.nilable(Location), arguments: ::T.nilable(ArgumentsNode), rparen_loc: ::T.nilable(Location), block: ::T.nilable(::T.any(BlockNode, BlockArgumentNode))).returns(SuperNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), keyword_loc: T.unsafe(nil), lparen_loc: T.unsafe(nil), arguments: T.unsafe(nil), rparen_loc: T.unsafe(nil), block: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `keyword_loc`.
@@ -14047,7 +14047,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def rparen; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -14067,53 +14067,53 @@ module Prism
     def initialize(source, node_id, location, flags, opening_loc, content_loc, closing_loc, unescaped); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, opening_loc: ::T.nilable(Location), content_loc: Location, closing_loc: ::T.nilable(Location), unescaped: String).returns(SymbolNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), opening_loc: T.unsafe(nil), content_loc: T.unsafe(nil), closing_loc: T.unsafe(nil), unescaped: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # internal bytes forced the encoding to UTF-8
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_utf8_encoding?; end
 
     # internal bytes forced the encoding to binary
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_binary_encoding?; end
 
     # internal bytes forced the encoding to US-ASCII
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_us_ascii_encoding?; end
 
     # Returns the Location represented by `opening_loc`.
@@ -14159,7 +14159,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -14177,44 +14177,44 @@ module Prism
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer).returns(TrueNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -14232,41 +14232,41 @@ module Prism
     def initialize(source, node_id, location, flags, names, keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, names: T::Array[::T.any(SymbolNode, InterpolatedSymbolNode)], keyword_loc: Location).returns(UndefNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), names: T.unsafe(nil), keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the `names` attribute.
@@ -14286,7 +14286,7 @@ module Prism
     sig { returns(String) }
     def keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -14307,41 +14307,41 @@ module Prism
     def initialize(source, node_id, location, flags, unless_keyword_loc, predicate, then_keyword_loc, statements, else_clause, end_keyword_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, unless_keyword_loc: Location, predicate: Node, then_keyword_loc: ::T.nilable(Location), statements: ::T.nilable(StatementsNode), else_clause: ::T.nilable(ElseNode), end_keyword_loc: ::T.nilable(Location)).returns(UnlessNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), unless_keyword_loc: T.unsafe(nil), predicate: T.unsafe(nil), then_keyword_loc: T.unsafe(nil), statements: T.unsafe(nil), else_clause: T.unsafe(nil), end_keyword_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # The Location of the `unless` keyword.
@@ -14444,7 +14444,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def end_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -14465,45 +14465,45 @@ module Prism
     def initialize(source, node_id, location, flags, until_keyword_loc, do_keyword_loc, end_keyword_loc, predicate, statements); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, until_keyword_loc: Location, do_keyword_loc: ::T.nilable(Location), end_keyword_loc: ::T.nilable(Location), predicate: Node, statements: ::T.nilable(StatementsNode)).returns(UntilNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), until_keyword_loc: T.unsafe(nil), do_keyword_loc: T.unsafe(nil), end_keyword_loc: T.unsafe(nil), predicate: T.unsafe(nil), statements: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # a loop after a begin statement, so the body is executed first before the condition
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def begin_modifier?; end
 
     # Returns the Location represented by `until_keyword_loc`.
@@ -14553,7 +14553,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def end_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -14573,41 +14573,41 @@ module Prism
     def initialize(source, node_id, location, flags, when_keyword_loc, conditions, then_keyword_loc, statements); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, when_keyword_loc: Location, conditions: T::Array[Node], then_keyword_loc: ::T.nilable(Location), statements: ::T.nilable(StatementsNode)).returns(WhenNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), when_keyword_loc: T.unsafe(nil), conditions: T.unsafe(nil), then_keyword_loc: T.unsafe(nil), statements: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `when_keyword_loc`.
@@ -14644,7 +14644,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def then_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -14665,45 +14665,45 @@ module Prism
     def initialize(source, node_id, location, flags, while_keyword_loc, do_keyword_loc, end_keyword_loc, predicate, statements); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, while_keyword_loc: Location, do_keyword_loc: ::T.nilable(Location), end_keyword_loc: ::T.nilable(Location), predicate: Node, statements: ::T.nilable(StatementsNode)).returns(WhileNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), while_keyword_loc: T.unsafe(nil), do_keyword_loc: T.unsafe(nil), end_keyword_loc: T.unsafe(nil), predicate: T.unsafe(nil), statements: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # a loop after a begin statement, so the body is executed first before the condition
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def begin_modifier?; end
 
     # Returns the Location represented by `while_keyword_loc`.
@@ -14753,7 +14753,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def end_keyword; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -14771,49 +14771,49 @@ module Prism
     def initialize(source, node_id, location, flags, opening_loc, content_loc, closing_loc, unescaped); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, opening_loc: Location, content_loc: Location, closing_loc: Location, unescaped: String).returns(XStringNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), opening_loc: T.unsafe(nil), content_loc: T.unsafe(nil), closing_loc: T.unsafe(nil), unescaped: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # internal bytes forced the encoding to UTF-8
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_utf8_encoding?; end
 
     # internal bytes forced the encoding to binary
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def forced_binary_encoding?; end
 
     # Returns the Location represented by `opening_loc`.
@@ -14859,7 +14859,7 @@ module Prism
     sig { returns(String) }
     def closing; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 
@@ -14877,41 +14877,41 @@ module Prism
     def initialize(source, node_id, location, flags, keyword_loc, lparen_loc, arguments, rparen_loc); end
 
     # See Node.accept.
-    sig { override.params(visitor: Visitor).returns(::T.untyped) }
+    sig { params(visitor: Visitor).returns(::T.untyped) }
     def accept(visitor); end
 
     # See Node.child_nodes.
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def child_nodes; end
 
     # See Node.each_child_node.
-    sig { override.returns(T::Enumerator[Node]) }
-    sig { override.params(blk: ::T.proc.params(arg0: Node).void).void }
+    sig { returns(T::Enumerator[Node]) }
+    sig { params(blk: ::T.proc.params(arg0: Node).void).void }
     def each_child_node(&blk); end
 
     # See Node.compact_child_nodes.
-    sig { override.returns(T::Array[Node]) }
+    sig { returns(T::Array[Node]) }
     def compact_child_nodes; end
 
     # Creates a copy of self with the given fields, using self as the template.
     sig { params(node_id: Integer, location: Location, flags: Integer, keyword_loc: Location, lparen_loc: ::T.nilable(Location), arguments: ::T.nilable(ArgumentsNode), rparen_loc: ::T.nilable(Location)).returns(YieldNode) }
     def copy(node_id: T.unsafe(nil), location: T.unsafe(nil), flags: T.unsafe(nil), keyword_loc: T.unsafe(nil), lparen_loc: T.unsafe(nil), arguments: T.unsafe(nil), rparen_loc: T.unsafe(nil)); end
 
-    sig { override.returns(T::Array[::T.nilable(Node)]) }
+    sig { returns(T::Array[::T.nilable(Node)]) }
     def deconstruct; end
 
     sig { params(keys: ::T.nilable(T::Array[Symbol])).returns(T::Hash[Symbol, ::T.untyped]) }
     def deconstruct_keys(keys); end
 
     # See `Node#type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def type; end
 
     # See `Node.type`.
-    sig { override.returns(Symbol) }
+    sig { returns(Symbol) }
     def self.type; end
 
-    sig { override.returns(String) }
+    sig { returns(String) }
     def inspect; end
 
     # Returns the Location represented by `keyword_loc`.
@@ -14957,7 +14957,7 @@ module Prism
     sig { returns(::T.nilable(String)) }
     def rparen; end
 
-    sig { params(other: ::T.untyped).returns(::T.nilable(T::Boolean)) }
+    sig { params(other: ::T.untyped).returns(::T.nilable(::T::Boolean)) }
     def ===(other); end
   end
 

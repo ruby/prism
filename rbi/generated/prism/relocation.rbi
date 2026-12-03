@@ -97,9 +97,9 @@ module Prism
       sig { params(name: Symbol).returns(::T.untyped) }
       private def fetch_value(name); end
 
-      # Return the values from the repository, reifying them if necessary.
+      # Ask the repository to reify this entry and return its values.
       sig { returns(T::Hash[Symbol, ::T.untyped]) }
-      private def values; end
+      private def reify_values; end
     end
 
     # Represents the source of a repository that will be reparsed.

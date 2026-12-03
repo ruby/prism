@@ -58,7 +58,12 @@ module Prism
       class MissingValueError < StandardError
       end
 
-      @values: Hash[Symbol, untyped]?
+      # Raised if an entry is not reified when the repository is reified, which
+      # should not occur.
+      class InternalError < StandardError
+      end
+
+      @values: entry_values?
 
       @repository: Repository?
 
@@ -160,10 +165,10 @@ module Prism
       # : (Symbol name) -> entry_value
       def fetch_value: (Symbol name) -> entry_value
 
-      # Return the values from the repository, reifying them if necessary.
+      # Ask the repository to reify this entry and return its values.
       #
       # : () -> entry_values
-      def values: () -> entry_values
+      def reify_values: () -> entry_values
     end
 
     # Represents the source of a repository that will be reparsed.

@@ -402,7 +402,7 @@ module Prism
     def pretty_print(q); end
 
     # Returns true if the given other location is equal to this location.
-    sig { params(other: ::T.untyped).returns(T::Boolean) }
+    sig { params(other: ::T.untyped).returns(::T::Boolean) }
     def ==(other); end
 
     # Returns a new location that stretches from this location to the given
@@ -440,7 +440,7 @@ module Prism
     # Returns true if this comment happens on the same line as other code and
     # false if the comment is by itself. This can only be true for inline
     # comments and should be false for block comments.
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def trailing?; end
   end
 
@@ -449,7 +449,7 @@ module Prism
   class InlineComment < Comment
     # Returns true if this comment happens on the same line as other code and
     # false if the comment is by itself.
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def trailing?; end
 
     # Returns a string representation of this comment.
@@ -461,7 +461,7 @@ module Prism
   # and =end.
   class EmbDocComment < Comment
     # Returns false. This can only be true for inline comments.
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def trailing?; end
 
     # Returns a string representation of this comment.
@@ -591,7 +591,7 @@ module Prism
     attr_reader :source
 
     # Create a new result object with the given values.
-    sig { params(magic_comments: T::Array[MagicComment], data_loc: ::T.nilable(Location), errors: T::Array[ParseError], warnings: T::Array[ParseWarning], continuable: T::Boolean, source: Source).void }
+    sig { params(magic_comments: T::Array[MagicComment], data_loc: ::T.nilable(Location), errors: T::Array[ParseError], warnings: T::Array[ParseWarning], continuable: ::T::Boolean, source: Source).void }
     def initialize(magic_comments, data_loc, errors, warnings, continuable, source); end
 
     # The list of comments that were encountered during parsing.
@@ -608,12 +608,12 @@ module Prism
 
     # Returns true if there were no errors during parsing and false if there
     # were.
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def success?; end
 
     # Returns true if there were errors during parsing and false if there were
     # not.
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def failure?; end
 
     # Returns true if the parsed source is an incomplete expression that could
@@ -635,7 +635,7 @@ module Prism
     #     Prism.parse("1 + ]").continuable?      #=> false (stray ])
     #     Prism.parse("tap do").continuable?     #=> true  (unclosed block)
     #     Prism.parse("end.tap do").continuable? #=> false (stray end)
-    sig { returns(T::Boolean) }
+    sig { returns(::T::Boolean) }
     def continuable?; end
 
     # Create a code units cache for the given encoding.
@@ -650,7 +650,7 @@ module Prism
     attr_reader :value
 
     # Create a new parse result object with the given values.
-    sig { params(value: ProgramNode, magic_comments: T::Array[MagicComment], data_loc: ::T.nilable(Location), errors: T::Array[ParseError], warnings: T::Array[ParseWarning], continuable: T::Boolean, source: Source).void }
+    sig { params(value: ProgramNode, magic_comments: T::Array[MagicComment], data_loc: ::T.nilable(Location), errors: T::Array[ParseError], warnings: T::Array[ParseWarning], continuable: ::T::Boolean, source: Source).void }
     def initialize(value, magic_comments, data_loc, errors, warnings, continuable, source); end
 
     # Implement the hash pattern matching interface for ParseResult.
@@ -675,7 +675,7 @@ module Prism
     attr_reader :value
 
     # Create a new lex result object with the given values.
-    sig { params(value: T::Array[Token], magic_comments: T::Array[MagicComment], data_loc: ::T.nilable(Location), errors: T::Array[ParseError], warnings: T::Array[ParseWarning], continuable: T::Boolean, source: Source).void }
+    sig { params(value: T::Array[Token], magic_comments: T::Array[MagicComment], data_loc: ::T.nilable(Location), errors: T::Array[ParseError], warnings: T::Array[ParseWarning], continuable: ::T::Boolean, source: Source).void }
     def initialize(value, magic_comments, data_loc, errors, warnings, continuable, source); end
 
     # Implement the hash pattern matching interface for LexResult.
@@ -691,7 +691,7 @@ module Prism
     attr_reader :value
 
     # Create a new parse lex result object with the given values.
-    sig { params(value: [ProgramNode, T::Array[Token]], magic_comments: T::Array[MagicComment], data_loc: ::T.nilable(Location), errors: T::Array[ParseError], warnings: T::Array[ParseWarning], continuable: T::Boolean, source: Source).void }
+    sig { params(value: [ProgramNode, T::Array[Token]], magic_comments: T::Array[MagicComment], data_loc: ::T.nilable(Location), errors: T::Array[ParseError], warnings: T::Array[ParseWarning], continuable: ::T::Boolean, source: Source).void }
     def initialize(value, magic_comments, data_loc, errors, warnings, continuable, source); end
 
     # Implement the hash pattern matching interface for ParseLexResult.
@@ -730,7 +730,7 @@ module Prism
     def pretty_print(q); end
 
     # Returns true if the given other token is equal to this token.
-    sig { params(other: ::T.untyped).returns(T::Boolean) }
+    sig { params(other: ::T.untyped).returns(::T::Boolean) }
     def ==(other); end
 
     # Returns a string representation of this token.

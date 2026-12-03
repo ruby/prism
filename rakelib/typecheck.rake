@@ -69,14 +69,14 @@ namespace :typecheck do
           abstract = Set.new
           override = Set.new
 
-          if parent && parent.name.name == "Prism" && cls.name.name == "Node"
+          if parent && parent.name == "Prism" && cls.name == "Node"
             cls << RBI::Helper.new("abstract")
             abstract = INODE
           end
 
           if (super_class = node.super_class).is_a?(RBS::AST::Declarations::Class::Super)
             cls.superclass_name = compile_name(super_class.name)
-            override = INODE if parent && parent.name.name == "Prism" && super_class.name.name.name == "Node"
+            override = INODE if parent && parent.name == "Prism" && super_class.name.name == "Node"
           end
 
           compiler = RBICompiler.new(cls, abstract: abstract, override: override)
@@ -157,10 +157,15 @@ namespace :typecheck do
              [:deconstruct, :child_nodes]
           found = parent.nodes.find { |child| child.is_a?(RBI::Method) && child.name == node.old_name.name }
           parent <<
-            found.dup.tap do |method|
-              method.name = node.new_name.name
-              method.comments = compile_comments(node)
-            end
+            RBI::Method.new(
+              node.new_name.name,
+              params: found.params,
+              is_singleton: found.is_singleton,
+              visibility: found.visibility,
+              sigs: found.sigs,
+              loc: found.loc,
+              comments: compile_comments(node)
+            )
         else
           raise
         end
