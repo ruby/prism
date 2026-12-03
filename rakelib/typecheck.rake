@@ -371,39 +371,43 @@ namespace :typecheck do
   desc "Typecheck with Sorbet"
   task sorbet: :templates do
     require "fileutils"
+    require "yaml"
 
-    locals = {
-      polyfills: Dir["lib/prism/polyfill/**/*.rb"],
-      gem_rbis: Dir["sorbet/rbi/**/*.rbi"]
+    overrides = {
+      "false" => %w[
+        ./lib/prism/inspect_visitor.rb
+        ./lib/prism/lex_compat.rb
+        ./lib/prism/node.rb
+        ./lib/prism/node_ext.rb
+        ./lib/prism/node_find.rb
+        ./lib/prism/parse_result.rb
+        ./lib/prism/pattern.rb
+        ./lib/prism/polyfill/append_as_bytes.rb
+        ./lib/prism/polyfill/byteindex.rb
+        ./lib/prism/polyfill/scan_byte.rb
+        ./lib/prism/polyfill/unpack1.rb
+        ./lib/prism/polyfill/warn.rb
+        ./lib/prism/serialize.rb
+        ./lib/prism/translation/parser/lexer.rb
+        ./lib/prism/translation/ripper.rb
+        ./lib/prism/translation/ripper/sexp.rb
+        ./lib/prism/translation/ruby_parser.rb
+        ./lib/prism/visitor.rb
+        ./sample/prism/multiplex_constants.rb
+      ]
     }
 
-    FileUtils.mkdir_p("sorbet")
-    File.write("sorbet/typed_overrides.yml", ERB.new(<<~YAML, trim_mode: "-").result_with_hash(locals))
-      false:
-        - ./lib/prism/lex_compat.rb
-        - ./lib/prism/node.rb
-        - ./lib/prism/node_ext.rb
-        - ./lib/prism/node_find.rb
-        - ./lib/prism/parse_result.rb
-        - ./lib/prism/pattern.rb
-        - ./lib/prism/visitor.rb
-        - ./lib/prism/translation/parser/lexer.rb
-        - ./lib/prism/translation/ripper.rb
-        - ./lib/prism/translation/ripper/sexp.rb
-        - ./lib/prism/translation/ruby_parser.rb
-        - ./lib/prism/inspect_visitor.rb
-        - ./lib/prism/serialize.rb
-        - ./sample/prism/multiplex_constants.rb
-        # We want to treat all polyfill files as "typed: false"
-      <% polyfills.each do |file| -%>
-        - ./<%= file %>
-      <% end -%>
-        # We want to treat all RBI files as "typed: false"
-      <% gem_rbis.each do |file| -%>
-        - ./<%= file %>
-      <% end -%>
-    YAML
+    # --typed=true also overrides RBI sigils. Preserve the strictness declared
+    # by our RBIs and by Tapioca, including any gems it marked typed: false.
+    Dir["{rbi,sorbet/rbi}/**/*.rbi"].each do |file|
+      strictness = File.open(file, &:gets).to_s[/\A# typed: (\w+)/, 1]
+      if strictness && strictness != "true"
+        (overrides[strictness] ||= []) << "./#{file}"
+      end
+    end
 
+    FileUtils.mkdir_p("sorbet")
+    File.write("sorbet/typed_overrides.yml", YAML.dump(overrides))
     File.write("sorbet/config", <<~CONFIG)
       --dir=.
       --ignore=/tmp/
