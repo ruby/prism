@@ -19,6 +19,10 @@ module Prism
       # been fetched.
       class MissingValueError < StandardError; end
 
+      # Raised if an entry is not reified when the repository is reified, which
+      # should not occur.
+      class InternalError < StandardError; end
+
       # Initialize a new entry with the given repository.
       sig { params(repository: Repository).void }
       def initialize(repository); end
