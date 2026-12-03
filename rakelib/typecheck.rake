@@ -391,7 +391,6 @@ namespace :typecheck do
         ./lib/prism/translation/ripper.rb
         ./lib/prism/translation/ruby_parser.rb
         ./lib/prism/visitor.rb
-        ./sample/prism/multiplex_constants.rb
       ]
     }
 
