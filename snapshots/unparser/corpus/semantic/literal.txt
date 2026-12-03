@@ -47,7 +47,7 @@
         │   ├── closing_loc: (10,5)-(10,6) = ")"
         │   └── unescaped: "\\)"
         ├── @ InterpolatedRegularExpressionNode (location: (11,0)-(11,14))
-        │   ├── flags: newline
+        │   ├── flags: newline, contains_interpolation
         │   ├── opening_loc: (11,0)-(11,3) = "%r("
         │   ├── parts: (length: 2)
         │   │   ├── @ EmbeddedStatementsNode (location: (11,3)-(11,10))

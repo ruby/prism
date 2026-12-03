@@ -13,7 +13,7 @@
             │   │   ├── opening_loc: (1,1)-(1,4) = "<<A"
             │   │   ├── parts: (length: 3)
             │   │   │   ├── @ EmbeddedStatementsNode (location: (2,0)-(2,6))
-            │   │   │   │   ├── flags: ∅
+            │   │   │   │   ├── flags: literal_content
             │   │   │   │   ├── opening_loc: (2,0)-(2,2) = "\#{"
             │   │   │   │   ├── statements:
             │   │   │   │   │   @ StatementsNode (location: (2,2)-(2,5))

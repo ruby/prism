@@ -560,6 +560,12 @@ module Prism
     # : (CallAndWriteNode | CallNode | CallOperatorWriteNode | CallOrWriteNode | CallTargetNode | IndexAndWriteNode | IndexOperatorWriteNode | IndexOrWriteNode | IndexTargetNode node) -> String
     def call_node_flags_inspect: (CallAndWriteNode | CallNode | CallOperatorWriteNode | CallOrWriteNode | CallTargetNode | IndexAndWriteNode | IndexOperatorWriteNode | IndexOrWriteNode | IndexTargetNode node) -> String
 
+    # Inspect a node that has embedded_statements_node_flags flags to display the flags as a
+    # comma-separated list.
+    #
+    # : (EmbeddedStatementsNode node) -> String
+    def embedded_statements_node_flags_inspect: (EmbeddedStatementsNode node) -> String
+
     # Inspect a node that has encoding_flags flags to display the flags as a
     # comma-separated list.
     #
@@ -577,6 +583,18 @@ module Prism
     #
     # : (InterpolatedStringNode node) -> String
     def interpolated_string_node_flags_inspect: (InterpolatedStringNode node) -> String
+
+    # Inspect a node that has interpolated_symbol_node_flags flags to display the flags as a
+    # comma-separated list.
+    #
+    # : (InterpolatedSymbolNode node) -> String
+    def interpolated_symbol_node_flags_inspect: (InterpolatedSymbolNode node) -> String
+
+    # Inspect a node that has interpolated_x_string_node_flags flags to display the flags as a
+    # comma-separated list.
+    #
+    # : (InterpolatedXStringNode node) -> String
+    def interpolated_x_string_node_flags_inspect: (InterpolatedXStringNode node) -> String
 
     # Inspect a node that has keyword_hash_node_flags flags to display the flags as a
     # comma-separated list.

@@ -6,7 +6,7 @@
     ├── flags: ∅
     └── body: (length: 1)
         └── @ InterpolatedSymbolNode (location: (1,0)-(1,11))
-            ├── flags: newline
+            ├── flags: newline, contains_interpolation
             ├── opening_loc: (1,0)-(1,2) = ":\""
             ├── parts: (length: 1)
             │   └── @ EmbeddedStatementsNode (location: (1,2)-(1,10))

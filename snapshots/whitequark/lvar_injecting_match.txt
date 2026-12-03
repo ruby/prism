@@ -43,7 +43,7 @@
         │   ├── flags: newline
         │   ├── receiver:
         │   │   @ InterpolatedRegularExpressionNode (location: (1,18)-(1,30))
-        │   │   ├── flags: ∅
+        │   │   ├── flags: contains_interpolation
         │   │   ├── opening_loc: (1,18)-(1,19) = "/"
         │   │   ├── parts: (length: 2)
         │   │   │   ├── @ EmbeddedStatementsNode (location: (1,19)-(1,22))
