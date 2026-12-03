@@ -2,13 +2,14 @@
 
 source "https://rubygems.org"
 
+gem "irb"
 gem "parser"
 gem "rake-compiler"
 gem "rake"
 gem "rbi"
 gem "rbs-inline"
 gem "ruby_parser"
-gem "sorbet", "<= 0.6.12666" # until tapioca is bumped
-gem "steep", ">= 1.7.0.dev.1"
+gem "sorbet"
+gem "steep"
 gem "tapioca"
 gem "test-unit"

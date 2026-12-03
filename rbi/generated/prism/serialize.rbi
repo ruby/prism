@@ -19,14 +19,14 @@ module Prism
     #
     # The formatting of the source of this method is purposeful to illustrate
     # the structure of the serialized data.
-    sig { params(input: String, serialized: String, freeze: T::Boolean).returns(ParseResult) }
+    sig { params(input: String, serialized: String, freeze: ::T::Boolean).returns(ParseResult) }
     def self.load_parse(input, serialized, freeze); end
 
     # Deserialize the dumped output from a request to lex or lex_file.
     #
     # The formatting of the source of this method is purposeful to illustrate
     # the structure of the serialized data.
-    sig { params(input: String, serialized: String, freeze: T::Boolean).returns(LexResult) }
+    sig { params(input: String, serialized: String, freeze: ::T::Boolean).returns(LexResult) }
     def self.load_lex(input, serialized, freeze); end
 
     # Deserialize the dumped output from a request to parse_comments or
@@ -34,7 +34,7 @@ module Prism
     #
     # The formatting of the source of this method is purposeful to illustrate
     # the structure of the serialized data.
-    sig { params(input: String, serialized: String, freeze: T::Boolean).returns(T::Array[Comment]) }
+    sig { params(input: String, serialized: String, freeze: ::T::Boolean).returns(T::Array[Comment]) }
     def self.load_parse_comments(input, serialized, freeze); end
 
     # Deserialize the dumped output from a request to parse_lex or
@@ -42,7 +42,7 @@ module Prism
     #
     # The formatting of the source of this method is purposeful to illustrate
     # the structure of the serialized data.
-    sig { params(input: String, serialized: String, freeze: T::Boolean).returns(ParseLexResult) }
+    sig { params(input: String, serialized: String, freeze: ::T::Boolean).returns(ParseLexResult) }
     def self.load_parse_lex(input, serialized, freeze); end
 
     class ConstantPool
@@ -71,7 +71,7 @@ module Prism
       sig { params(source: Source, serialized: String).void }
       def initialize(source, serialized); end
 
-      sig { returns(T::Boolean) }
+      sig { returns(::T::Boolean) }
       def eof?; end
 
       sig { params(constant_pool: ConstantPool).void }
@@ -83,22 +83,22 @@ module Prism
       sig { returns(Encoding) }
       def load_encoding; end
 
-      sig { params(freeze: T::Boolean).returns(T::Array[Integer]) }
+      sig { params(freeze: ::T::Boolean).returns(T::Array[Integer]) }
       def load_line_offsets(freeze); end
 
       # Load the comments attached to each node into the comment attachments and
       # comment ranges of the given source. For each node that owns comments, the
       # index at which its comments begin is stored at its node id and the index
       # at which they end at the following node id.
-      sig { params(source: Source, freeze: T::Boolean).void }
+      sig { params(source: Source, freeze: ::T::Boolean).void }
       def load_comment_attachments(source, freeze); end
 
       # Load the comments into the given list, which belongs to the source that
       # the comments refer to.
-      sig { params(comments: T::Array[Comment], freeze: T::Boolean).returns(T::Array[Comment]) }
+      sig { params(comments: T::Array[Comment], freeze: ::T::Boolean).returns(T::Array[Comment]) }
       def load_comments(comments, freeze); end
 
-      sig { params(freeze: T::Boolean).returns(T::Array[MagicComment]) }
+      sig { params(freeze: ::T::Boolean).returns(T::Array[MagicComment]) }
       def load_magic_comments(freeze); end
 
       DIAGNOSTIC_TYPES = T.let(nil, T::Array[Symbol])
@@ -106,13 +106,13 @@ module Prism
       sig { returns(Symbol) }
       def load_error_level; end
 
-      sig { params(encoding: Encoding, freeze: T::Boolean).returns(T::Array[ParseError]) }
+      sig { params(encoding: Encoding, freeze: ::T::Boolean).returns(T::Array[ParseError]) }
       def load_errors(encoding, freeze); end
 
       sig { returns(Symbol) }
       def load_warning_level; end
 
-      sig { params(encoding: Encoding, freeze: T::Boolean).returns(T::Array[ParseWarning]) }
+      sig { params(encoding: Encoding, freeze: ::T::Boolean).returns(T::Array[ParseWarning]) }
       def load_warnings(encoding, freeze); end
 
       sig { returns(T::Array[Token]) }
@@ -132,7 +132,7 @@ module Prism
       sig { returns(Float) }
       def load_double; end
 
-      sig { returns(T::Boolean) }
+      sig { returns(::T::Boolean) }
       def load_bool; end
 
       sig { returns(Integer) }
@@ -144,22 +144,22 @@ module Prism
       sig { params(encoding: Encoding).returns(String) }
       def load_string(encoding); end
 
-      sig { params(freeze: T::Boolean).returns(Location) }
+      sig { params(freeze: ::T::Boolean).returns(Location) }
       def load_location_object(freeze); end
 
       # Load a location object from the serialized data. Note that we are lying
       # about the signature a bit here, because we sometimes load it as a packed
       # integer instead of an object.
-      sig { params(freeze: T::Boolean).returns(Location) }
+      sig { params(freeze: ::T::Boolean).returns(Location) }
       def load_location(freeze); end
 
       # Load an optional location object from the serialized data if it is
       # present. Note that we are lying about the signature a bit here, because
       # we sometimes load it as a packed integer instead of an object.
-      sig { params(freeze: T::Boolean).returns(::T.nilable(Location)) }
+      sig { params(freeze: ::T::Boolean).returns(::T.nilable(Location)) }
       def load_optional_location(freeze); end
 
-      sig { params(freeze: T::Boolean).returns(::T.nilable(Location)) }
+      sig { params(freeze: ::T::Boolean).returns(::T.nilable(Location)) }
       def load_optional_location_object(freeze); end
 
       sig { params(constant_pool: ConstantPool, encoding: Encoding).returns(Symbol) }
@@ -172,7 +172,7 @@ module Prism
       # the root. Nodes are serialized in post-order, so the children of each
       # node are the topmost values on the stack, in field order, by the time
       # its record is read.
-      sig { params(constant_pool: ConstantPool, encoding: Encoding, freeze: T::Boolean, finish: Integer).returns(Node) }
+      sig { params(constant_pool: ConstantPool, encoding: Encoding, freeze: ::T::Boolean, finish: Integer).returns(Node) }
       def load_nodes(constant_pool, encoding, freeze, finish); end
 
       sig { void }
