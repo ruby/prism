@@ -86,6 +86,7 @@
               <moduleInterface>org.ruby_lang.prism.wasm.Prism</moduleInterface>
               <wasmFile>src/main/wasm/prism.wasm</wasmFile>
               <redlineExperimental>true</redlineExperimental>
+              <methodSplitting>true</methodSplitting>
             </configuration>
           </execution>
         </executions>
