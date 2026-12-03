@@ -380,7 +380,6 @@ namespace :typecheck do
         ./lib/prism/node.rb
         ./lib/prism/node_ext.rb
         ./lib/prism/node_find.rb
-        ./lib/prism/parse_result.rb
         ./lib/prism/pattern.rb
         ./lib/prism/polyfill/append_as_bytes.rb
         ./lib/prism/polyfill/byteindex.rb
