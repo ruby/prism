@@ -535,7 +535,7 @@ module Prism
 
     # The offset from the start of the file in code units of the given encoding.
     #
-    #: (Encoding encoding) -> Integer
+    #: (?Encoding encoding) -> Integer
     def start_code_units_offset(encoding = Encoding::UTF_16LE)
       source.code_units_offset(start_offset, encoding)
     end
@@ -565,7 +565,7 @@ module Prism
 
     # The offset from the start of the file in code units of the given encoding.
     #
-    #: (Encoding encoding) -> Integer
+    #: (?Encoding encoding) -> Integer
     def end_code_units_offset(encoding = Encoding::UTF_16LE)
       source.code_units_offset(end_offset, encoding)
     end
@@ -1197,7 +1197,7 @@ module Prism
     # Backwards compatibility for Prism.lex/Prism.lex_file/Prism.parse_lex
     # when they returned a 2-element array.
 
-    #: (Integer index) -> Token | Integer
+    #: (Integer index) -> (Token | Integer)
     def [](index) # :nodoc:
       return self if index == 0
       return @state if index == 1
