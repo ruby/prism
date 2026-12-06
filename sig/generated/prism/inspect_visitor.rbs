@@ -22,7 +22,7 @@ module Prism
 
     # The list of commands that we need to execute in order to compose the
     # final string.
-    # : stopdoc:
+    # :stopdoc:
     attr_reader commands: Array[[ String | node | Replace, String ]]
 
     # : (?String indent) -> void

@@ -238,7 +238,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#YWxpYXMgJGZvbyAkYmFyCg)
   class AliasGlobalVariableNode < Node
     # Initialize a new AliasGlobalVariableNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, new_name: ::T.any(GlobalVariableReadNode, BackReferenceReadNode, NumberedReferenceReadNode), old_name: ::T.any(GlobalVariableReadNode, BackReferenceReadNode, NumberedReferenceReadNode), keyword_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, new_name: ::T.any(GlobalVariableReadNode, BackReferenceReadNode, NumberedReferenceReadNode), old_name: ::T.any(GlobalVariableReadNode, BackReferenceReadNode, NumberedReferenceReadNode), keyword_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, new_name, old_name, keyword_loc); end
 
     # See Node.accept.
@@ -335,7 +335,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#YWxpYXMgZm9vIGJhcgo)
   class AliasMethodNode < Node
     # Initialize a new AliasMethodNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, new_name: ::T.any(SymbolNode, InterpolatedSymbolNode), old_name: ::T.any(SymbolNode, InterpolatedSymbolNode), keyword_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, new_name: ::T.any(SymbolNode, InterpolatedSymbolNode), old_name: ::T.any(SymbolNode, InterpolatedSymbolNode), keyword_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, new_name, old_name, keyword_loc); end
 
     # See Node.accept.
@@ -444,7 +444,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vID0-IGJhciB8IGJhego)
   class AlternationPatternNode < Node
     # Initialize a new AlternationPatternNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, left: Node, right: Node, operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, left: Node, right: Node, operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, left, right, operator_loc); end
 
     # See Node.accept.
@@ -541,7 +541,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#bGVmdCBhbmQgcmlnaHQK)
   class AndNode < Node
     # Initialize a new AndNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, left: Node, right: Node, operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, left: Node, right: Node, operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, left, right, operator_loc); end
 
     # See Node.accept.
@@ -644,7 +644,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#cmV0dXJuIGZvbywgYmFyLCBiYXoK)
   class ArgumentsNode < Node
     # Initialize a new ArgumentsNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, arguments: T::Array[Node]).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, arguments: T::Array[Node]).void }
     def initialize(source, node_id, location, flags, arguments); end
 
     # See Node.accept.
@@ -730,7 +730,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#WzEsIDIsIDNdCg)
   class ArrayNode < Node
     # Initialize a new ArrayNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, elements: T::Array[Node], opening_loc: ::T.nilable(Location), closing_loc: ::T.nilable(Location)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, elements: T::Array[Node], opening_loc: ::T.nilable(::T.any(Location, Integer)), closing_loc: ::T.nilable(::T.any(Location, Integer))).void }
     def initialize(source, node_id, location, flags, elements, opening_loc, closing_loc); end
 
     # See Node.accept.
@@ -849,7 +849,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vIGluIDEsIDIKCmZvbyBpbiBbMSwgMl0KCmZvbyBpbiAqYmFyCgpmb28gaW4gQmFyW10KCmZvbyBpbiBCYXJbMSwgMiwgM10K)
   class ArrayPatternNode < Node
     # Initialize a new ArrayPatternNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, constant: ::T.nilable(::T.any(ConstantPathNode, ConstantReadNode)), requireds: T::Array[Node], rest: ::T.nilable(::T.any(ImplicitRestNode, SplatNode)), posts: T::Array[Node], opening_loc: ::T.nilable(Location), closing_loc: ::T.nilable(Location)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, constant: ::T.nilable(::T.any(ConstantPathNode, ConstantReadNode)), requireds: T::Array[Node], rest: ::T.nilable(::T.any(ImplicitRestNode, SplatNode)), posts: T::Array[Node], opening_loc: ::T.nilable(::T.any(Location, Integer)), closing_loc: ::T.nilable(::T.any(Location, Integer))).void }
     def initialize(source, node_id, location, flags, constant, requireds, rest, posts, opening_loc, closing_loc); end
 
     # See Node.accept.
@@ -994,7 +994,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#eyBhID0-IGIgfQo)
   class AssocNode < Node
     # Initialize a new AssocNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, key: Node, value: Node, operator_loc: ::T.nilable(Location)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, key: Node, value: Node, operator_loc: ::T.nilable(::T.any(Location, Integer))).void }
     def initialize(source, node_id, location, flags, key, value, operator_loc); end
 
     # See Node.accept.
@@ -1100,7 +1100,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#eyAqKmZvbyB9Cg)
   class AssocSplatNode < Node
     # Initialize a new AssocSplatNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, value: ::T.nilable(Node), operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, value: ::T.nilable(Node), operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, value, operator_loc); end
 
     # See Node.accept.
@@ -1186,7 +1186,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#JCcK)
   class BackReferenceReadNode < Node
     # Initialize a new BackReferenceReadNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol).void }
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
@@ -1255,7 +1255,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#YmVnaW4KICBmb28KZW5kCg)
   class BeginNode < Node
     # Initialize a new BeginNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, begin_keyword_loc: ::T.nilable(Location), statements: ::T.nilable(StatementsNode), rescue_clause: ::T.nilable(RescueNode), else_clause: ::T.nilable(ElseNode), ensure_clause: ::T.nilable(EnsureNode), end_keyword_loc: ::T.nilable(Location)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, begin_keyword_loc: ::T.nilable(::T.any(Location, Integer)), statements: ::T.nilable(StatementsNode), rescue_clause: ::T.nilable(RescueNode), else_clause: ::T.nilable(ElseNode), ensure_clause: ::T.nilable(EnsureNode), end_keyword_loc: ::T.nilable(::T.any(Location, Integer))).void }
     def initialize(source, node_id, location, flags, begin_keyword_loc, statements, rescue_clause, else_clause, ensure_clause, end_keyword_loc); end
 
     # See Node.accept.
@@ -1394,7 +1394,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#YmFyKCZhcmdzKQo)
   class BlockArgumentNode < Node
     # Initialize a new BlockArgumentNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, expression: ::T.nilable(Node), operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, expression: ::T.nilable(Node), operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, expression, operator_loc); end
 
     # See Node.accept.
@@ -1480,7 +1480,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#YSB7IHw7IGJ8IH0K)
   class BlockLocalVariableNode < Node
     # Initialize a new BlockLocalVariableNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol).void }
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
@@ -1550,7 +1550,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#WzEsIDIsIDNdLmVhY2ggeyB8aXwgcHV0cyB4IH0K)
   class BlockNode < Node
     # Initialize a new BlockNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, locals: T::Array[Symbol], parameters: ::T.nilable(::T.any(BlockParametersNode, NumberedParametersNode, ItParametersNode)), body: ::T.nilable(::T.any(StatementsNode, BeginNode)), opening_loc: Location, closing_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, locals: T::Array[Symbol], parameters: ::T.nilable(::T.any(BlockParametersNode, NumberedParametersNode, ItParametersNode)), body: ::T.nilable(::T.any(StatementsNode, BeginNode)), opening_loc: ::T.any(Location, Integer), closing_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, locals, parameters, body, opening_loc, closing_loc); end
 
     # See Node.accept.
@@ -1683,7 +1683,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ZGVmIGEoJmIpCgplbmQK)
   class BlockParameterNode < Node
     # Initialize a new BlockParameterNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: ::T.nilable(Symbol), name_loc: ::T.nilable(Location), operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: ::T.nilable(Symbol), name_loc: ::T.nilable(::T.any(Location, Integer)), operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc); end
 
     # See Node.accept.
@@ -1795,7 +1795,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#LT4gKGEsIGIgPSAxOyBsb2NhbCkgeyB9Cgpmb28gZG8gfGEsIGIgPSAxOyBsb2NhbHwKCmVuZAo)
   class BlockParametersNode < Node
     # Initialize a new BlockParametersNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, parameters: ::T.nilable(ParametersNode), locals: T::Array[BlockLocalVariableNode], opening_loc: ::T.nilable(Location), closing_loc: ::T.nilable(Location)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, parameters: ::T.nilable(ParametersNode), locals: T::Array[BlockLocalVariableNode], opening_loc: ::T.nilable(::T.any(Location, Integer)), closing_loc: ::T.nilable(::T.any(Location, Integer))).void }
     def initialize(source, node_id, location, flags, parameters, locals, opening_loc, closing_loc); end
 
     # See Node.accept.
@@ -1928,7 +1928,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#YnJlYWsgZm9vCg)
   class BreakNode < Node
     # Initialize a new BreakNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, arguments: ::T.nilable(ArgumentsNode), keyword_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, arguments: ::T.nilable(ArgumentsNode), keyword_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, arguments, keyword_loc); end
 
     # See Node.accept.
@@ -2014,7 +2014,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vLmJhciAmJj0gdmFsdWUK)
   class CallAndWriteNode < Node
     # Initialize a new CallAndWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(Location), message_loc: ::T.nilable(Location), read_name: Symbol, write_name: Symbol, operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(::T.any(Location, Integer)), message_loc: ::T.nilable(::T.any(Location, Integer)), read_name: Symbol, write_name: Symbol, operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, receiver, call_operator_loc, message_loc, read_name, write_name, operator_loc, value); end
 
     # See Node.accept.
@@ -2204,7 +2204,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vCgpmb28oKQoKK2ZvbwoKZm9vICsgYmFyCgpmb28uYmFyCgpmb28mLmJhcgo)
   class CallNode < Node
     # Initialize a new CallNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(Location), name: Symbol, message_loc: ::T.nilable(Location), opening_loc: ::T.nilable(Location), arguments: ::T.nilable(ArgumentsNode), closing_loc: ::T.nilable(Location), equal_loc: ::T.nilable(Location), block: ::T.nilable(::T.any(BlockNode, BlockArgumentNode))).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(::T.any(Location, Integer)), name: Symbol, message_loc: ::T.nilable(::T.any(Location, Integer)), opening_loc: ::T.nilable(::T.any(Location, Integer)), arguments: ::T.nilable(ArgumentsNode), closing_loc: ::T.nilable(::T.any(Location, Integer)), equal_loc: ::T.nilable(::T.any(Location, Integer)), block: ::T.nilable(::T.any(BlockNode, BlockArgumentNode))).void }
     def initialize(source, node_id, location, flags, receiver, call_operator_loc, name, message_loc, opening_loc, arguments, closing_loc, equal_loc, block); end
 
     # See Node.accept.
@@ -2431,7 +2431,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vLmJhciArPSBiYXoK)
   class CallOperatorWriteNode < Node
     # Initialize a new CallOperatorWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(Location), message_loc: ::T.nilable(Location), read_name: Symbol, write_name: Symbol, binary_operator: Symbol, binary_operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(::T.any(Location, Integer)), message_loc: ::T.nilable(::T.any(Location, Integer)), read_name: Symbol, write_name: Symbol, binary_operator: Symbol, binary_operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, receiver, call_operator_loc, message_loc, read_name, write_name, binary_operator, binary_operator_loc, value); end
 
     # See Node.accept.
@@ -2613,7 +2613,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vLmJhciB8fD0gdmFsdWUK)
   class CallOrWriteNode < Node
     # Initialize a new CallOrWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(Location), message_loc: ::T.nilable(Location), read_name: Symbol, write_name: Symbol, operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(::T.any(Location, Integer)), message_loc: ::T.nilable(::T.any(Location, Integer)), read_name: Symbol, write_name: Symbol, operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, receiver, call_operator_loc, message_loc, read_name, write_name, operator_loc, value); end
 
     # See Node.accept.
@@ -2796,7 +2796,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vLmJhciwgPSAxCgpiZWdpbgpyZXNjdWUgPT4gZm9vLmJhcgoKZW5kCgpmb3IgZm9vLmJhciBpbiBiYXogZG8gZW5kCg)
   class CallTargetNode < Node
     # Initialize a new CallTargetNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, receiver: Node, call_operator_loc: Location, name: Symbol, message_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, receiver: Node, call_operator_loc: ::T.any(Location, Integer), name: Symbol, message_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, receiver, call_operator_loc, name, message_loc); end
 
     # See Node.accept.
@@ -2929,7 +2929,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vID0-IFtiYXIgPT4gYmF6XQo)
   class CapturePatternNode < Node
     # Initialize a new CapturePatternNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, value: Node, target: LocalVariableTargetNode, operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, value: Node, target: LocalVariableTargetNode, operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, value, target, operator_loc); end
 
     # See Node.accept.
@@ -3028,7 +3028,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Y2FzZSB0cnVlCmluIGZhbHNlCmVuZAo)
   class CaseMatchNode < Node
     # Initialize a new CaseMatchNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, predicate: ::T.nilable(Node), conditions: T::Array[InNode], else_clause: ::T.nilable(ElseNode), case_keyword_loc: Location, end_keyword_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, predicate: ::T.nilable(Node), conditions: T::Array[InNode], else_clause: ::T.nilable(ElseNode), case_keyword_loc: ::T.any(Location, Integer), end_keyword_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, predicate, conditions, else_clause, case_keyword_loc, end_keyword_loc); end
 
     # See Node.accept.
@@ -3158,7 +3158,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Y2FzZSB0cnVlCndoZW4gZmFsc2UKZW5kCg)
   class CaseNode < Node
     # Initialize a new CaseNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, predicate: ::T.nilable(Node), conditions: T::Array[WhenNode], else_clause: ::T.nilable(ElseNode), case_keyword_loc: Location, end_keyword_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, predicate: ::T.nilable(Node), conditions: T::Array[WhenNode], else_clause: ::T.nilable(ElseNode), case_keyword_loc: ::T.any(Location, Integer), end_keyword_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, predicate, conditions, else_clause, case_keyword_loc, end_keyword_loc); end
 
     # See Node.accept.
@@ -3286,7 +3286,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Y2xhc3MgRm9vIGVuZAo)
   class ClassNode < Node
     # Initialize a new ClassNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, locals: T::Array[Symbol], class_keyword_loc: Location, constant_path: ::T.any(ConstantReadNode, ConstantPathNode), inheritance_operator_loc: ::T.nilable(Location), superclass: ::T.nilable(Node), body: ::T.nilable(::T.any(StatementsNode, BeginNode)), end_keyword_loc: Location, name: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, locals: T::Array[Symbol], class_keyword_loc: ::T.any(Location, Integer), constant_path: ::T.any(ConstantReadNode, ConstantPathNode), inheritance_operator_loc: ::T.nilable(::T.any(Location, Integer)), superclass: ::T.nilable(Node), body: ::T.nilable(::T.any(StatementsNode, BeginNode)), end_keyword_loc: ::T.any(Location, Integer), name: Symbol).void }
     def initialize(source, node_id, location, flags, locals, class_keyword_loc, constant_path, inheritance_operator_loc, superclass, body, end_keyword_loc, name); end
 
     # See Node.accept.
@@ -3441,7 +3441,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#QEB0YXJnZXQgJiY9IHZhbHVlCg)
   class ClassVariableAndWriteNode < Node
     # Initialize a new ClassVariableAndWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
@@ -3554,7 +3554,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#QEB0YXJnZXQgKz0gdmFsdWUK)
   class ClassVariableOperatorWriteNode < Node
     # Initialize a new ClassVariableOperatorWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, binary_operator_loc: Location, value: Node, binary_operator: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), binary_operator_loc: ::T.any(Location, Integer), value: Node, binary_operator: Symbol).void }
     def initialize(source, node_id, location, flags, name, name_loc, binary_operator_loc, value, binary_operator); end
 
     # See Node.accept.
@@ -3639,7 +3639,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#QEB0YXJnZXQgfHw9IHZhbHVlCg)
   class ClassVariableOrWriteNode < Node
     # Initialize a new ClassVariableOrWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
@@ -3724,7 +3724,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#QEBmb28K)
   class ClassVariableReadNode < Node
     # Initialize a new ClassVariableReadNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol).void }
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
@@ -3791,7 +3791,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#QEBmb28sIEBAYmFyID0gYmF6Cg)
   class ClassVariableTargetNode < Node
     # Initialize a new ClassVariableTargetNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol).void }
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
@@ -3850,7 +3850,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#QEBmb28gPSAxCg)
   class ClassVariableWriteNode < Node
     # Initialize a new ClassVariableWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, value: Node, operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), value: Node, operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, name, name_loc, value, operator_loc); end
 
     # See Node.accept.
@@ -3967,7 +3967,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#VGFyZ2V0ICYmPSB2YWx1ZQo)
   class ConstantAndWriteNode < Node
     # Initialize a new ConstantAndWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
@@ -4052,7 +4052,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#VGFyZ2V0ICs9IHZhbHVlCg)
   class ConstantOperatorWriteNode < Node
     # Initialize a new ConstantOperatorWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, binary_operator_loc: Location, value: Node, binary_operator: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), binary_operator_loc: ::T.any(Location, Integer), value: Node, binary_operator: Symbol).void }
     def initialize(source, node_id, location, flags, name, name_loc, binary_operator_loc, value, binary_operator); end
 
     # See Node.accept.
@@ -4137,7 +4137,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#VGFyZ2V0IHx8PSB2YWx1ZQo)
   class ConstantOrWriteNode < Node
     # Initialize a new ConstantOrWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
@@ -4222,7 +4222,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#UGFyZW50OjpDaGlsZCAmJj0gdmFsdWUK)
   class ConstantPathAndWriteNode < Node
     # Initialize a new ConstantPathAndWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, target: ConstantPathNode, operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, target: ConstantPathNode, operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, target, operator_loc, value); end
 
     # See Node.accept.
@@ -4298,7 +4298,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Rm9vOjpCYXIK)
   class ConstantPathNode < Node
     # Initialize a new ConstantPathNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, parent: ::T.nilable(Node), name: ::T.nilable(Symbol), delimiter_loc: Location, name_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, parent: ::T.nilable(Node), name: ::T.nilable(Symbol), delimiter_loc: ::T.any(Location, Integer), name_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, parent, name, delimiter_loc, name_loc); end
 
     # See Node.accept.
@@ -4414,7 +4414,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#UGFyZW50OjpDaGlsZCArPSB2YWx1ZQo)
   class ConstantPathOperatorWriteNode < Node
     # Initialize a new ConstantPathOperatorWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, target: ConstantPathNode, binary_operator_loc: Location, value: Node, binary_operator: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, target: ConstantPathNode, binary_operator_loc: ::T.any(Location, Integer), value: Node, binary_operator: Symbol).void }
     def initialize(source, node_id, location, flags, target, binary_operator_loc, value, binary_operator); end
 
     # See Node.accept.
@@ -4490,7 +4490,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#UGFyZW50OjpDaGlsZCB8fD0gdmFsdWUK)
   class ConstantPathOrWriteNode < Node
     # Initialize a new ConstantPathOrWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, target: ConstantPathNode, operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, target: ConstantPathNode, operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, target, operator_loc, value); end
 
     # See Node.accept.
@@ -4566,7 +4566,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Rm9vOjpGb28sIEJhcjo6QmFyID0gYmF6Cg)
   class ConstantPathTargetNode < Node
     # Initialize a new ConstantPathTargetNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, parent: ::T.nilable(Node), name: ::T.nilable(Symbol), delimiter_loc: Location, name_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, parent: ::T.nilable(Node), name: ::T.nilable(Symbol), delimiter_loc: ::T.any(Location, Integer), name_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, parent, name, delimiter_loc, name_loc); end
 
     # See Node.accept.
@@ -4654,7 +4654,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#OjpGb28gPSAxCgpGb286OkJhciA9IDEKCjo6Rm9vOjpCYXIgPSAxCg)
   class ConstantPathWriteNode < Node
     # Initialize a new ConstantPathWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, target: ConstantPathNode, operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, target: ConstantPathNode, operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, target, operator_loc, value); end
 
     # See Node.accept.
@@ -4751,7 +4751,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Rm9vCg)
   class ConstantReadNode < Node
     # Initialize a new ConstantReadNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol).void }
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
@@ -4818,7 +4818,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Rm9vLCBCYXIgPSBiYXoK)
   class ConstantTargetNode < Node
     # Initialize a new ConstantTargetNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol).void }
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
@@ -4877,7 +4877,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Rm9vID0gMQo)
   class ConstantWriteNode < Node
     # Initialize a new ConstantWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, value: Node, operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), value: Node, operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, name, name_loc, value, operator_loc); end
 
     # See Node.accept.
@@ -4995,7 +4995,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ZGVmIG1ldGhvZAplbmQK)
   class DefNode < Node
     # Initialize a new DefNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, receiver: ::T.nilable(Node), parameters: ::T.nilable(ParametersNode), body: ::T.nilable(::T.any(StatementsNode, BeginNode)), locals: T::Array[Symbol], def_keyword_loc: Location, operator_loc: ::T.nilable(Location), lparen_loc: ::T.nilable(Location), rparen_loc: ::T.nilable(Location), equal_loc: ::T.nilable(Location), end_keyword_loc: ::T.nilable(Location)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), receiver: ::T.nilable(Node), parameters: ::T.nilable(ParametersNode), body: ::T.nilable(::T.any(StatementsNode, BeginNode)), locals: T::Array[Symbol], def_keyword_loc: ::T.any(Location, Integer), operator_loc: ::T.nilable(::T.any(Location, Integer)), lparen_loc: ::T.nilable(::T.any(Location, Integer)), rparen_loc: ::T.nilable(::T.any(Location, Integer)), equal_loc: ::T.nilable(::T.any(Location, Integer)), end_keyword_loc: ::T.nilable(::T.any(Location, Integer))).void }
     def initialize(source, node_id, location, flags, name, name_loc, receiver, parameters, body, locals, def_keyword_loc, operator_loc, lparen_loc, rparen_loc, equal_loc, end_keyword_loc); end
 
     # See Node.accept.
@@ -5157,7 +5157,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ZGVmaW5lZD8oYSkK)
   class DefinedNode < Node
     # Initialize a new DefinedNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, lparen_loc: ::T.nilable(Location), value: Node, rparen_loc: ::T.nilable(Location), keyword_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, lparen_loc: ::T.nilable(::T.any(Location, Integer)), value: Node, rparen_loc: ::T.nilable(::T.any(Location, Integer)), keyword_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, lparen_loc, value, rparen_loc, keyword_loc); end
 
     # See Node.accept.
@@ -5255,7 +5255,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#aWYgYSB0aGVuIGIgZWxzZSBjIGVuZAo)
   class ElseNode < Node
     # Initialize a new ElseNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, else_keyword_loc: Location, statements: ::T.nilable(StatementsNode), end_keyword_loc: ::T.nilable(Location)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, else_keyword_loc: ::T.any(Location, Integer), statements: ::T.nilable(StatementsNode), end_keyword_loc: ::T.nilable(::T.any(Location, Integer))).void }
     def initialize(source, node_id, location, flags, else_keyword_loc, statements, end_keyword_loc); end
 
     # See Node.accept.
@@ -5340,7 +5340,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ImZvbyAje2Jhcn0iCg)
   class EmbeddedStatementsNode < Node
     # Initialize a new EmbeddedStatementsNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, opening_loc: Location, statements: ::T.nilable(StatementsNode), closing_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, opening_loc: ::T.any(Location, Integer), statements: ::T.nilable(StatementsNode), closing_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, opening_loc, statements, closing_loc); end
 
     # See Node.accept.
@@ -5425,7 +5425,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ImZvbyAjQGJhciIK)
   class EmbeddedVariableNode < Node
     # Initialize a new EmbeddedVariableNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, operator_loc: Location, variable: ::T.any(InstanceVariableReadNode, ClassVariableReadNode, GlobalVariableReadNode, BackReferenceReadNode, NumberedReferenceReadNode)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, operator_loc: ::T.any(Location, Integer), variable: ::T.any(InstanceVariableReadNode, ClassVariableReadNode, GlobalVariableReadNode, BackReferenceReadNode, NumberedReferenceReadNode)).void }
     def initialize(source, node_id, location, flags, operator_loc, variable); end
 
     # See Node.accept.
@@ -5501,7 +5501,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#YmVnaW4KICBmb28KZW5zdXJlCgogIGJhcgplbmQK)
   class EnsureNode < Node
     # Initialize a new EnsureNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, ensure_keyword_loc: Location, statements: ::T.nilable(StatementsNode), end_keyword_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, ensure_keyword_loc: ::T.any(Location, Integer), statements: ::T.nilable(StatementsNode), end_keyword_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, ensure_keyword_loc, statements, end_keyword_loc); end
 
     # See Node.accept.
@@ -5579,7 +5579,7 @@ module Prism
   # Represents a node that is either missing or unexpected and results in a syntax error.
   class ErrorRecoveryNode < Node
     # Initialize a new ErrorRecoveryNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, unexpected: ::T.nilable(Node)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, unexpected: ::T.nilable(Node)).void }
     def initialize(source, node_id, location, flags, unexpected); end
 
     # See Node.accept.
@@ -5638,7 +5638,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ZmFsc2UK)
   class FalseNode < Node
     # Initialize a new FalseNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer).void }
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
@@ -5702,7 +5702,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vIGluICpiYXIsIGJheiwgKnF1eAoKZm9vIGluIFsqYmFyLCBiYXosICpxdXhdCgpmb28gaW4gRm9vKCpiYXIsIGJheiwgKnF1eCkKCmZvbyA9PiAqYmFyLCBiYXosICpxdXgK)
   class FindPatternNode < Node
     # Initialize a new FindPatternNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, constant: ::T.nilable(::T.any(ConstantPathNode, ConstantReadNode)), left: SplatNode, requireds: T::Array[Node], right: SplatNode, opening_loc: ::T.nilable(Location), closing_loc: ::T.nilable(Location)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, constant: ::T.nilable(::T.any(ConstantPathNode, ConstantReadNode)), left: SplatNode, requireds: T::Array[Node], right: SplatNode, opening_loc: ::T.nilable(::T.any(Location, Integer)), closing_loc: ::T.nilable(::T.any(Location, Integer))).void }
     def initialize(source, node_id, location, flags, constant, left, requireds, right, opening_loc, closing_loc); end
 
     # See Node.accept.
@@ -5856,7 +5856,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#YmF6IGlmIGZvbyAuLiBiYXIK)
   class FlipFlopNode < Node
     # Initialize a new FlipFlopNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, left: ::T.nilable(Node), right: ::T.nilable(Node), operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, left: ::T.nilable(Node), right: ::T.nilable(Node), operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, left, right, operator_loc); end
 
     # See Node.accept.
@@ -5936,7 +5936,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#MS4wCg)
   class FloatNode < Node
     # Initialize a new FloatNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, value: Float).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, value: Float).void }
     def initialize(source, node_id, location, flags, value); end
 
     # See Node.accept.
@@ -5995,7 +5995,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9yIGkgaW4gYSBlbmQK)
   class ForNode < Node
     # Initialize a new ForNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, index: ::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode, MultiTargetNode), collection: Node, statements: ::T.nilable(StatementsNode), for_keyword_loc: Location, in_keyword_loc: Location, do_keyword_loc: ::T.nilable(Location), end_keyword_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, index: ::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode, MultiTargetNode), collection: Node, statements: ::T.nilable(StatementsNode), for_keyword_loc: ::T.any(Location, Integer), in_keyword_loc: ::T.any(Location, Integer), do_keyword_loc: ::T.nilable(::T.any(Location, Integer)), end_keyword_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, index, collection, statements, for_keyword_loc, in_keyword_loc, do_keyword_loc, end_keyword_loc); end
 
     # See Node.accept.
@@ -6167,7 +6167,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ZGVmIGZvbyguLi4pCiAgYmFyKC4uLikKCmVuZAo)
   class ForwardingArgumentsNode < Node
     # Initialize a new ForwardingArgumentsNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer).void }
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
@@ -6223,7 +6223,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ZGVmIGZvbyguLi4pCgplbmQK)
   class ForwardingParameterNode < Node
     # Initialize a new ForwardingParameterNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer).void }
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
@@ -6283,7 +6283,7 @@ module Prism
   # If it has any other arguments, it would be a `SuperNode` instead.
   class ForwardingSuperNode < Node
     # Initialize a new ForwardingSuperNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, keyword_loc: Location, block: ::T.nilable(BlockNode)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, keyword_loc: ::T.any(Location, Integer), block: ::T.nilable(BlockNode)).void }
     def initialize(source, node_id, location, flags, keyword_loc, block); end
 
     # See Node.accept.
@@ -6359,7 +6359,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#JHRhcmdldCAmJj0gdmFsdWUK)
   class GlobalVariableAndWriteNode < Node
     # Initialize a new GlobalVariableAndWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
@@ -6444,7 +6444,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#JHRhcmdldCArPSB2YWx1ZQo)
   class GlobalVariableOperatorWriteNode < Node
     # Initialize a new GlobalVariableOperatorWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, binary_operator_loc: Location, value: Node, binary_operator: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), binary_operator_loc: ::T.any(Location, Integer), value: Node, binary_operator: Symbol).void }
     def initialize(source, node_id, location, flags, name, name_loc, binary_operator_loc, value, binary_operator); end
 
     # See Node.accept.
@@ -6529,7 +6529,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#JHRhcmdldCB8fD0gdmFsdWUK)
   class GlobalVariableOrWriteNode < Node
     # Initialize a new GlobalVariableOrWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
@@ -6614,7 +6614,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#JGZvbwo)
   class GlobalVariableReadNode < Node
     # Initialize a new GlobalVariableReadNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol).void }
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
@@ -6681,7 +6681,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#JGZvbywgJGJhciA9IGJhego)
   class GlobalVariableTargetNode < Node
     # Initialize a new GlobalVariableTargetNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol).void }
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
@@ -6740,7 +6740,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#JGZvbyA9IDEK)
   class GlobalVariableWriteNode < Node
     # Initialize a new GlobalVariableWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, value: Node, operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), value: Node, operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, name, name_loc, value, operator_loc); end
 
     # See Node.accept.
@@ -6857,7 +6857,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#eyBhID0-IGIgfQo)
   class HashNode < Node
     # Initialize a new HashNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, opening_loc: Location, elements: T::Array[::T.any(AssocNode, AssocSplatNode)], closing_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, opening_loc: ::T.any(Location, Integer), elements: T::Array[::T.any(AssocNode, AssocSplatNode)], closing_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, opening_loc, elements, closing_loc); end
 
     # See Node.accept.
@@ -6975,7 +6975,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vID0-IHsgYTogMSwgYjogMiB9Cgpmb28gPT4geyBhOiAxLCBiOiAyLCAqKmMgfQoKZm9vID0-IEJhclthOiAxLCBiOiAyXQoKZm9vIGluIHsgYTogMSwgYjogMiB9Cg)
   class HashPatternNode < Node
     # Initialize a new HashPatternNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, constant: ::T.nilable(::T.any(ConstantPathNode, ConstantReadNode)), elements: T::Array[AssocNode], rest: ::T.nilable(::T.any(AssocSplatNode, NoKeywordsParameterNode)), opening_loc: ::T.nilable(Location), closing_loc: ::T.nilable(Location)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, constant: ::T.nilable(::T.any(ConstantPathNode, ConstantReadNode)), elements: T::Array[AssocNode], rest: ::T.nilable(::T.any(AssocSplatNode, NoKeywordsParameterNode)), opening_loc: ::T.nilable(::T.any(Location, Integer)), closing_loc: ::T.nilable(::T.any(Location, Integer))).void }
     def initialize(source, node_id, location, flags, constant, elements, rest, opening_loc, closing_loc); end
 
     # See Node.accept.
@@ -7124,7 +7124,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#YmFyIGlmIGZvbwoKaWYgZm9vIHRoZW4gYmFyIGVuZAoKZm9vID8gYmFyIDogYmF6Cg)
   class IfNode < Node
     # Initialize a new IfNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, if_keyword_loc: ::T.nilable(Location), predicate: Node, then_keyword_loc: ::T.nilable(Location), statements: ::T.nilable(StatementsNode), subsequent: ::T.nilable(::T.any(ElseNode, IfNode)), end_keyword_loc: ::T.nilable(Location)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, if_keyword_loc: ::T.nilable(::T.any(Location, Integer)), predicate: Node, then_keyword_loc: ::T.nilable(::T.any(Location, Integer)), statements: ::T.nilable(StatementsNode), subsequent: ::T.nilable(::T.any(ElseNode, IfNode)), end_keyword_loc: ::T.nilable(::T.any(Location, Integer))).void }
     def initialize(source, node_id, location, flags, if_keyword_loc, predicate, then_keyword_loc, statements, subsequent, end_keyword_loc); end
 
     # See Node.accept.
@@ -7300,7 +7300,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#MS4waQo)
   class ImaginaryNode < Node
     # Initialize a new ImaginaryNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, numeric: ::T.any(FloatNode, IntegerNode, RationalNode)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, numeric: ::T.any(FloatNode, IntegerNode, RationalNode)).void }
     def initialize(source, node_id, location, flags, numeric); end
 
     # See Node.accept.
@@ -7365,7 +7365,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#eyBmb286IH0KCnsgRm9vOiB9Cgpmb28gaW4geyBiYXI6IH0K)
   class ImplicitNode < Node
     # Initialize a new ImplicitNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, value: ::T.any(LocalVariableReadNode, ItLocalVariableReadNode, CallNode, ConstantReadNode, LocalVariableTargetNode)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, value: ::T.any(LocalVariableReadNode, ItLocalVariableReadNode, CallNode, ConstantReadNode, LocalVariableTargetNode)).void }
     def initialize(source, node_id, location, flags, value); end
 
     # See Node.accept.
@@ -7433,7 +7433,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vIHsgfGJhcix8IH0KCmZvbyBpbiBbYmFyLF0KCmZvciBmb28sIGluIGJhciBkbyBlbmQKCmZvbywgPSBiYXIK)
   class ImplicitRestNode < Node
     # Initialize a new ImplicitRestNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer).void }
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
@@ -7488,7 +7488,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Y2FzZSBhOyBpbiBiIHRoZW4gYyBlbmQK)
   class InNode < Node
     # Initialize a new InNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, pattern: Node, statements: ::T.nilable(StatementsNode), in_keyword_loc: Location, then_keyword_loc: ::T.nilable(Location)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, pattern: Node, statements: ::T.nilable(StatementsNode), in_keyword_loc: ::T.any(Location, Integer), then_keyword_loc: ::T.nilable(::T.any(Location, Integer))).void }
     def initialize(source, node_id, location, flags, pattern, statements, in_keyword_loc, then_keyword_loc); end
 
     # See Node.accept.
@@ -7577,7 +7577,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vLmJhcltiYXpdICYmPSB2YWx1ZQo)
   class IndexAndWriteNode < Node
     # Initialize a new IndexAndWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(Location), opening_loc: Location, arguments: ::T.nilable(ArgumentsNode), closing_loc: Location, block: ::T.nilable(BlockArgumentNode), operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(::T.any(Location, Integer)), opening_loc: ::T.any(Location, Integer), arguments: ::T.nilable(ArgumentsNode), closing_loc: ::T.any(Location, Integer), block: ::T.nilable(BlockArgumentNode), operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, receiver, call_operator_loc, opening_loc, arguments, closing_loc, block, operator_loc, value); end
 
     # See Node.accept.
@@ -7716,7 +7716,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vLmJhcltiYXpdICs9IHZhbHVlCg)
   class IndexOperatorWriteNode < Node
     # Initialize a new IndexOperatorWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(Location), opening_loc: Location, arguments: ::T.nilable(ArgumentsNode), closing_loc: Location, block: ::T.nilable(BlockArgumentNode), binary_operator: Symbol, binary_operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(::T.any(Location, Integer)), opening_loc: ::T.any(Location, Integer), arguments: ::T.nilable(ArgumentsNode), closing_loc: ::T.any(Location, Integer), block: ::T.nilable(BlockArgumentNode), binary_operator: Symbol, binary_operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, receiver, call_operator_loc, opening_loc, arguments, closing_loc, block, binary_operator, binary_operator_loc, value); end
 
     # See Node.accept.
@@ -7855,7 +7855,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vLmJhcltiYXpdIHx8PSB2YWx1ZQo)
   class IndexOrWriteNode < Node
     # Initialize a new IndexOrWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(Location), opening_loc: Location, arguments: ::T.nilable(ArgumentsNode), closing_loc: Location, block: ::T.nilable(BlockArgumentNode), operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, receiver: ::T.nilable(Node), call_operator_loc: ::T.nilable(::T.any(Location, Integer)), opening_loc: ::T.any(Location, Integer), arguments: ::T.nilable(ArgumentsNode), closing_loc: ::T.any(Location, Integer), block: ::T.nilable(BlockArgumentNode), operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, receiver, call_operator_loc, opening_loc, arguments, closing_loc, block, operator_loc, value); end
 
     # See Node.accept.
@@ -8002,7 +8002,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vW2Jhcl0sID0gMQoKYmVnaW4KcmVzY3VlID0-IGZvb1tiYXJdCgplbmQKCmZvciBmb29bYmFyXSBpbiBiYXogZG8gZW5kCg)
   class IndexTargetNode < Node
     # Initialize a new IndexTargetNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, receiver: Node, opening_loc: Location, arguments: ::T.nilable(ArgumentsNode), closing_loc: Location, block: ::T.nilable(BlockArgumentNode)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, receiver: Node, opening_loc: ::T.any(Location, Integer), arguments: ::T.nilable(ArgumentsNode), closing_loc: ::T.any(Location, Integer), block: ::T.nilable(BlockArgumentNode)).void }
     def initialize(source, node_id, location, flags, receiver, opening_loc, arguments, closing_loc, block); end
 
     # See Node.accept.
@@ -8111,7 +8111,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#QHRhcmdldCAmJj0gdmFsdWUK)
   class InstanceVariableAndWriteNode < Node
     # Initialize a new InstanceVariableAndWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
@@ -8196,7 +8196,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#QHRhcmdldCArPSB2YWx1ZQo)
   class InstanceVariableOperatorWriteNode < Node
     # Initialize a new InstanceVariableOperatorWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, binary_operator_loc: Location, value: Node, binary_operator: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), binary_operator_loc: ::T.any(Location, Integer), value: Node, binary_operator: Symbol).void }
     def initialize(source, node_id, location, flags, name, name_loc, binary_operator_loc, value, binary_operator); end
 
     # See Node.accept.
@@ -8281,7 +8281,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#QHRhcmdldCB8fD0gdmFsdWUK)
   class InstanceVariableOrWriteNode < Node
     # Initialize a new InstanceVariableOrWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
@@ -8366,7 +8366,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#QGZvbwo)
   class InstanceVariableReadNode < Node
     # Initialize a new InstanceVariableReadNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol).void }
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
@@ -8433,7 +8433,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#QGZvbywgQGJhciA9IGJhego)
   class InstanceVariableTargetNode < Node
     # Initialize a new InstanceVariableTargetNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol).void }
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
@@ -8492,7 +8492,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#QGZvbyA9IDEK)
   class InstanceVariableWriteNode < Node
     # Initialize a new InstanceVariableWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, value: Node, operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), value: Node, operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, name, name_loc, value, operator_loc); end
 
     # See Node.accept.
@@ -8609,7 +8609,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#MQo)
   class IntegerNode < Node
     # Initialize a new IntegerNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, value: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, value: Integer).void }
     def initialize(source, node_id, location, flags, value); end
 
     # See Node.accept.
@@ -8684,7 +8684,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#aWYgL2ZvbyAje2Jhcn0gYmF6LyB0aGVuIGVuZAo)
   class InterpolatedMatchLastLineNode < Node
     # Initialize a new InterpolatedMatchLastLineNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, opening_loc: Location, parts: T::Array[::T.any(StringNode, EmbeddedStatementsNode, EmbeddedVariableNode)], closing_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, opening_loc: ::T.any(Location, Integer), parts: T::Array[::T.any(StringNode, EmbeddedStatementsNode, EmbeddedVariableNode)], closing_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, opening_loc, parts, closing_loc); end
 
     # See Node.accept.
@@ -8813,7 +8813,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#L2ZvbyAje2Jhcn0gYmF6Lwo)
   class InterpolatedRegularExpressionNode < Node
     # Initialize a new InterpolatedRegularExpressionNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, opening_loc: Location, parts: T::Array[::T.any(StringNode, EmbeddedStatementsNode, EmbeddedVariableNode)], closing_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, opening_loc: ::T.any(Location, Integer), parts: T::Array[::T.any(StringNode, EmbeddedStatementsNode, EmbeddedVariableNode)], closing_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, opening_loc, parts, closing_loc); end
 
     # See Node.accept.
@@ -8942,7 +8942,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ImZvbyAje2Jhcn0gYmF6Igo)
   class InterpolatedStringNode < Node
     # Initialize a new InterpolatedStringNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, opening_loc: ::T.nilable(Location), parts: T::Array[::T.any(StringNode, EmbeddedStatementsNode, EmbeddedVariableNode, InterpolatedStringNode)], closing_loc: ::T.nilable(Location)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, opening_loc: ::T.nilable(::T.any(Location, Integer)), parts: T::Array[::T.any(StringNode, EmbeddedStatementsNode, EmbeddedVariableNode, InterpolatedStringNode)], closing_loc: ::T.nilable(::T.any(Location, Integer))).void }
     def initialize(source, node_id, location, flags, opening_loc, parts, closing_loc); end
 
     # See Node.accept.
@@ -9034,7 +9034,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#OiJmb28gI3tiYXJ9IGJheiIK)
   class InterpolatedSymbolNode < Node
     # Initialize a new InterpolatedSymbolNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, opening_loc: ::T.nilable(Location), parts: T::Array[::T.any(StringNode, EmbeddedStatementsNode, EmbeddedVariableNode)], closing_loc: ::T.nilable(Location)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, opening_loc: ::T.nilable(::T.any(Location, Integer)), parts: T::Array[::T.any(StringNode, EmbeddedStatementsNode, EmbeddedVariableNode)], closing_loc: ::T.nilable(::T.any(Location, Integer))).void }
     def initialize(source, node_id, location, flags, opening_loc, parts, closing_loc); end
 
     # See Node.accept.
@@ -9119,7 +9119,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#YGZvbyAje2Jhcn0gYmF6YAo)
   class InterpolatedXStringNode < Node
     # Initialize a new InterpolatedXStringNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, opening_loc: Location, parts: T::Array[::T.any(StringNode, EmbeddedStatementsNode, EmbeddedVariableNode)], closing_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, opening_loc: ::T.any(Location, Integer), parts: T::Array[::T.any(StringNode, EmbeddedStatementsNode, EmbeddedVariableNode)], closing_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, opening_loc, parts, closing_loc); end
 
     # See Node.accept.
@@ -9204,7 +9204,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#LT4geyBpdCB9Cg)
   class ItLocalVariableReadNode < Node
     # Initialize a new ItLocalVariableReadNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer).void }
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
@@ -9259,7 +9259,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#LT4geyBpdCArIGl0IH0K)
   class ItParametersNode < Node
     # Initialize a new ItParametersNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer).void }
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
@@ -9314,7 +9314,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vKGE6IGIpCg)
   class KeywordHashNode < Node
     # Initialize a new KeywordHashNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, elements: T::Array[::T.any(AssocNode, AssocSplatNode)]).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, elements: T::Array[::T.any(AssocNode, AssocSplatNode)]).void }
     def initialize(source, node_id, location, flags, elements); end
 
     # See Node.accept.
@@ -9378,7 +9378,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ZGVmIGEoKipiKQoKZW5kCg)
   class KeywordRestParameterNode < Node
     # Initialize a new KeywordRestParameterNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: ::T.nilable(Symbol), name_loc: ::T.nilable(Location), operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: ::T.nilable(Symbol), name_loc: ::T.nilable(::T.any(Location, Integer)), operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc); end
 
     # See Node.accept.
@@ -9463,7 +9463,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#LT4odmFsdWUpIHsgdmFsdWUgKiAyIH0K)
   class LambdaNode < Node
     # Initialize a new LambdaNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, locals: T::Array[Symbol], operator_loc: Location, opening_loc: Location, closing_loc: Location, parameters: ::T.nilable(::T.any(BlockParametersNode, NumberedParametersNode, ItParametersNode)), body: ::T.nilable(::T.any(StatementsNode, BeginNode))).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, locals: T::Array[Symbol], operator_loc: ::T.any(Location, Integer), opening_loc: ::T.any(Location, Integer), closing_loc: ::T.any(Location, Integer), parameters: ::T.nilable(::T.any(BlockParametersNode, NumberedParametersNode, ItParametersNode)), body: ::T.nilable(::T.any(StatementsNode, BeginNode))).void }
     def initialize(source, node_id, location, flags, locals, operator_loc, opening_loc, closing_loc, parameters, body); end
 
     # See Node.accept.
@@ -9569,7 +9569,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#dGFyZ2V0ICYmPSB2YWx1ZQo)
   class LocalVariableAndWriteNode < Node
     # Initialize a new LocalVariableAndWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name_loc: Location, operator_loc: Location, value: Node, name: Symbol, depth: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name_loc: ::T.any(Location, Integer), operator_loc: ::T.any(Location, Integer), value: Node, name: Symbol, depth: Integer).void }
     def initialize(source, node_id, location, flags, name_loc, operator_loc, value, name, depth); end
 
     # See Node.accept.
@@ -9658,7 +9658,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#dGFyZ2V0ICs9IHZhbHVlCg)
   class LocalVariableOperatorWriteNode < Node
     # Initialize a new LocalVariableOperatorWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name_loc: Location, binary_operator_loc: Location, value: Node, name: Symbol, binary_operator: Symbol, depth: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name_loc: ::T.any(Location, Integer), binary_operator_loc: ::T.any(Location, Integer), value: Node, name: Symbol, binary_operator: Symbol, depth: Integer).void }
     def initialize(source, node_id, location, flags, name_loc, binary_operator_loc, value, name, binary_operator, depth); end
 
     # See Node.accept.
@@ -9747,7 +9747,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#dGFyZ2V0IHx8PSB2YWx1ZQo)
   class LocalVariableOrWriteNode < Node
     # Initialize a new LocalVariableOrWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name_loc: Location, operator_loc: Location, value: Node, name: Symbol, depth: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name_loc: ::T.any(Location, Integer), operator_loc: ::T.any(Location, Integer), value: Node, name: Symbol, depth: Integer).void }
     def initialize(source, node_id, location, flags, name_loc, operator_loc, value, name, depth); end
 
     # See Node.accept.
@@ -9836,7 +9836,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vCg)
   class LocalVariableReadNode < Node
     # Initialize a new LocalVariableReadNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, depth: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, depth: Integer).void }
     def initialize(source, node_id, location, flags, name, depth); end
 
     # See Node.accept.
@@ -9928,7 +9928,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vLCBiYXIgPSBiYXoKCmZvbyA9PiBiYXoK)
   class LocalVariableTargetNode < Node
     # Initialize a new LocalVariableTargetNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, depth: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, depth: Integer).void }
     def initialize(source, node_id, location, flags, name, depth); end
 
     # See Node.accept.
@@ -9991,7 +9991,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vID0gMQo)
   class LocalVariableWriteNode < Node
     # Initialize a new LocalVariableWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, depth: Integer, name_loc: Location, value: Node, operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, depth: Integer, name_loc: ::T.any(Location, Integer), value: Node, operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, name, depth, name_loc, value, operator_loc); end
 
     # See Node.accept.
@@ -10130,7 +10130,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#aWYgL2Zvby9pIHRoZW4gZW5kCg)
   class MatchLastLineNode < Node
     # Initialize a new MatchLastLineNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, opening_loc: Location, content_loc: Location, closing_loc: Location, unescaped: String).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, opening_loc: ::T.any(Location, Integer), content_loc: ::T.any(Location, Integer), closing_loc: ::T.any(Location, Integer), unescaped: String).void }
     def initialize(source, node_id, location, flags, opening_loc, content_loc, closing_loc, unescaped); end
 
     # See Node.accept.
@@ -10272,7 +10272,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vIGluIGJhcgo)
   class MatchPredicateNode < Node
     # Initialize a new MatchPredicateNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, value: Node, pattern: Node, keyword_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, value: Node, pattern: Node, keyword_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, value, pattern, keyword_loc); end
 
     # See Node.accept.
@@ -10348,7 +10348,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vID0-IGJhcgo)
   class MatchRequiredNode < Node
     # Initialize a new MatchRequiredNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, value: Node, pattern: Node, operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, value: Node, pattern: Node, operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, value, pattern, operator_loc); end
 
     # See Node.accept.
@@ -10508,7 +10508,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Lyg_PGZvbz5iYXIpLyA9fiBiYXoK)
   class MatchWriteNode < Node
     # Initialize a new MatchWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, call: CallNode, targets: T::Array[LocalVariableTargetNode]).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, call: CallNode, targets: T::Array[LocalVariableTargetNode]).void }
     def initialize(source, node_id, location, flags, call, targets); end
 
     # See Node.accept.
@@ -10571,7 +10571,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#bW9kdWxlIEZvbyBlbmQK)
   class ModuleNode < Node
     # Initialize a new ModuleNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, locals: T::Array[Symbol], module_keyword_loc: Location, constant_path: ::T.any(ConstantReadNode, ConstantPathNode), body: ::T.nilable(::T.any(StatementsNode, BeginNode)), end_keyword_loc: Location, name: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, locals: T::Array[Symbol], module_keyword_loc: ::T.any(Location, Integer), constant_path: ::T.any(ConstantReadNode, ConstantPathNode), body: ::T.nilable(::T.any(StatementsNode, BeginNode)), end_keyword_loc: ::T.any(Location, Integer), name: Symbol).void }
     def initialize(source, node_id, location, flags, locals, module_keyword_loc, constant_path, body, end_keyword_loc, name); end
 
     # See Node.accept.
@@ -10677,7 +10677,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9yIGEsIGIgaW4gW1sxLCAyXSwgWzMsIDRdXQo)
   class MultiTargetNode < Node
     # Initialize a new MultiTargetNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, lefts: T::Array[::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode, MultiTargetNode, RequiredParameterNode)], rest: ::T.nilable(::T.any(ImplicitRestNode, SplatNode)), rights: T::Array[::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode, MultiTargetNode, RequiredParameterNode)], lparen_loc: ::T.nilable(Location), rparen_loc: ::T.nilable(Location)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, lefts: T::Array[::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode, MultiTargetNode, RequiredParameterNode)], rest: ::T.nilable(::T.any(ImplicitRestNode, SplatNode)), rights: T::Array[::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode, MultiTargetNode, RequiredParameterNode)], lparen_loc: ::T.nilable(::T.any(Location, Integer)), rparen_loc: ::T.nilable(::T.any(Location, Integer))).void }
     def initialize(source, node_id, location, flags, lefts, rest, rights, lparen_loc, rparen_loc); end
 
     # See Node.accept.
@@ -10832,7 +10832,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#YSwgYiwgYyA9IDEsIDIsIDMK)
   class MultiWriteNode < Node
     # Initialize a new MultiWriteNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, lefts: T::Array[::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode, MultiTargetNode)], rest: ::T.nilable(::T.any(ImplicitRestNode, SplatNode)), rights: T::Array[::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode, MultiTargetNode)], lparen_loc: ::T.nilable(Location), rparen_loc: ::T.nilable(Location), operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, lefts: T::Array[::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode, MultiTargetNode)], rest: ::T.nilable(::T.any(ImplicitRestNode, SplatNode)), rights: T::Array[::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode, MultiTargetNode)], lparen_loc: ::T.nilable(::T.any(Location, Integer)), rparen_loc: ::T.nilable(::T.any(Location, Integer)), operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, lefts, rest, rights, lparen_loc, rparen_loc, operator_loc, value); end
 
     # See Node.accept.
@@ -11018,7 +11018,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#bmV4dCAxCg)
   class NextNode < Node
     # Initialize a new NextNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, arguments: ::T.nilable(ArgumentsNode), keyword_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, arguments: ::T.nilable(ArgumentsNode), keyword_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, arguments, keyword_loc); end
 
     # See Node.accept.
@@ -11090,7 +11090,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#bmlsCg)
   class NilNode < Node
     # Initialize a new NilNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer).void }
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
@@ -11146,7 +11146,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ZGVmIGEoJm5pbCkKCmVuZAo)
   class NoBlockParameterNode < Node
     # Initialize a new NoBlockParameterNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, operator_loc: Location, keyword_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, operator_loc: ::T.any(Location, Integer), keyword_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, operator_loc, keyword_loc); end
 
     # See Node.accept.
@@ -11228,7 +11228,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ZGVmIGEoKipuaWwpCgplbmQK)
   class NoKeywordsParameterNode < Node
     # Initialize a new NoKeywordsParameterNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, operator_loc: Location, keyword_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, operator_loc: ::T.any(Location, Integer), keyword_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, operator_loc, keyword_loc); end
 
     # See Node.accept.
@@ -11309,7 +11309,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#LT4geyBfMSArIF8yIH0K)
   class NumberedParametersNode < Node
     # Initialize a new NumberedParametersNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, maximum: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, maximum: Integer).void }
     def initialize(source, node_id, location, flags, maximum); end
 
     # See Node.accept.
@@ -11368,7 +11368,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#JDEK)
   class NumberedReferenceReadNode < Node
     # Initialize a new NumberedReferenceReadNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, number: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, number: Integer).void }
     def initialize(source, node_id, location, flags, number); end
 
     # See Node.accept.
@@ -11438,7 +11438,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ZGVmIGEoYjogMSkKCmVuZAo)
   class OptionalKeywordParameterNode < Node
     # Initialize a new OptionalKeywordParameterNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, name, name_loc, value); end
 
     # See Node.accept.
@@ -11515,7 +11515,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ZGVmIGEoYiA9IDEpCgplbmQK)
   class OptionalParameterNode < Node
     # Initialize a new OptionalParameterNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location, operator_loc: Location, value: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer), operator_loc: ::T.any(Location, Integer), value: Node).void }
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc, value); end
 
     # See Node.accept.
@@ -11604,7 +11604,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#bGVmdCBvciByaWdodAo)
   class OrNode < Node
     # Initialize a new OrNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, left: Node, right: Node, operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, left: Node, right: Node, operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, left, right, operator_loc); end
 
     # See Node.accept.
@@ -11708,7 +11708,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ZGVmIGEoYiwgYywgZCkKCmVuZAo)
   class ParametersNode < Node
     # Initialize a new ParametersNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, requireds: T::Array[::T.any(RequiredParameterNode, MultiTargetNode)], optionals: T::Array[OptionalParameterNode], rest: ::T.nilable(::T.any(RestParameterNode, ImplicitRestNode)), posts: T::Array[::T.any(RequiredParameterNode, MultiTargetNode)], keywords: T::Array[::T.any(RequiredKeywordParameterNode, OptionalKeywordParameterNode)], keyword_rest: ::T.nilable(::T.any(KeywordRestParameterNode, ForwardingParameterNode, NoKeywordsParameterNode)), block: ::T.nilable(::T.any(BlockParameterNode, NoBlockParameterNode))).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, requireds: T::Array[::T.any(RequiredParameterNode, MultiTargetNode)], optionals: T::Array[OptionalParameterNode], rest: ::T.nilable(::T.any(RestParameterNode, ImplicitRestNode)), posts: T::Array[::T.any(RequiredParameterNode, MultiTargetNode)], keywords: T::Array[::T.any(RequiredKeywordParameterNode, OptionalKeywordParameterNode)], keyword_rest: ::T.nilable(::T.any(KeywordRestParameterNode, ForwardingParameterNode, NoKeywordsParameterNode)), block: ::T.nilable(::T.any(BlockParameterNode, NoBlockParameterNode))).void }
     def initialize(source, node_id, location, flags, requireds, optionals, rest, posts, keywords, keyword_rest, block); end
 
     # See Node.accept.
@@ -11791,7 +11791,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#KDEwICsgMzQpCg)
   class ParenthesesNode < Node
     # Initialize a new ParenthesesNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, body: ::T.nilable(Node), opening_loc: Location, closing_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, body: ::T.nilable(Node), opening_loc: ::T.any(Location, Integer), closing_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, body, opening_loc, closing_loc); end
 
     # See Node.accept.
@@ -11880,7 +11880,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vIGluIF4oYmFyKQo)
   class PinnedExpressionNode < Node
     # Initialize a new PinnedExpressionNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, expression: Node, operator_loc: Location, lparen_loc: Location, rparen_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, expression: Node, operator_loc: ::T.any(Location, Integer), lparen_loc: ::T.any(Location, Integer), rparen_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, expression, operator_loc, lparen_loc, rparen_loc); end
 
     # See Node.accept.
@@ -12006,7 +12006,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vIGluIF5iYXIK)
   class PinnedVariableNode < Node
     # Initialize a new PinnedVariableNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, variable: ::T.any(LocalVariableReadNode, InstanceVariableReadNode, ClassVariableReadNode, GlobalVariableReadNode, BackReferenceReadNode, NumberedReferenceReadNode, ItLocalVariableReadNode), operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, variable: ::T.any(LocalVariableReadNode, InstanceVariableReadNode, ClassVariableReadNode, GlobalVariableReadNode, BackReferenceReadNode, NumberedReferenceReadNode, ItLocalVariableReadNode), operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, variable, operator_loc); end
 
     # See Node.accept.
@@ -12092,7 +12092,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#RU5EIHsgZm9vIH0K)
   class PostExecutionNode < Node
     # Initialize a new PostExecutionNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, statements: ::T.nilable(StatementsNode), keyword_loc: Location, opening_loc: Location, closing_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, statements: ::T.nilable(StatementsNode), keyword_loc: ::T.any(Location, Integer), opening_loc: ::T.any(Location, Integer), closing_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, statements, keyword_loc, opening_loc, closing_loc); end
 
     # See Node.accept.
@@ -12190,7 +12190,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#QkVHSU4geyBmb28gfQo)
   class PreExecutionNode < Node
     # Initialize a new PreExecutionNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, statements: ::T.nilable(StatementsNode), keyword_loc: Location, opening_loc: Location, closing_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, statements: ::T.nilable(StatementsNode), keyword_loc: ::T.any(Location, Integer), opening_loc: ::T.any(Location, Integer), closing_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, statements, keyword_loc, opening_loc, closing_loc); end
 
     # See Node.accept.
@@ -12281,7 +12281,7 @@ module Prism
   # The top level node of any parse tree.
   class ProgramNode < Node
     # Initialize a new ProgramNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, locals: T::Array[Symbol], statements: StatementsNode).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, locals: T::Array[Symbol], statements: StatementsNode).void }
     def initialize(source, node_id, location, flags, locals, statements); end
 
     # See Node.accept.
@@ -12347,7 +12347,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#MS4uMgoKYyBpZiBhID1-IC9sZWZ0LyAuLi4gYiA9fiAvcmlnaHQvCg)
   class RangeNode < Node
     # Initialize a new RangeNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, left: ::T.nilable(Node), right: ::T.nilable(Node), operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, left: ::T.nilable(Node), right: ::T.nilable(Node), operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, left, right, operator_loc); end
 
     # See Node.accept.
@@ -12448,7 +12448,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#MS4wcgo)
   class RationalNode < Node
     # Initialize a new RationalNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, numerator: Integer, denominator: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, numerator: Integer, denominator: Integer).void }
     def initialize(source, node_id, location, flags, numerator, denominator); end
 
     # See Node.accept.
@@ -12539,7 +12539,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#cmVkbwo)
   class RedoNode < Node
     # Initialize a new RedoNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer).void }
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
@@ -12594,7 +12594,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#L2Zvby9pCg)
   class RegularExpressionNode < Node
     # Initialize a new RegularExpressionNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, opening_loc: Location, content_loc: Location, closing_loc: Location, unescaped: String).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, opening_loc: ::T.any(Location, Integer), content_loc: ::T.any(Location, Integer), closing_loc: ::T.any(Location, Integer), unescaped: String).void }
     def initialize(source, node_id, location, flags, opening_loc, content_loc, closing_loc, unescaped); end
 
     # See Node.accept.
@@ -12737,7 +12737,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ZGVmIGEoYjogKQoKZW5kCg)
   class RequiredKeywordParameterNode < Node
     # Initialize a new RequiredKeywordParameterNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol, name_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol, name_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, name, name_loc); end
 
     # See Node.accept.
@@ -12810,7 +12810,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ZGVmIGEoYikKCmVuZAo)
   class RequiredParameterNode < Node
     # Initialize a new RequiredParameterNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: Symbol).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: Symbol).void }
     def initialize(source, node_id, location, flags, name); end
 
     # See Node.accept.
@@ -12873,7 +12873,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vIHJlc2N1ZSBuaWwK)
   class RescueModifierNode < Node
     # Initialize a new RescueModifierNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, expression: Node, keyword_loc: Location, rescue_expression: Node).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, expression: Node, keyword_loc: ::T.any(Location, Integer), rescue_expression: Node).void }
     def initialize(source, node_id, location, flags, expression, keyword_loc, rescue_expression); end
 
     # See Node.accept.
@@ -12954,7 +12954,7 @@ module Prism
   # `Foo, *splat, Bar` are in the `exceptions` field. `ex` is in the `reference` field.
   class RescueNode < Node
     # Initialize a new RescueNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, keyword_loc: Location, exceptions: T::Array[Node], operator_loc: ::T.nilable(Location), reference: ::T.nilable(::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode)), then_keyword_loc: ::T.nilable(Location), statements: ::T.nilable(StatementsNode), subsequent: ::T.nilable(RescueNode)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, keyword_loc: ::T.any(Location, Integer), exceptions: T::Array[Node], operator_loc: ::T.nilable(::T.any(Location, Integer)), reference: ::T.nilable(::T.any(LocalVariableTargetNode, InstanceVariableTargetNode, ClassVariableTargetNode, GlobalVariableTargetNode, ConstantTargetNode, ConstantPathTargetNode, CallTargetNode, IndexTargetNode)), then_keyword_loc: ::T.nilable(::T.any(Location, Integer)), statements: ::T.nilable(StatementsNode), subsequent: ::T.nilable(RescueNode)).void }
     def initialize(source, node_id, location, flags, keyword_loc, exceptions, operator_loc, reference, then_keyword_loc, statements, subsequent); end
 
     # See Node.accept.
@@ -13065,7 +13065,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ZGVmIGEoKmIpCgplbmQK)
   class RestParameterNode < Node
     # Initialize a new RestParameterNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, name: ::T.nilable(Symbol), name_loc: ::T.nilable(Location), operator_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, name: ::T.nilable(Symbol), name_loc: ::T.nilable(::T.any(Location, Integer)), operator_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, name, name_loc, operator_loc); end
 
     # See Node.accept.
@@ -13150,7 +13150,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#cmV0cnkK)
   class RetryNode < Node
     # Initialize a new RetryNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer).void }
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
@@ -13205,7 +13205,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#cmV0dXJuIDEK)
   class ReturnNode < Node
     # Initialize a new ReturnNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, keyword_loc: Location, arguments: ::T.nilable(ArgumentsNode)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, keyword_loc: ::T.any(Location, Integer), arguments: ::T.nilable(ArgumentsNode)).void }
     def initialize(source, node_id, location, flags, keyword_loc, arguments); end
 
     # See Node.accept.
@@ -13277,7 +13277,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#c2VsZgo)
   class SelfNode < Node
     # Initialize a new SelfNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer).void }
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
@@ -13333,7 +13333,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#IyBzaGFyZWFibGVfY29uc3RhbnRfdmFsdWU6IGxpdGVyYWwKQyA9IHsgYTogMSB9Cg)
   class ShareableConstantNode < Node
     # Initialize a new ShareableConstantNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, write: ::T.any(ConstantWriteNode, ConstantAndWriteNode, ConstantOrWriteNode, ConstantOperatorWriteNode, ConstantPathWriteNode, ConstantPathAndWriteNode, ConstantPathOrWriteNode, ConstantPathOperatorWriteNode)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, write: ::T.any(ConstantWriteNode, ConstantAndWriteNode, ConstantOrWriteNode, ConstantOperatorWriteNode, ConstantPathWriteNode, ConstantPathAndWriteNode, ConstantPathOrWriteNode, ConstantPathOperatorWriteNode)).void }
     def initialize(source, node_id, location, flags, write); end
 
     # See Node.accept.
@@ -13404,7 +13404,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Y2xhc3MgPDwgc2VsZiBlbmQK)
   class SingletonClassNode < Node
     # Initialize a new SingletonClassNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, locals: T::Array[Symbol], class_keyword_loc: Location, operator_loc: Location, expression: Node, body: ::T.nilable(::T.any(StatementsNode, BeginNode)), end_keyword_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, locals: T::Array[Symbol], class_keyword_loc: ::T.any(Location, Integer), operator_loc: ::T.any(Location, Integer), expression: Node, body: ::T.nilable(::T.any(StatementsNode, BeginNode)), end_keyword_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, locals, class_keyword_loc, operator_loc, expression, body, end_keyword_loc); end
 
     # See Node.accept.
@@ -13510,7 +13510,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#X19FTkNPRElOR19fCg)
   class SourceEncodingNode < Node
     # Initialize a new SourceEncodingNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer).void }
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
@@ -13565,7 +13565,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#X19GSUxFX18K)
   class SourceFileNode < Node
     # Initialize a new SourceFileNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, filepath: String).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, filepath: String).void }
     def initialize(source, node_id, location, flags, filepath); end
 
     # See Node.accept.
@@ -13640,7 +13640,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#X19MSU5FX18K)
   class SourceLineNode < Node
     # Initialize a new SourceLineNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer).void }
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
@@ -13695,7 +13695,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#WyphXQo)
   class SplatNode < Node
     # Initialize a new SplatNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, operator_loc: Location, expression: ::T.nilable(Node)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, operator_loc: ::T.any(Location, Integer), expression: ::T.nilable(Node)).void }
     def initialize(source, node_id, location, flags, operator_loc, expression); end
 
     # See Node.accept.
@@ -13767,7 +13767,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Zm9vOyBiYXI7IGJhego)
   class StatementsNode < Node
     # Initialize a new StatementsNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, body: T::Array[Node]).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, body: T::Array[Node]).void }
     def initialize(source, node_id, location, flags, body); end
 
     # See Node.accept.
@@ -13840,7 +13840,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#ImZvbyIKCiV3W2Zvb10KCiJmb28gI3tiYXJ9IGJheiIK)
   class StringNode < Node
     # Initialize a new StringNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, opening_loc: ::T.nilable(Location), content_loc: Location, closing_loc: ::T.nilable(Location), unescaped: String).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, opening_loc: ::T.nilable(::T.any(Location, Integer)), content_loc: ::T.any(Location, Integer), closing_loc: ::T.nilable(::T.any(Location, Integer)), unescaped: String).void }
     def initialize(source, node_id, location, flags, opening_loc, content_loc, closing_loc, unescaped); end
 
     # See Node.accept.
@@ -13959,7 +13959,7 @@ module Prism
   # If no arguments are provided (except for a block), it would be a `ForwardingSuperNode` instead.
   class SuperNode < Node
     # Initialize a new SuperNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, keyword_loc: Location, lparen_loc: ::T.nilable(Location), arguments: ::T.nilable(ArgumentsNode), rparen_loc: ::T.nilable(Location), block: ::T.nilable(::T.any(BlockNode, BlockArgumentNode))).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, keyword_loc: ::T.any(Location, Integer), lparen_loc: ::T.nilable(::T.any(Location, Integer)), arguments: ::T.nilable(ArgumentsNode), rparen_loc: ::T.nilable(::T.any(Location, Integer)), block: ::T.nilable(::T.any(BlockNode, BlockArgumentNode))).void }
     def initialize(source, node_id, location, flags, keyword_loc, lparen_loc, arguments, rparen_loc, block); end
 
     # See Node.accept.
@@ -14063,7 +14063,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#OmZvbwoKJWlbZm9vXQo)
   class SymbolNode < Node
     # Initialize a new SymbolNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, opening_loc: ::T.nilable(Location), content_loc: Location, closing_loc: ::T.nilable(Location), unescaped: String).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, opening_loc: ::T.nilable(::T.any(Location, Integer)), content_loc: ::T.any(Location, Integer), closing_loc: ::T.nilable(::T.any(Location, Integer)), unescaped: String).void }
     def initialize(source, node_id, location, flags, opening_loc, content_loc, closing_loc, unescaped); end
 
     # See Node.accept.
@@ -14173,7 +14173,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#dHJ1ZQo)
   class TrueNode < Node
     # Initialize a new TrueNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer).void }
     def initialize(source, node_id, location, flags); end
 
     # See Node.accept.
@@ -14228,7 +14228,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#dW5kZWYgOmZvbywgOmJhciwgOmJhego)
   class UndefNode < Node
     # Initialize a new UndefNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, names: T::Array[::T.any(SymbolNode, InterpolatedSymbolNode)], keyword_loc: Location).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, names: T::Array[::T.any(SymbolNode, InterpolatedSymbolNode)], keyword_loc: ::T.any(Location, Integer)).void }
     def initialize(source, node_id, location, flags, names, keyword_loc); end
 
     # See Node.accept.
@@ -14303,7 +14303,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#YmFyIHVubGVzcyBmb28KCnVubGVzcyBmb28gdGhlbiBiYXIgZW5kCg)
   class UnlessNode < Node
     # Initialize a new UnlessNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, unless_keyword_loc: Location, predicate: Node, then_keyword_loc: ::T.nilable(Location), statements: ::T.nilable(StatementsNode), else_clause: ::T.nilable(ElseNode), end_keyword_loc: ::T.nilable(Location)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, unless_keyword_loc: ::T.any(Location, Integer), predicate: Node, then_keyword_loc: ::T.nilable(::T.any(Location, Integer)), statements: ::T.nilable(StatementsNode), else_clause: ::T.nilable(ElseNode), end_keyword_loc: ::T.nilable(::T.any(Location, Integer))).void }
     def initialize(source, node_id, location, flags, unless_keyword_loc, predicate, then_keyword_loc, statements, else_clause, end_keyword_loc); end
 
     # See Node.accept.
@@ -14461,7 +14461,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#YmFyIHVudGlsIGZvbwoKdW50aWwgZm9vIGRvIGJhciBlbmQK)
   class UntilNode < Node
     # Initialize a new UntilNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, until_keyword_loc: Location, do_keyword_loc: ::T.nilable(Location), end_keyword_loc: ::T.nilable(Location), predicate: Node, statements: ::T.nilable(StatementsNode)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, until_keyword_loc: ::T.any(Location, Integer), do_keyword_loc: ::T.nilable(::T.any(Location, Integer)), end_keyword_loc: ::T.nilable(::T.any(Location, Integer)), predicate: Node, statements: ::T.nilable(StatementsNode)).void }
     def initialize(source, node_id, location, flags, until_keyword_loc, do_keyword_loc, end_keyword_loc, predicate, statements); end
 
     # See Node.accept.
@@ -14569,7 +14569,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#Y2FzZSB0cnVlCndoZW4gdHJ1ZQoKZW5kCg)
   class WhenNode < Node
     # Initialize a new WhenNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, when_keyword_loc: Location, conditions: T::Array[Node], then_keyword_loc: ::T.nilable(Location), statements: ::T.nilable(StatementsNode)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, when_keyword_loc: ::T.any(Location, Integer), conditions: T::Array[Node], then_keyword_loc: ::T.nilable(::T.any(Location, Integer)), statements: ::T.nilable(StatementsNode)).void }
     def initialize(source, node_id, location, flags, when_keyword_loc, conditions, then_keyword_loc, statements); end
 
     # See Node.accept.
@@ -14661,7 +14661,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#YmFyIHdoaWxlIGZvbwoKd2hpbGUgZm9vIGRvIGJhciBlbmQK)
   class WhileNode < Node
     # Initialize a new WhileNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, while_keyword_loc: Location, do_keyword_loc: ::T.nilable(Location), end_keyword_loc: ::T.nilable(Location), predicate: Node, statements: ::T.nilable(StatementsNode)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, while_keyword_loc: ::T.any(Location, Integer), do_keyword_loc: ::T.nilable(::T.any(Location, Integer)), end_keyword_loc: ::T.nilable(::T.any(Location, Integer)), predicate: Node, statements: ::T.nilable(StatementsNode)).void }
     def initialize(source, node_id, location, flags, while_keyword_loc, do_keyword_loc, end_keyword_loc, predicate, statements); end
 
     # See Node.accept.
@@ -14767,7 +14767,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#YGZvb2AK)
   class XStringNode < Node
     # Initialize a new XStringNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, opening_loc: Location, content_loc: Location, closing_loc: Location, unescaped: String).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, opening_loc: ::T.any(Location, Integer), content_loc: ::T.any(Location, Integer), closing_loc: ::T.any(Location, Integer), unescaped: String).void }
     def initialize(source, node_id, location, flags, opening_loc, content_loc, closing_loc, unescaped); end
 
     # See Node.accept.
@@ -14873,7 +14873,7 @@ module Prism
   # [Explore code sample](https://ruby.github.io/prism/playground.html#eWllbGQgMQo)
   class YieldNode < Node
     # Initialize a new YieldNode node.
-    sig { params(source: Source, node_id: Integer, location: Location, flags: Integer, keyword_loc: Location, lparen_loc: ::T.nilable(Location), arguments: ::T.nilable(ArgumentsNode), rparen_loc: ::T.nilable(Location)).void }
+    sig { params(source: Source, node_id: Integer, location: ::T.any(Location, Integer), flags: Integer, keyword_loc: ::T.any(Location, Integer), lparen_loc: ::T.nilable(::T.any(Location, Integer)), arguments: ::T.nilable(ArgumentsNode), rparen_loc: ::T.nilable(::T.any(Location, Integer))).void }
     def initialize(source, node_id, location, flags, keyword_loc, lparen_loc, arguments, rparen_loc); end
 
     # See Node.accept.

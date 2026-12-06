@@ -365,8 +365,8 @@ module Prism
 
     # The offset from the start of the file in code units of the given encoding.
     #
-    # : (Encoding encoding) -> Integer
-    def start_code_units_offset: (Encoding encoding) -> Integer
+    # : (?Encoding encoding) -> Integer
+    def start_code_units_offset: (?Encoding encoding) -> Integer
 
     # The start offset from the start of the file in code units using the given
     # cache to fetch or calculate the value.
@@ -387,8 +387,8 @@ module Prism
 
     # The offset from the start of the file in code units of the given encoding.
     #
-    # : (Encoding encoding) -> Integer
-    def end_code_units_offset: (Encoding encoding) -> Integer
+    # : (?Encoding encoding) -> Integer
+    def end_code_units_offset: (?Encoding encoding) -> Integer
 
     # The end offset from the start of the file in code units using the given
     # cache to fetch or calculate the value.
@@ -838,8 +838,8 @@ module Prism
     # : () -> Integer
     def _ripper_state: () -> Integer
 
-    # : (Integer index) -> Token | Integer
-    def []: (Integer index) -> Token
+    # : (Integer index) -> (Token | Integer)
+    def []: (Integer index) -> (Token | Integer)
 
     # : () -> Token
     def first: () -> Token

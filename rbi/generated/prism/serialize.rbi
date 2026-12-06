@@ -147,16 +147,15 @@ module Prism
       sig { params(freeze: ::T::Boolean).returns(Location) }
       def load_location_object(freeze); end
 
-      # Load a location object from the serialized data. Note that we are lying
-      # about the signature a bit here, because we sometimes load it as a packed
-      # integer instead of an object.
-      sig { params(freeze: ::T::Boolean).returns(Location) }
+      # Load a location from the serialized data. Unless it is frozen, it stays
+      # a packed integer (start offset << 32 | length) until a node accessor
+      # turns it into a Location.
+      sig { params(freeze: ::T::Boolean).returns(::T.any(Location, Integer)) }
       def load_location(freeze); end
 
-      # Load an optional location object from the serialized data if it is
-      # present. Note that we are lying about the signature a bit here, because
-      # we sometimes load it as a packed integer instead of an object.
-      sig { params(freeze: ::T::Boolean).returns(::T.nilable(Location)) }
+      # Load an optional location from the serialized data if it is present,
+      # packed like load_location's.
+      sig { params(freeze: ::T::Boolean).returns(::T.nilable(::T.any(Location, Integer))) }
       def load_optional_location(freeze); end
 
       sig { params(freeze: ::T::Boolean).returns(::T.nilable(Location)) }
