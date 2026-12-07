@@ -11947,7 +11947,8 @@ unsafe extern "C" {
 
  @param options The options struct to initialize the scopes array on.
  @param scopes_count The number of scopes to allocate.
- @returns Whether or not the scopes array was initialized successfully.
+ @returns Whether the scopes array was initialized successfully. Returns
+     false if its size overflows or allocation fails.
 */
     pub fn pm_options_scopes_init(
         options: *mut pm_options_t,
