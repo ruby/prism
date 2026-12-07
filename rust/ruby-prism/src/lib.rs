@@ -263,7 +263,8 @@ impl Options {
     ///
     /// # Panics
     ///
-    /// Panics if `filepath` or `encoding` contain interior null bytes.
+    /// Panics if `filepath` or `encoding` contain interior null bytes, or if
+    /// the scopes cannot be allocated.
     #[must_use]
     pub fn build(self) -> ParseOptions {
         let opts = unsafe { pm_options_new() };
@@ -314,7 +315,10 @@ impl Options {
         }
 
         if !self.scopes.is_empty() {
-            unsafe { pm_options_scopes_init(opts, self.scopes.len()) };
+            if !unsafe { pm_options_scopes_init(opts, self.scopes.len()) } {
+                unsafe { pm_options_free(opts) };
+                panic!("failed to allocate Prism scopes");
+            }
 
             for (scope_index, scope) in self.scopes.iter().enumerate() {
                 let pm_scope = unsafe { pm_options_scope_mut(opts, scope_index) };
