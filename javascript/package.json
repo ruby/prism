@@ -15,5 +15,8 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ruby/prism.git"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
   }
 }

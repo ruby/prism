@@ -45,6 +45,10 @@ jobs:
       - name: Update npm
         run: npm install -g npm@latest
 
+      - name: Install JavaScript dependencies
+        run: npm install --no-package-lock
+        working-directory: javascript
+
       - name: Determine npm tag
         id: npm-tag
         run: |
