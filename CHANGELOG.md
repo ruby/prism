@@ -6,71 +6,32 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-08
+
 ### Added
 
 - The Rust bindings now expose the `attach_comments` parse option, along with a `Node#comments` accessor for reading the comments attached to a node.
-- `pm_options_stack_budget_set` was added to the C API. It sets the number of bytes of C stack the parser may use before reporting a `stack_exhausted` error, instead of overflowing the stack. `SIZE_MAX` means no budget, which is the default. The nesting depth limit alone assumes a stack of roughly 8MB, so embedders that parse on a smaller stack, such as a thread's or a fiber's, should pass a budget.
-- `Prism::StringQuery` methods accept a `version:` keyword, just like the parse methods. It defaults to the nearest version to the running Ruby. This matters for `constant?`, because Ruby 4.0 recognizes more uppercase letters than Ruby 3.4.
-- `StringQuery::version` was added to the Rust bindings. It picks the Ruby version that a query checks against. The default is the latest version.
-- A new `stack` error level, for errors that should raise `SystemStackError`. Its only error is `stack_exhausted`, reported once per parse when the stack budget is used up. It is separate from `nesting_too_deep`, which stays a syntax error, because the same source may parse with more stack. When errors are formatted, a `stack_exhausted` error takes precedence over the syntax errors around it, as argument and load errors do. The level is `:stack` in Ruby, `"stack"` in JavaScript, `ERROR_STACK` in Java, and `PM_ERROR_LEVEL_STACK` in C and Rust.
-- `Prism::RegularExpressionNode#encoding` and `Prism::MatchLastLineNode#encoding` were added. They return the encoding that the regular expression has when it is evaluated, according to its flags and the encoding of the source.
+- `pm_options_stack_budget_set` was added to the C API. `SIZE_MAX` means no budget, which is the default.
+- `Prism::StringQuery` methods accept a `version:` keyword, just like the parse methods. It defaults to the `"nearest"`.
+- A new `stack` error level, for errors that should raise `SystemStackError`. Its only error is `stack_exhausted`.
+- `Prism::RegularExpressionNode#encoding` and `Prism::MatchLastLineNode#encoding` were added.
 
 ### Changed
 
-- `Prism::Translation::Parser` now returns a `nil` AST whenever an error is reported and errors are not fatal, matching the parser gem.
-- `Prism::Source#encoding` and `Prism::Result#encoding` now return binary for a binary source that contains UTF-8 characters, instead of UTF-8. The string of such a source is still read as UTF-8 for locations.
-- Parsing a binary source that contains UTF-8 characters with `freeze: true` no longer raises a `FrozenError`.
-- `Prism::ParseResult#errors_format` now measures its carets in characters rather than bytes, so they line up under lines that hold multibyte characters.
-- `PRISM_BUILD_MINIMAL` now excludes the full set of encodings, as `PRISM_ENCODING_EXCLUDE_FULL` does.
-- Each byte in a regular expression that does not begin a character in the encoding of the source is reported as `invalid_multibyte_char` at that byte, in every encoding.
-- A regular expression followed by `=~` is validated and given its encoding flags even when it is not the receiver of the `=~`, as in `!/(/ =~ s` or `1 + /(/ =~ s`.
-- In a regular expression, a character that is not ASCII after a backslash is validated as the character itself. For example, `/\é/` now has the encoding of the source rather than US-ASCII, and `/\é(/` reports its unmatched parenthesis.
-- In a regular expression, a `\M-`, `\C-`, or `\c` escape is validated as the byte that it stands for, so `/\M-a\M-a/` is now valid in EUC-JP and `/\M-a/` is now invalid in CP949.
-- A regular expression with an encoding option (`/n`, `/u`, `/e`, or `/s`) that differs from the source encoding reports the difference whenever a character that is not ASCII is written in it, even when it also has escapes or invalid characters. For example, `/garçon\xC3\xA7/e` in a UTF-8 file is now an error. This error comes before any others in the regular expression, and with `/n` no errors in the pattern follow it.
-- The encoding of a regular expression is fixed by its characters and escapes that are not ASCII and by its property escapes, in every source encoding, and in a UTF-8 file also by the characters in its comments. For example, `/\p{Alpha}/` in an EUC-JP file is now EUC-JP rather than UTF-8, and `/a(?#é)b/` in a UTF-8 file is now UTF-8 rather than US-ASCII. The `forced_*_encoding` flags are now set only when that encoding differs from the one that the options or the source give, so `/\u{df}/` in a UTF-8 file no longer has `forced_utf8_encoding`.
-- An error in the escapes of a regular expression, such as an invalid multibyte escape or an invalid Unicode list, is reported on the regular expression as a whole, followed by its content, and no errors in its pattern follow it. For example, `/\xE3\x81\x82(/` in an EUC-JP file reports only its invalid multibyte escape.
-- A regular expression with interpolation that is a static literal, such as `/a#{"b"}(/`, is validated as the regular expression that its parts join to, so it reports its unmatched parenthesis.
-- Each literal part of a regular expression with interpolation is checked on its own, even when the interpolation is not known while parsing. Its escapes are read without the regular expression's options, and its encoding option is checked against each part. For example, `/\xFF#{x}/` in a UTF-8 file reports an invalid multibyte escape. So does `/a # \xFF\n#{x}/x`, because the comment does not hide the escape.
-- The pattern of a regular expression in a UTF-8 file is still checked after an invalid byte, as it already was in other encodings. For example, an invalid byte followed by `(` also reports the unmatched parenthesis.
-- Comments in a regular expression are found before its pattern is checked, the way Ruby finds them. An option set on its own in a group, like `(?x)`, turns on extended mode for the rest of the regular expression when finding comments, so `/(?:(?x))a # (\n/` no longer reports an unmatched parenthesis. A `)` after a comment is checked too, so `/(?#))/` reports an unmatched close parenthesis.
-- Character classes in a regular expression are checked the way Onigmo checks them. An unclosed class like `/[a/`, an empty range like `/[b-a]/`, a set at either end of a range like `/[a-\d]/` or `/[\d-a]/`, and an unknown POSIX bracket like `/[[:foo:]]/` are now errors. A `]` right after the `[` is a character of the class when another `]` comes later, so `/[]a]/` no longer reports an empty char-class.
-- Intervals in a regular expression are checked the way Onigmo checks them. A bound over 100000, like `/a{100001}/`, and an upper bound below the lower one, like `/a{3,2}/`, are now errors, as is an interval with nothing to repeat, like `/{3}/`. A bound can hold any Unicode decimal digit in a UTF-8 file, which Onigmo reads as a very large digit, so `/a{１１}/` reports a bound that is too big. Which digits count follows the Unicode version of the Ruby that is targeted.
-- In a regular expression, a quantifier at the start of a group with options has nothing to repeat, as in `/(?i:*)/`.
-- In a regular expression, a quantifier after a group that only sets options has nothing to repeat, as in `/(?i)*/` or `/a(?x)+/`. The options apply to the rest of the group around it.
-- The options of a group in a regular expression are read the way Onigmo reads them. Each of `i`, `m`, and `x` can be turned on or off, but `a`, `d`, and `u` can only be turned on, so `/(?-a)/` is an error. So is any other character among the options, like the `z` in `/(?iz)/`, and an end of the pattern among them, like `/(?i/`. A second `-`, as in `/(?i-m-x)/`, is allowed.
-- A comment group in a regular expression that is not closed, like `/(?#a/`, is reported as an end of the pattern in a group. A backslash in a comment escapes the character after it, so `/(?#a\)/` is not closed either.
-- The condition of a conditional group in a regular expression is read the way Onigmo reads it. A condition that is not a group number or a name, like `/(?(a)b)/`, is an invalid conditional pattern, and a group number must be digits that are not all 0, so `/(a)(?(1x)b)/` and `/(a)(?(0)b)/` report an invalid group name.
-- A conditional group in a regular expression can have at most two alternatives, one for when its condition holds and one for when it does not, so `/(a)(?(1)b|c|d)/` is an invalid conditional pattern.
-- The name of a named group in a regular expression is read the way Onigmo reads it. Any character can be part of a name, but a name that starts with a digit or a `-`, like `/(?<1a>x)/`, is an invalid group name, as is a name that is not closed before the next `)`, like `/(?<a)b>x)/`. An empty name between quotes, as in `/(?''x)/`, is now reported too.
-- References to groups in a regular expression, as in `\k<n>`, `\g<n>`, and `(?(<n>)a)`, are read the way Onigmo reads them, with a level after a backreference like `\k<n+1>`. An empty name, like `/(?<n>a)\k<>/`, a group number that is not all digits or is 0, like `/(a)\k<1a>/`, and a name that is not closed are errors, as is a named condition without the `)` after its name.
-- A backreference or a condition that names a group, as in `\k<n>` or `(?(<n>)a)`, must come after a group with that name, so `/\k<n>(?<n>a)/` is an undefined name reference. A backreference, condition, or call that counts back, as in `\k<-2>`, must land on a group that comes before it, or it is an invalid backref.
-- References to groups in a regular expression are checked once the whole pattern is read, the way Onigmo checks them when it compiles the pattern. A backreference or condition by number must be to a group in the pattern, as in `/(a)\1/`, so `/(a)\2/` is an invalid backref, and `/(a)\g<2>/` calls an undefined group. With named groups in the pattern, a reference or call by number is not allowed, as in `/(?<n>a)\1/`. A call by name must be to a name that one group has, so `/\g<n>/` is an undefined name and `/(?<n>a)(?<n>b)\g<n>/` calls a name that is defined twice. A backslash and digits are a backreference when their number is 9 or less or is no more than the groups before them, and are otherwise an octal escape.
-- A property escape in a regular expression is read the way Onigmo reads it. An empty name, as in `/\p{}/`, and a name that a `(`, `)`, `{`, or `|` or the end of the pattern cuts short, as in `/\p{Alpha/`, are invalid character property names.
-- The name of a property escape in a regular expression is checked against the encoding of the regular expression, whether its encoding option or the source decides it. Only the POSIX properties, like `\p{Alpha}`, are known in encodings that are not Unicode, and EUC-JP and Shift_JIS know the scripts too, like `\p{Hiragana}`. So `/\p{L}/` in an EUC-JP file is an invalid character property name.
-- An error in the pattern of a regular expression is followed by the regular expression and its `m`, `i`, and `x` options, the way Ruby writes them, as in `unmatched close parenthesis: /a)/i`. Errors about the regular expression as a whole now show its options too. A `/` in the quoted regular expression is written as `\/`, and then a control character is written as a hex escape and a character that is not ASCII as a Unicode or hex escape, as in `/é\/(/`. The parts of a regular expression with interpolation are checked without its options, so their errors do not show them.
-- In a US-ASCII file, the parts of a regular expression without an encoding option are read as binary, even the value of a UTF-8 string that it interpolates. So `/#{"あ"}#{"\xFF"}/` is no longer an incompatible character encodings error, and `/#{"あ"}あ/` reports a UTF-8 character in a regular expression that is not UTF-8.
-- A regular expression that is not terminated is validated as its content up to the end of the file, so `/a(` reports its unmatched parenthesis along with the missing delimiter. Its content is one string part, however its escapes fall, and a backslash at the end of the file is left out of it. A `\u` escape cut short by the end of the file is reported as an error in the regular expression, as in `too short escape sequence: /\u/`.
-- A string, symbol, command, or list that is not terminated keeps its content after the last escape in the same part. For example, `"\nabc` now has a single string node for its content.
-- In a regular expression, a quantifier at the start of an empty alternative has nothing to repeat, as in `/|*/` or `/a||+/`.
-- In extended mode, the whitespace of a regular expression is skipped the way Onigmo skips it, outside of character classes. A quantifier after it can have nothing to repeat, as in `/( *)/x` or `/(?x: *)/`.
-- In a regular expression, a `)` with no group to close is reported as an unmatched close parenthesis wherever it is, as in `/a)/` or `/(a))/`.
-- In a regular expression, a `\u{...}` code point of more than six digits is no longer an error when it is in a comment, as in `/a(?#\u{1234567})b/`, and is otherwise reported only as an invalid Unicode range.
-- A regular expression or symbol whose interpolations are all strings with values known while parsing, such as `/a#{"b" "c"}/` or `:"a#{"b#{"c"}"}"`, is a static literal whether or not string literals are frozen.
-- The part of a string, symbol, or regular expression that follows an interpolation is in the source encoding, rather than the encoding that a literal inside the interpolation forced. For example, the `b` in `/a#{"\u3042"}b/` in an EUC-JP file is not `forced_utf8_encoding`, and a non-ASCII character there is read in EUC-JP.
-- In CESU-8, a surrogate is a valid character only as half of a surrogate pair.
-- A `\M-`, `\C-`, or `\c` escape may wrap an escape of any ASCII character, such as `"\M-\<0x01>"`.
-- The `pm_string_query_*` functions take a Ruby version as their last argument, written like the strings that `pm_options_version_set` accepts. Pass `NULL` for the latest version. An unknown version returns the new `PM_STRING_QUERY_ERROR_VERSION`.
-- Whether a name is a constant follows the version of Unicode of the Ruby that is targeted: Unicode 15.0.0 for Ruby 3.3 and 3.4, and Unicode 17.0.0 for Ruby 4.0 and 4.1. A name that starts with a letter that became uppercase in Unicode 16.0.0 or 17.0.0, such as the Garay capital letters, is now a local variable name when targeting Ruby 3.3 or 3.4.
-- A `?` followed by two identifier characters is a ternary operator, even when the first one is not ASCII. For example, `a ?☃b : c` used to read `?☃` as a character literal.
-- A multiple assignment can write to an attribute whose name starts with a character that is not ASCII, as in `foo.☃, bar = 1, 2`.
-- A name that starts with `€` (0xA4) in ISO-8859-16, or with `¯` (0xAF) in Windows-1252, is a constant name. In encodings that are not Unicode, a character that is neither uppercase nor lowercase begins a constant if case folding changes it.
-
+- A huge amount of fixes went in to getting Prism to parse and compile exactly as Onigmo does.
 - `pm_node_list_t` no longer has a `capacity` field, and its `size` field is now a `uint32_t`.
 - `pm_constant_id_list_t` no longer has a `capacity` field, and its `size` field is now a `uint32_t`.
-
-### Fixed
-
+- `Prism::Translation::Parser` now returns a `nil` AST whenever an error is reported and errors are not fatal, matching the parser gem.
+- `Prism::Source#encoding` and `Prism::Result#encoding` now return binary for a binary source that contains UTF-8 characters, instead of UTF-8.
+- Parsing a binary source that contains UTF-8 characters with `freeze: true` no longer raises a `FrozenError`.
+- `Prism::ParseResult#errors_format` now measures its carets in characters rather than bytes.
+- The part of a string, symbol, or regular expression that follows an interpolation is now in the source encoding.
+- In CESU-8, a surrogate is a valid character only as half of a surrogate pair.
+- A `\M-`, `\C-`, or `\c` escape may wrap an escape of any ASCII character, such as `"\M-\<0x01>"`.
 - The `ruby-prism` and `ruby-prism-sys` crates ship `LICENSE.md` again. It had been missing from the published crates since 2.0.0.
+- A lot of the C API has been trimmed down to use less of libc.
+- Some more syntax mismatches were found and fixed related to grouping.
+- Parsing of multibyte files with the `RubyParser` translator is now fixed.
 
 ## [2.1.0] - 2026-10-28
 
@@ -911,46 +872,47 @@ Note that for this major version, almost every change listed below is breaking.
 
 - 🎉 Initial release! 🎉
 
-[unreleased]: https://github.com/ruby/prism3/compare/v2.1.0...HEAD
-[2.1.0]: https://github.com/ruby/prism3/compare/v2.0.0...v2.1.0
-[2.0.0]: https://github.com/ruby/prism3/compare/v1.9.0...v2.0.0
-[1.9.0]: https://github.com/ruby/prism3/compare/v1.8.1...v1.9.0
-[1.8.1]: https://github.com/ruby/prism3/compare/v1.8.0...v1.8.1
-[1.8.0]: https://github.com/ruby/prism3/compare/v1.7.0...v1.8.0
-[1.7.0]: https://github.com/ruby/prism3/compare/v1.6.0...v1.7.0
-[1.6.0]: https://github.com/ruby/prism3/compare/v1.5.2...v1.6.0
-[1.5.2]: https://github.com/ruby/prism3/compare/v1.5.1...v1.5.2
-[1.5.1]: https://github.com/ruby/prism3/compare/v1.5.0...v1.5.1
-[1.5.0]: https://github.com/ruby/prism3/compare/v1.4.0...v1.5.0
-[1.4.0]: https://github.com/ruby/prism3/compare/v1.3.0...v1.4.0
-[1.3.0]: https://github.com/ruby/prism3/compare/v1.2.0...v1.3.0
-[1.2.0]: https://github.com/ruby/prism3/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/ruby/prism3/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/ruby/prism3/compare/v0.30.0...v1.0.0
-[0.30.0]: https://github.com/ruby/prism3/compare/v0.29.0...v0.30.0
-[0.29.0]: https://github.com/ruby/prism3/compare/v0.28.0...v0.29.0
-[0.28.0]: https://github.com/ruby/prism3/compare/v0.27.0...v0.28.0
-[0.27.0]: https://github.com/ruby/prism3/compare/v0.26.0...v0.27.0
-[0.26.0]: https://github.com/ruby/prism3/compare/v0.25.0...v0.26.0
-[0.25.0]: https://github.com/ruby/prism3/compare/v0.24.0...v0.25.0
-[0.24.0]: https://github.com/ruby/prism3/compare/v0.23.0...v0.24.0
-[0.23.0]: https://github.com/ruby/prism3/compare/v0.22.0...v0.23.0
-[0.22.0]: https://github.com/ruby/prism3/compare/v0.21.0...v0.22.0
-[0.21.0]: https://github.com/ruby/prism3/compare/v0.20.0...v0.21.0
-[0.20.0]: https://github.com/ruby/prism3/compare/v0.19.0...v0.20.0
-[0.19.0]: https://github.com/ruby/prism3/compare/v0.18.0...v0.19.0
-[0.18.0]: https://github.com/ruby/prism3/compare/v0.17.1...v0.18.0
-[0.17.1]: https://github.com/ruby/prism3/compare/v0.17.0...v0.17.1
-[0.17.0]: https://github.com/ruby/prism3/compare/v0.16.0...v0.17.0
-[0.16.0]: https://github.com/ruby/prism3/compare/v0.15.1...v0.16.0
-[0.15.1]: https://github.com/ruby/prism3/compare/v0.15.0...v0.15.1
-[0.15.0]: https://github.com/ruby/prism3/compare/v0.14.0...v0.15.0
-[0.14.0]: https://github.com/ruby/prism3/compare/v0.13.0...v0.14.0
-[0.13.0]: https://github.com/ruby/prism3/compare/v0.12.0...v0.13.0
-[0.12.0]: https://github.com/ruby/prism3/compare/v0.11.0...v0.12.0
-[0.11.0]: https://github.com/ruby/prism3/compare/v0.10.0...v0.11.0
-[0.10.0]: https://github.com/ruby/prism3/compare/v0.9.0...v0.10.0
-[0.9.0]: https://github.com/ruby/prism3/compare/v0.8.0...v0.9.0
-[0.8.0]: https://github.com/ruby/prism3/compare/v0.7.0...v0.8.0
-[0.7.0]: https://github.com/ruby/prism3/compare/v0.6.0...v0.7.0
-[0.6.0]: https://github.com/ruby/prism3/compare/d60531...v0.6.0
+[unreleased]: https://github.com/ruby/prism/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/ruby/prism/compare/v2.1.0...v2.2.0
+[2.1.0]: https://github.com/ruby/prism/compare/v2.0.0...v2.1.0
+[2.0.0]: https://github.com/ruby/prism/compare/v1.9.0...v2.0.0
+[1.9.0]: https://github.com/ruby/prism/compare/v1.8.1...v1.9.0
+[1.8.1]: https://github.com/ruby/prism/compare/v1.8.0...v1.8.1
+[1.8.0]: https://github.com/ruby/prism/compare/v1.7.0...v1.8.0
+[1.7.0]: https://github.com/ruby/prism/compare/v1.6.0...v1.7.0
+[1.6.0]: https://github.com/ruby/prism/compare/v1.5.2...v1.6.0
+[1.5.2]: https://github.com/ruby/prism/compare/v1.5.1...v1.5.2
+[1.5.1]: https://github.com/ruby/prism/compare/v1.5.0...v1.5.1
+[1.5.0]: https://github.com/ruby/prism/compare/v1.4.0...v1.5.0
+[1.4.0]: https://github.com/ruby/prism/compare/v1.3.0...v1.4.0
+[1.3.0]: https://github.com/ruby/prism/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/ruby/prism/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/ruby/prism/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/ruby/prism/compare/v0.30.0...v1.0.0
+[0.30.0]: https://github.com/ruby/prism/compare/v0.29.0...v0.30.0
+[0.29.0]: https://github.com/ruby/prism/compare/v0.28.0...v0.29.0
+[0.28.0]: https://github.com/ruby/prism/compare/v0.27.0...v0.28.0
+[0.27.0]: https://github.com/ruby/prism/compare/v0.26.0...v0.27.0
+[0.26.0]: https://github.com/ruby/prism/compare/v0.25.0...v0.26.0
+[0.25.0]: https://github.com/ruby/prism/compare/v0.24.0...v0.25.0
+[0.24.0]: https://github.com/ruby/prism/compare/v0.23.0...v0.24.0
+[0.23.0]: https://github.com/ruby/prism/compare/v0.22.0...v0.23.0
+[0.22.0]: https://github.com/ruby/prism/compare/v0.21.0...v0.22.0
+[0.21.0]: https://github.com/ruby/prism/compare/v0.20.0...v0.21.0
+[0.20.0]: https://github.com/ruby/prism/compare/v0.19.0...v0.20.0
+[0.19.0]: https://github.com/ruby/prism/compare/v0.18.0...v0.19.0
+[0.18.0]: https://github.com/ruby/prism/compare/v0.17.1...v0.18.0
+[0.17.1]: https://github.com/ruby/prism/compare/v0.17.0...v0.17.1
+[0.17.0]: https://github.com/ruby/prism/compare/v0.16.0...v0.17.0
+[0.16.0]: https://github.com/ruby/prism/compare/v0.15.1...v0.16.0
+[0.15.1]: https://github.com/ruby/prism/compare/v0.15.0...v0.15.1
+[0.15.0]: https://github.com/ruby/prism/compare/v0.14.0...v0.15.0
+[0.14.0]: https://github.com/ruby/prism/compare/v0.13.0...v0.14.0
+[0.13.0]: https://github.com/ruby/prism/compare/v0.12.0...v0.13.0
+[0.12.0]: https://github.com/ruby/prism/compare/v0.11.0...v0.12.0
+[0.11.0]: https://github.com/ruby/prism/compare/v0.10.0...v0.11.0
+[0.10.0]: https://github.com/ruby/prism/compare/v0.9.0...v0.10.0
+[0.9.0]: https://github.com/ruby/prism/compare/v0.8.0...v0.9.0
+[0.8.0]: https://github.com/ruby/prism/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/ruby/prism/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/ruby/prism/compare/d60531...v0.6.0
