@@ -99,11 +99,14 @@ jobs:
           - { platform: arm-linux-musl, docker_tag: "-alpine", bootstrap: "apk add build-base linux-headers yaml-dev &&" }
           - { platform: x86_64-linux-musl, docker_tag: "-alpine", bootstrap: "apk add build-base linux-headers yaml-dev &&" }
           # docker platform for each platform
-          - { platform: aarch64-linux-gnu, runner: ubuntu-24.04-arm, docker_platform: "--platform=linux/arm64" }
-          - { platform: aarch64-linux-musl, runner: ubuntu-24.04-arm, docker_platform: "--platform=linux/arm64" }
-          - { platform: arm-linux-gnu, runner: ubuntu-24.04-arm, docker_platform: "--platform=linux/arm/v7" }
-          - { platform: arm-linux-musl, runner: ubuntu-24.04-arm, docker_platform: "--platform=linux/arm/v7" }
+          - { platform: aarch64-linux-gnu, runner: ubuntu-24.04-arm, docker_platform: "linux/arm64" }
+          - { platform: aarch64-linux-musl, runner: ubuntu-24.04-arm, docker_platform: "linux/arm64" }
+          - { platform: arm-linux-gnu, runner: ubuntu-24.04-arm, docker_platform: "linux/arm/v7" }
+          - { platform: arm-linux-musl, runner: ubuntu-24.04-arm, docker_platform: "linux/arm/v7" }
     runs-on: ${{ matrix.runner || 'ubuntu-latest' }}
+    env:
+      DOCKER_PLATFORM: ${{ matrix.docker_platform }}
+      RUBY_IMAGE: ruby:${{ matrix.ruby }}${{ matrix.docker_tag }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -112,15 +115,27 @@ jobs:
         with:
           name: cruby-${{ matrix.platform }}-gem
           path: gems
+      - name: Check whether the runner can execute ARMv7
+        id: armv7
+        if: env.DOCKER_PLATFORM == 'linux/arm/v7'
+        run: |
+          output=$(docker run --rm --platform "$DOCKER_PLATFORM" "$RUBY_IMAGE" /bin/sh -c 'exit 0' 2>&1) || {
+            status=$?
+            printf '%s\n' "$output" >&2
+            [[ "$output" == *"/bin/sh: exec format error"* ]] || exit "$status"
+            echo "needs_qemu=true" >> "$GITHUB_OUTPUT"
+          }
+      - name: Set up QEMU for ARMv7
+        if: steps.armv7.outputs.needs_qemu == 'true'
+        uses: docker/setup-qemu-action@v4
+        with:
+          platforms: arm
       - name: Install and test gem
         env:
-          DOCKER_PLATFORM: ${{ matrix.docker_platform }}
-          RUBY_VERSION: ${{ matrix.ruby }}
-          DOCKER_TAG: ${{ matrix.docker_tag }}
           BOOTSTRAP: ${{ matrix.bootstrap }}
         run: |
           docker run --rm -v "$PWD:/work" -w /work \
-            ${DOCKER_PLATFORM} "ruby:${RUBY_VERSION}${DOCKER_TAG}" \
+            --platform "$DOCKER_PLATFORM" "$RUBY_IMAGE" \
             sh -c "
               ${BOOTSTRAP}
               ./.github/scripts/gem-install-test gems/*.gem
