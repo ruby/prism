@@ -353,6 +353,7 @@ module Prism
 
       assert Prism.parse_success?("1 + 1", version: "4.0")
       assert Prism.parse_success?("1 + 1", version: "4.0.0")
+      assert Prism.parse_success?("1 + 1", version: "4.0.10")
 
       assert Prism.parse_success?("1 + 1", version: "4.1")
       assert Prism.parse_success?("1 + 1", version: "4.1.0")
@@ -363,9 +364,12 @@ module Prism
       error = assert_raise(ArgumentError) { Prism.parse("1 + 1", version: "latest2") }
       assert_equal "invalid version: latest2", error.message
 
-      assert_raise ArgumentError do
-        Prism.parse("1 + 1", version: "3.3.a")
+      ["3.3.a", "4.0.", "4.0.a", "4.0.1a"].each do |version|
+        error = assert_raise(ArgumentError) { Prism.parse("1 + 1", version: version) }
+        assert_equal "invalid version: #{version}", error.message
       end
+
+      assert_raise(ArgumentError) { Prism.parse("1 + 1", version: "4.0.1\0") }
 
       # Not supported version (too old)
       assert_raise ArgumentError do
