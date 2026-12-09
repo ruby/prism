@@ -492,6 +492,11 @@ module Prism
     sig { params(node: YieldNode).void }
     def visit_yield_node(node); end
 
+    # Ruby can inspect values in the default external or internal encoding.
+    # Convert them to UTF-8 so they can be embedded in the tree.
+    sig { params(value: Object).returns(String) }
+    private def inspect_value(value); end
+
     # Compose a header for the given node.
     sig { params(name: String, node: Node).returns(String) }
     private def inspect_node(name, node); end
