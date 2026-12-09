@@ -1852,7 +1852,7 @@
         │   │   ├── flags: contains_keywords, contains_keyword_splat
         │   │   └── arguments: (length: 1)
         │   │       └── @ KeywordHashNode (location: (72,6)-(72,9))
-        │   │           ├── flags: ∅
+        │   │           ├── flags: contains_only_splats
         │   │           └── elements: (length: 1)
         │   │               └── @ AssocSplatNode (location: (72,6)-(72,9))
         │   │                   ├── flags: ∅
@@ -2317,7 +2317,7 @@
         │   │   ├── flags: contains_keywords, contains_keyword_splat
         │   │   └── arguments: (length: 1)
         │   │       └── @ KeywordHashNode (location: (81,2)-(81,7))
-        │   │           ├── flags: ∅
+        │   │           ├── flags: contains_only_splats
         │   │           └── elements: (length: 1)
         │   │               └── @ AssocSplatNode (location: (81,2)-(81,7))
         │   │                   ├── flags: ∅

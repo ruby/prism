@@ -48,7 +48,7 @@
             │           │       │   ├── name: :argument
             │           │       │   └── depth: 0
             │           │       └── @ KeywordHashNode (location: (1,37)-(1,39))
-            │           │           ├── flags: ∅
+            │           │           ├── flags: contains_only_splats
             │           │           └── elements: (length: 1)
             │           │               └── @ AssocSplatNode (location: (1,37)-(1,39))
             │           │                   ├── flags: ∅

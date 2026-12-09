@@ -691,7 +691,7 @@
         │   ├── flags: newline
         │   ├── elements: (length: 1)
         │   │   └── @ KeywordHashNode (location: (49,1)-(49,5))
-        │   │       ├── flags: ∅
+        │   │       ├── flags: contains_only_splats
         │   │       └── elements: (length: 1)
         │   │           └── @ AssocSplatNode (location: (49,1)-(49,5))
         │   │               ├── flags: ∅
@@ -708,7 +708,7 @@
         │   ├── flags: newline
         │   ├── elements: (length: 1)
         │   │   └── @ KeywordHashNode (location: (51,1)-(51,5))
-        │   │       ├── flags: ∅
+        │   │       ├── flags: contains_only_splats
         │   │       └── elements: (length: 1)
         │   │           └── @ AssocSplatNode (location: (51,1)-(51,5))
         │   │               ├── flags: ∅
@@ -734,7 +734,7 @@
         │   │   │   ├── flags: static_literal, decimal
         │   │   │   └── value: 1
         │   │   └── @ KeywordHashNode (location: (53,4)-(53,8))
-        │   │       ├── flags: ∅
+        │   │       ├── flags: contains_only_splats
         │   │       └── elements: (length: 1)
         │   │           └── @ AssocSplatNode (location: (53,4)-(53,8))
         │   │               ├── flags: ∅
@@ -760,7 +760,7 @@
         │   │   │   ├── flags: static_literal, decimal
         │   │   │   └── value: 1
         │   │   └── @ KeywordHashNode (location: (55,4)-(55,20))
-        │   │       ├── flags: ∅
+        │   │       ├── flags: contains_only_splats
         │   │       └── elements: (length: 3)
         │   │           ├── @ AssocSplatNode (location: (55,4)-(55,8))
         │   │           │   ├── flags: ∅

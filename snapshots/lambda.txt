@@ -286,7 +286,7 @@
         │   │                       │       │   ├── operator_loc: (14,13)-(14,14) = "*"
         │   │                       │       │   └── expression: ∅
         │   │                       │       └── @ KeywordHashNode (location: (14,16)-(14,18))
-        │   │                       │           ├── flags: ∅
+        │   │                       │           ├── flags: contains_only_splats
         │   │                       │           └── elements: (length: 1)
         │   │                       │               └── @ AssocSplatNode (location: (14,16)-(14,18))
         │   │                       │                   ├── flags: ∅

@@ -28,7 +28,7 @@
             │       │   ├── equal_loc: ∅
             │       │   └── block: ∅
             │       └── @ KeywordHashNode (location: (1,5)-(1,8))
-            │           ├── flags: ∅
+            │           ├── flags: contains_only_splats
             │           └── elements: (length: 1)
             │               └── @ AssocSplatNode (location: (1,5)-(1,8))
             │                   ├── flags: ∅

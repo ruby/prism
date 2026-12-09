@@ -9414,6 +9414,10 @@ module Prism
     sig { returns(::T::Boolean) }
     def symbol_keys?; end
 
+    # all entries are keyword splats
+    sig { returns(::T::Boolean) }
+    def contains_only_splats?; end
+
     # Returns the `elements` attribute.
     sig { returns(T::Array[::T.any(AssocNode, AssocSplatNode)]) }
     def elements; end
@@ -15121,6 +15125,9 @@ module Prism
   module KeywordHashNodeFlags
     # all entries are associations with literal symbol keys, including symbol text split by a heredoc
     SYMBOL_KEYS = T.let(nil, ::T.untyped)
+
+    # all entries are keyword splats
+    CONTAINS_ONLY_SPLATS = T.let(nil, ::T.untyped)
   end
 
   # Flags for while and until loop nodes.

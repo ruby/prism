@@ -48,7 +48,7 @@
             │           │   ├── flags: contains_keywords, contains_keyword_splat
             │           │   └── arguments: (length: 1)
             │           │       └── @ KeywordHashNode (location: (1,21)-(1,23))
-            │           │           ├── flags: ∅
+            │           │           ├── flags: contains_only_splats
             │           │           └── elements: (length: 1)
             │           │               └── @ AssocSplatNode (location: (1,21)-(1,23))
             │           │                   ├── flags: ∅
