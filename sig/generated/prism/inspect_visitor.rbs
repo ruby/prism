@@ -496,6 +496,12 @@ module Prism
 
     private
 
+    # Ruby can inspect values in the default external or internal encoding.
+    # Convert them to UTF-8 so they can be embedded in the tree.
+    #
+    # : (Object value) -> String
+    def inspect_value: (Object value) -> String
+
     # Compose a header for the given node.
     #
     # : (String name, node node) -> String
