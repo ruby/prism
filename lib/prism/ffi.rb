@@ -700,7 +700,9 @@ module Prism # :nodoc:
           if false.equal?(value)
             encoding_locked = 1
           elsif !nil.equal?(value)
-            encoding = Encoding.find(value)&.name || ""
+            encoding = Encoding.find(value)
+            raise ArgumentError, "unknown encoding name - #{value}" unless encoding
+            encoding = encoding.name
           end
         when :frozen_string_literal
           frozen_string_literal = value ? 1 : -1 unless nil.equal?(value)

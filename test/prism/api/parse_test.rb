@@ -144,6 +144,16 @@ module Prism
       assert_equal [:to_int, :to_str], calls
     end
 
+    def test_unset_default_internal_encoding_name
+      default_internal = Encoding.default_internal
+      Encoding.default_internal = nil
+
+      error = assert_raise(ArgumentError) { Prism.parse("1", encoding: "internal") }
+      assert_equal "unknown encoding name - internal", error.message
+    ensure
+      Encoding.default_internal = default_internal
+    end
+
     def test_invalid_keyword_stops_option_conversion
       calls = 0
       line = Object.new
