@@ -13418,6 +13418,12 @@ module Prism
     # : () -> bool
     def symbol_keys?: () -> bool
 
+    # :category: Flags
+    # all entries are keyword splats
+    #
+    # : () -> bool
+    def contains_only_splats?: () -> bool
+
     # :call-seq:
     #   elements -> Array[AssocNode | AssocSplatNode]
     #
@@ -21630,6 +21636,9 @@ module Prism
   module KeywordHashNodeFlags
     # all entries are associations with literal symbol keys, including symbol text split by a heredoc
     SYMBOL_KEYS: untyped
+
+    # all entries are keyword splats
+    CONTAINS_ONLY_SPLATS: untyped
   end
 
   # Flags for while and until loop nodes.

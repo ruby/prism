@@ -1125,7 +1125,7 @@
         │   │               │           │       │   ├── operator_loc: (112,20)-(112,21) = "*"
         │   │               │           │       │   └── expression: ∅
         │   │               │           │       └── @ KeywordHashNode (location: (112,23)-(112,25))
-        │   │               │           │           ├── flags: ∅
+        │   │               │           │           ├── flags: contains_only_splats
         │   │               │           │           └── elements: (length: 1)
         │   │               │           │               └── @ AssocSplatNode (location: (112,23)-(112,25))
         │   │               │           │                   ├── flags: ∅
@@ -1516,7 +1516,7 @@
         │   │           │   ├── flags: contains_keywords, contains_keyword_splat
         │   │           │   └── arguments: (length: 1)
         │   │           │       └── @ KeywordHashNode (location: (141,11)-(141,30))
-        │   │           │           ├── flags: ∅
+        │   │           │           ├── flags: contains_only_splats
         │   │           │           └── elements: (length: 3)
         │   │           │               ├── @ AssocSplatNode (location: (141,11)-(141,16))
         │   │           │               │   ├── flags: ∅

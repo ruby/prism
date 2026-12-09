@@ -133,7 +133,7 @@
         │   │   ├── flags: contains_keywords, contains_keyword_splat
         │   │   └── arguments: (length: 1)
         │   │       └── @ KeywordHashNode (location: (17,4)-(17,9))
-        │   │           ├── flags: ∅
+        │   │           ├── flags: contains_only_splats
         │   │           └── elements: (length: 1)
         │   │               └── @ AssocSplatNode (location: (17,4)-(17,9))
         │   │                   ├── flags: ∅
@@ -226,7 +226,7 @@
         │   │   ├── flags: contains_keywords, contains_keyword_splat
         │   │   └── arguments: (length: 1)
         │   │       └── @ KeywordHashNode (location: (23,9)-(23,14))
-        │   │           ├── flags: ∅
+        │   │           ├── flags: contains_only_splats
         │   │           └── elements: (length: 1)
         │   │               └── @ AssocSplatNode (location: (23,9)-(23,14))
         │   │                   ├── flags: ∅

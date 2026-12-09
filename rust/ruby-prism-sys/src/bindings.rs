@@ -1601,6 +1601,7 @@ pub type pm_it_parameters_node_t = pm_it_parameters_node;
 
  Flags (#pm_keyword_hash_node_flags):
  * ::PM_KEYWORD_HASH_NODE_FLAGS_SYMBOL_KEYS
+ * ::PM_KEYWORD_HASH_NODE_FLAGS_CONTAINS_ONLY_SPLATS
 
  @extends pm_node_t
 */
@@ -7223,6 +7224,7 @@ pub struct pm_it_parameters_node {
 
  Flags (#pm_keyword_hash_node_flags):
  * ::PM_KEYWORD_HASH_NODE_FLAGS_SYMBOL_KEYS
+ * ::PM_KEYWORD_HASH_NODE_FLAGS_CONTAINS_ONLY_SPLATS
 
  @extends pm_node_t
 */
@@ -10409,9 +10411,12 @@ pub enum pm_keyword_hash_node_flags {
     /** all entries are associations with literal symbol keys, including symbol text split by a heredoc
 */
     PM_KEYWORD_HASH_NODE_FLAGS_SYMBOL_KEYS = 4,
-    /** all entries are associations with literal symbol keys, including symbol text split by a heredoc
+    /** all entries are keyword splats
 */
-    PM_KEYWORD_HASH_NODE_FLAGS_LAST = 5,
+    PM_KEYWORD_HASH_NODE_FLAGS_CONTAINS_ONLY_SPLATS = 8,
+    /** all entries are keyword splats
+*/
+    PM_KEYWORD_HASH_NODE_FLAGS_LAST = 9,
 }
 #[repr(u32)]
 #[non_exhaustive]
