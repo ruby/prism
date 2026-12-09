@@ -254,6 +254,7 @@ build_options_i(VALUE key, VALUE value, VALUE argument) {
             } else {
                 rb_encoding *encoding = rb_to_encoding(value);
                 if (encoding == NULL) rb_raise(rb_eArgError, "unknown encoding name - %" PRIsVALUE, value);
+                if (!rb_enc_asciicompat(encoding)) rb_raise(rb_eArgError, "invalid source encoding");
 
                 const char *name = rb_enc_name(encoding);
                 pm_options_encoding_set(options, name, strlen(name));

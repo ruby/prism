@@ -154,6 +154,15 @@ module Prism
       Encoding.default_internal = default_internal
     end
 
+    def test_non_ascii_compatible_explicit_encoding
+      [Encoding::UTF_16LE, Encoding::UTF_32BE].each do |encoding|
+        [encoding, encoding.name].each do |option|
+          error = assert_raise(ArgumentError) { Prism.parse("1".encode(encoding), encoding: option) }
+          assert_equal "invalid source encoding", error.message
+        end
+      end
+    end
+
     def test_invalid_keyword_stops_option_conversion
       calls = 0
       line = Object.new

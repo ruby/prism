@@ -702,6 +702,7 @@ module Prism # :nodoc:
           elsif !nil.equal?(value)
             encoding = Encoding.find(value)
             raise ArgumentError, "unknown encoding name - #{value}" unless encoding
+            raise ArgumentError, "invalid source encoding" unless encoding.ascii_compatible?
             encoding = encoding.name
           end
         when :frozen_string_literal
