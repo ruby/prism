@@ -115,21 +115,10 @@ jobs:
         with:
           name: cruby-${{ matrix.platform }}-gem
           path: gems
-      - name: Check whether the runner can execute ARMv7
-        id: armv7
+      - uses: ./.github/actions/setup-armv7
         if: env.DOCKER_PLATFORM == 'linux/arm/v7'
-        run: |
-          output=$(docker run --rm --platform "$DOCKER_PLATFORM" "$RUBY_IMAGE" /bin/sh -c 'exit 0' 2>&1) || {
-            status=$?
-            printf '%s\n' "$output" >&2
-            [[ "$output" == *"/bin/sh: exec format error"* ]] || exit "$status"
-            echo "needs_qemu=true" >> "$GITHUB_OUTPUT"
-          }
-      - name: Set up QEMU for ARMv7
-        if: steps.armv7.outputs.needs_qemu == 'true'
-        uses: docker/setup-qemu-action@v4
         with:
-          platforms: arm
+          image: ${{ env.RUBY_IMAGE }}
       - name: Install and test gem
         env:
           BOOTSTRAP: ${{ matrix.bootstrap }}
