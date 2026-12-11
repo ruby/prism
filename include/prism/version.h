@@ -47,7 +47,9 @@ extern "C" {
  */
 PRISM_EXPORTED_FUNCTION const char * pm_version(void);
 
-/** Returns the AST version of the linked parser. */
+/**
+ * @returns the AST version of the linked parser.
+ */
 PRISM_EXPORTED_FUNCTION uint32_t pm_ast_version(void);
 
 #ifdef __cplusplus

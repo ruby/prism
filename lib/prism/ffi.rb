@@ -90,6 +90,9 @@ module Prism # :nodoc:
       raise "Could not find functions #{functions.inspect}" unless functions.empty?
     end
 
+    # JRuby's Windows FFI type table omits uint32_t.
+    typedef :uint32, :uint32_t if RUBY_ENGINE == "jruby"
+
     callback :pm_source_stream_fgets_t, [:pointer, :int, :pointer], :pointer
     callback :pm_source_stream_feof_t, [:pointer], :int
     pm_source_init_result_values = %i[PM_SOURCE_INIT_SUCCESS PM_SOURCE_INIT_ERROR_GENERIC PM_SOURCE_INIT_ERROR_DIRECTORY PM_SOURCE_INIT_ERROR_NON_REGULAR]
