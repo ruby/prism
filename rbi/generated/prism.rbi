@@ -31,6 +31,7 @@ module Prism
   def self.find(callable); end
 
   VERSION = T.let(nil, String)
+  AST_VERSION = T.let(nil, Integer)
   BACKEND = T.let(nil, Symbol)
 
   sig { params(source: String, filepath: String, attach_comments: ::T::Boolean, command_line: String, encoding: ::T.any(Encoding, FalseClass), freeze: ::T::Boolean, frozen_string_literal: ::T::Boolean, line: Integer, main_script: ::T::Boolean, partial_script: ::T::Boolean, raise_error: ::T.any(Symbol, TrueClass), scopes: T::Array[T::Array[Symbol]], version: String).returns(ParseResult) }

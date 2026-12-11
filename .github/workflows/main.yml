@@ -337,12 +337,17 @@ jobs:
 
   ubsan-armv7:
     runs-on: ubuntu-24.04-arm
+    env:
+      RUBY_IMAGE: ruby:4.0
     steps:
     - uses: actions/checkout@v7
+    - uses: ./.github/actions/setup-armv7
+      with:
+        image: ${{ env.RUBY_IMAGE }}
     - name: Run Ruby tests with the undefined behavior sanitizer on 32-bit ARM
       run: |
         docker run --rm --platform linux/arm/v7 -v "$PWD:/work" -w /work \
-          -e BUNDLE_GEMFILE=/work/gemfiles/4.0/Gemfile ruby:4.0 \
+          -e BUNDLE_GEMFILE=/work/gemfiles/4.0/Gemfile "$RUBY_IMAGE" \
           sh -ec 'bundle install && bundle exec rake test:ubsan'
 
   gcc-analyzer:

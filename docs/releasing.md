@@ -4,6 +4,7 @@ To release a new version of Prism, perform the following steps:
 
 ## Preparation
 
+* Compare the syntax tree structure and node ID assignment with the previous release on this branch. If they match an existing AST version, reuse its number. Otherwise, take the next number in the [AST version history](ast_version.md) and record the release and its date.
 * Update the `CHANGELOG.md` file.
   * Add a new section for the new version at the top of the file.
   * Fill in the relevant changes — it may be easiest to click the link for the `Unreleased` heading to find the commits.

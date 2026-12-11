@@ -22,6 +22,7 @@ Gem::Specification.new do |spec|
     "Makefile",
     "README.md",
     "config.yml",
+    "docs/ast_version.md",
     "docs/build_system.md",
     "docs/configuration.md",
     "docs/cruby_compilation.md",
