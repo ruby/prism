@@ -38,7 +38,7 @@ AST versions are numbered incrementally from the first Prism version that suppor
 | 15 | 2026-10-15 | 2.0.0.rc1 |
 | 16 | 2026-10-20 | 2.0.0.rc2, 2.0.0, 2.1.0 |
 | 17 | 2026-12-08 | 2.2.0 |
-| 18 | — | Unreleased |
+| 18 | 2026-12-11 | 2.3.0 |
 
 ## Using VM node ids on existing CRuby releases
 

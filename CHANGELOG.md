@@ -6,9 +6,17 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-11
+
 ### Added
 
 - `Prism::AST_VERSION` identifies releases with compatible syntax tree structure and node IDs. See the [AST version history](docs/ast_version.md).
+- `KeywordHashNode#contains_only_splats?` to indicate if the node contains only splat elements.
+- Ruby 4.1 now parses with Unicode 18.0.
+
+### Changed
+
+- Properly reject invalid literal encodings in interpolated symbols.
 
 ## [2.2.0] - 2026-12-08
 
@@ -876,7 +884,8 @@ Note that for this major version, almost every change listed below is breaking.
 
 - 🎉 Initial release! 🎉
 
-[unreleased]: https://github.com/ruby/prism/compare/v2.2.0...HEAD
+[unreleased]: https://github.com/ruby/prism/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/ruby/prism/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/ruby/prism/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/ruby/prism/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/ruby/prism/compare/v1.9.0...v2.0.0
