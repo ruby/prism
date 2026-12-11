@@ -480,23 +480,12 @@ module Prism
       "3.3" => "15.0.0",
       "3.4" => "15.0.0",
       "4.0" => "17.0.0",
-      "4.1" => "17.0.0"
+      "4.1" => "18.0.0"
     }
-
-    # The version of the Unicode Character Database that the unicode tables
-    # are generated from. It is the newest version that any version of Ruby
-    # that prism supports uses.
-    UNICODE_VERSION = RUBY_UNICODE_VERSIONS.values.max_by { |version| Gem::Version.new(version) }
-
-    # The older versions of Unicode that versions of Ruby that prism supports
-    # use, from oldest to newest. The functions that answer for those versions
-    # of Ruby check lists of the characters whose properties differ from the
-    # tables.
-    UNICODE_OLDER_VERSIONS =(RUBY_UNICODE_VERSIONS.values.uniq - [UNICODE_VERSION]).sort_by { |version| Gem::Version.new(version) }
 
     # Read a file of the Unicode Character Database at the given version. Each
     # file is downloaded once from unicode.org and kept in tmp/unicode.
-    def unicode_data(path, version = UNICODE_VERSION)
+    def unicode_data(path, version)
       cache = File.expand_path("../tmp/unicode/#{version}/#{path}", __dir__)
 
       unless File.exist?(cache)
@@ -511,14 +500,14 @@ module Prism
         File.write(cache, response.body)
       end
 
-      File.read(cache)
+      File.read(cache, encoding: "UTF-8")
     end
 
     # Return the codepoints that have the given property in the given file of
     # the Unicode Character Database at the given version. Each line of the
     # file gives a codepoint or a range of codepoints and a property, as in
     # "0041..005A ; Uppercase".
-    def unicode_property(path, property, version = UNICODE_VERSION)
+    def unicode_property(path, property, version)
       codepoints = []
 
       unicode_data(path, version).each_line do |line|
@@ -536,7 +525,7 @@ module Prism
     # Return the codepoints that can begin a constant name in the given version
     # of Unicode: those with the Uppercase property, as in [[:upper:]], and the
     # titlecase letters (Lt).
-    def unicode_uppercase(version = UNICODE_VERSION)
+    def unicode_uppercase(version)
       unicode_property("DerivedCoreProperties.txt", "Uppercase", version) |
         unicode_property("extracted/DerivedGeneralCategory.txt", "Lt", version)
     end
@@ -547,50 +536,40 @@ module Prism
     # table with its next five bits. Identical middle and leaf blocks are
     # shared, which is what keeps the tables small.
     #
-    # The tables mark two kinds of codepoints in the Unicode Character Database
-    # at UNICODE_VERSION:
-    #
-    # * The uppercase ones: those with the Uppercase property, as in
-    #   [[:upper:]], and the titlecase letters (Lt), since either can begin a
-    #   constant name.
-    # * The decimal digits (Nd), which can be the digits of a bound of an
-    #   interval in a regular expression.
-    #
-    # Older versions of Ruby use an older version of Unicode, which lacks some
-    # of the uppercase letters and digits of the tables. Two more bits mark
-    # those, so that the tables answer for every version of Ruby that prism
-    # supports.
+    # Each nonempty leaf entry records a property and the first supported
+    # Ruby version in which the codepoint has it. Uppercase (including
+    # titlecase) can start a constant, and decimal digits (Nd) can appear in
+    # the bound of a regular expression interval.
     def unicode_lists
-      raise "one bit marks the letters of one older version of Unicode, but there are #{UNICODE_OLDER_VERSIONS.length}" unless UNICODE_OLDER_VERSIONS.length == 1
+      values = Array.new(0x110000, "N")
+      definitions = { "N" => "0" }
+      previous = { "U" => [], "D" => [] }
 
-      older = UNICODE_OLDER_VERSIONS.first
-      older_major = older.split(".").first
-      older_uppercase_bit = "PM_UNICODE_#{older_major}_NOT_UPPERCASE_BIT"
-      older_digit_bit = "PM_UNICODE_#{older_major}_NOT_DIGIT_BIT"
+      RUBY_UNICODE_VERSIONS.uniq { |_, unicode| unicode }.each do |ruby, unicode|
+        properties = {
+          "U" => unicode_uppercase(unicode),
+          "D" => unicode_property("extracted/DerivedGeneralCategory.txt", "Nd", unicode)
+        }
 
-      latest_uppercase = unicode_uppercase
-      older_uppercase = unicode_uppercase(older)
-      raise "uppercase in Unicode #{older} but not #{UNICODE_VERSION}: #{(older_uppercase - latest_uppercase).inspect}" unless (older_uppercase - latest_uppercase).empty?
+        properties.each do |prefix, codepoints|
+          removed = previous[prefix] - codepoints
+          raise "#{prefix} lost in Unicode #{unicode}: #{removed.inspect}" unless removed.empty?
 
-      latest_digits = unicode_property("extracted/DerivedGeneralCategory.txt", "Nd")
-      older_digits = unicode_property("extracted/DerivedGeneralCategory.txt", "Nd", older)
-      raise "digits in Unicode #{older} but not #{UNICODE_VERSION}: #{(older_digits - latest_digits).inspect}" unless (older_digits - latest_digits).empty?
+          added = codepoints - previous[prefix]
+          previous[prefix] = codepoints
+          next if added.empty?
 
-      values = Array.new(0x110000, 0)
+          name = "#{prefix}#{unicode.delete_suffix(".0.0").tr(".", "_")}"
+          bit = prefix == "U" ? "PRISM_ENCODING_UPPERCASE_BIT" : "PM_UNICODE_DIGIT_BIT"
+          definitions[name] = "(#{bit} | (PM_OPTIONS_VERSION_CRUBY_#{ruby.tr(".", "_")} << PM_UNICODE_VERSION_SHIFT))"
+          added.each { |codepoint| values[codepoint] = name }
+        end
+      end
 
-      latest_uppercase.each { |codepoint| values[codepoint] |= (1 << 2) }
-      (latest_uppercase - older_uppercase).each { |codepoint| values[codepoint] |= (1 << 3) }
-      latest_digits.each { |codepoint| values[codepoint] |= (1 << 4) }
-      (latest_digits - older_digits).each { |codepoint| values[codepoint] |= (1 << 5) }
-
-      names = { 0 => "N", 4 => "U", 12 => "V", 16 => "D", 48 => "E" }
-      unknown = values.uniq - names.keys
-      raise "unnamed property values: #{unknown.inspect}" if unknown.any?
-
-      maximum = values.rindex { |value| value != 0 } + 1
+      maximum = values.rindex { |value| value != "N" } + 1
       maximum = (maximum + 0xFF) & ~0xFF
 
-      leaf_blocks, leaf_indices = unicode_blocks(values[0...maximum].each_slice(8).to_a, 0)
+      leaf_blocks, leaf_indices = unicode_blocks(values[0...maximum].each_slice(8).to_a, "N")
       middle_blocks, root = unicode_blocks(leaf_indices.each_slice(32).to_a, leaf_indices.first)
 
       raise "too many unique blocks" if leaf_blocks.length > 256 || middle_blocks.length > 256
@@ -609,62 +588,23 @@ module Prism
       end
       puts "};"
 
-      tables_ruby = RUBY_UNICODE_VERSIONS.find { |_, version| version == UNICODE_VERSION }.first
-      tables_update = "PM_UNICODE_TABLES_#{UNICODE_VERSION.split(".").first}_UPDATE"
-      versions = RUBY_UNICODE_VERSIONS.group_by(&:last).map { |version, rubies| " * * Ruby #{rubies.map(&:first).join(" and ")} use Unicode #{version}." }
-
       puts <<~C
 
-        /**
-         * The version of Ruby that updated its version of Unicode to #{UNICODE_VERSION}.
-         *
-        #{versions.join("\n")}
-         */
-        #define #{tables_update} PM_OPTIONS_VERSION_CRUBY_#{tables_ruby.tr(".", "_")}
+        /* The low nibble holds the property, the high nibble its minimum Ruby version. */
+        #define PM_UNICODE_DIGIT_BIT (1 << 3)
+        #define PM_UNICODE_VERSION_SHIFT 4
 
-        /**
-         * The unicode tables use the fourth bit of each property byte to mark the
-         * letters that are uppercase or titlecase in the tables but not in Unicode
-         * #{older}, which the versions of Ruby before #{tables_update}
-         * use.
-         */
-        #define #{older_uppercase_bit} (1 << 3)
-
-        /**
-         * The unicode tables use the fifth bit of each property byte to mark the
-         * decimal digits (Nd).
-         */
-        #define PM_UNICODE_DIGIT_BIT (1 << 4)
-
-        /**
-         * The unicode tables use the sixth bit of each property byte to mark the
-         * decimal digits in the tables that are not ones in Unicode #{older}.
-         */
-        #define #{older_digit_bit} (1 << 5)
-
-        /* Neither uppercase nor a digit. */
-        #define N 0
-
-        /* An uppercase or titlecase letter. */
-        #define U (PRISM_ENCODING_UPPERCASE_BIT)
-
-        /* An uppercase or titlecase letter that is not one in Unicode #{older}. */
-        #define V (PRISM_ENCODING_UPPERCASE_BIT | #{older_uppercase_bit})
-
-        /* A decimal digit. */
-        #define D (PM_UNICODE_DIGIT_BIT)
-
-        /* A decimal digit that is not one in Unicode #{older}. */
-        #define E (PM_UNICODE_DIGIT_BIT | #{older_digit_bit})
       C
+      definitions.each { |name, value| puts "#define #{name} #{value}" }
 
       puts "\nstatic const uint8_t pm_unicode_leaf[#{leaf_blocks.length}][8] = {"
       leaf_blocks.each_with_index do |block, index|
-        puts "    [0x%02X] = { %s }," % [index, block.map { |value| names.fetch(value) }.join(", ")]
+        puts "    [0x%02X] = { %s }," % [index, block.join(", ")]
       end
       puts "};"
 
-      puts "\n#undef N\n#undef U\n#undef V\n#undef D\n#undef E"
+      puts
+      definitions.each_key { |name| puts "#undef #{name}" }
     end
 
     # Deduplicate the given blocks. The block made entirely of the given empty
