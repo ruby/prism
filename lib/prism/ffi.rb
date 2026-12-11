@@ -104,6 +104,7 @@ module Prism # :nodoc:
     load_exported_functions_from(
       "prism/version.h",
       "pm_version",
+      "pm_ast_version",
       []
     )
 
@@ -268,6 +269,9 @@ module Prism # :nodoc:
 
   # The version constant is set by reading the result of calling pm_version.
   VERSION = LibRubyParser.pm_version.read_string.freeze
+
+  # The compatibility version for syntax tree structure and node ID assignment.
+  AST_VERSION = LibRubyParser.pm_ast_version
 
   class << self
     # Mirror the Prism.dump API by using the serialization API.

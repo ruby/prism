@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## [Unreleased]
 
+### Added
+
+- `Prism::AST_VERSION` identifies releases with compatible syntax tree structure and node IDs. See the [AST version history](docs/ast_version.md).
+
 ## [2.2.0] - 2026-12-08
 
 ### Added

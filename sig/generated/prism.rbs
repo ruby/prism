@@ -42,6 +42,8 @@ module Prism
 
   VERSION: String
 
+  AST_VERSION: Integer
+
   BACKEND: :CEXT | :FFI
 
   interface _Stream

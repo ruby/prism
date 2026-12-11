@@ -2,6 +2,8 @@
 
 Prism parses deterministically for the same input. This provides a nice property that is exposed through the `#node_id` API on nodes. Effectively this means that for the same input, these values will remain consistent every time the source is parsed. This means we can reparse the source same with a `#node_id` value and find the exact same node again.
 
+When looking up a node ID across parser versions, check that both parsers have the same [AST version](ast_version.md) and use the same source bytes, encoding and effective parse options.
+
 The `Relocation` module provides an API around this property. It allows you to "save" nodes and locations using a minimal amount of memory (just the node_id and a field identifier) and then reify them later. This minimizes the amount of memory you need to allocate to store this information because it does not keep around a pointer to the source string.
 
 ## Getting started
