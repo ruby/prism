@@ -1,6 +1,22 @@
+module Ruby
+  module Prism
+    AST_VERSION: Integer
+    class Node
+    end
+  end
+end
+
 class RubyVM
   class InstructionSequence
-    def self.of: (Method | UnboundMethod | Proc) -> RubyVM::InstructionSequence?
+    def self.of: (Method | UnboundMethod | Proc | ::Thread::Backtrace::Location) -> RubyVM::InstructionSequence?
     def to_a: () -> Array[untyped]
+  end
+
+  module AbstractSyntaxTree
+    def self.of: (Method | UnboundMethod | Proc | ::Thread::Backtrace::Location body, ?keep_script_lines: bool, ?error_tolerant: bool, ?keep_tokens: bool) -> Node?
+
+    class Node
+      def script_lines: () -> Array[String]?
+    end
   end
 end
