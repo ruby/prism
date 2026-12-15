@@ -24,9 +24,10 @@ module Prism
   def self.load(source, serialized, freeze = T.unsafe(nil)); end
 
   # Given a Method, UnboundMethod, Proc, or Thread::Backtrace::Location,
-  # returns the Prism node representing it. On CRuby, this uses node_id for
-  # an exact match. On other implementations, it falls back to best-effort
-  # matching by source location line number.
+  # returns the Prism node representing it. On CRuby, this uses node IDs when
+  # the VM and gem have matching AST versions. Otherwise it uses the source
+  # range when available and returns nil if it cannot locate the node.
+  # Other implementations can also match by source line number.
   sig { params(callable: ::T.any(Method, UnboundMethod, Proc, Thread::Backtrace::Location)).returns(::T.nilable(Node)) }
   def self.find(callable); end
 

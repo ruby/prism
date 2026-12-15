@@ -14,20 +14,24 @@ end
 
 class Method
   def source_range: () -> Ruby::SourceRange?
+  def syntax_tree: () -> (Ruby::Prism::Node | RubyVM::AbstractSyntaxTree::Node)?
 end
 
 class UnboundMethod
   def source_range: () -> Ruby::SourceRange?
+  def syntax_tree: () -> (Ruby::Prism::Node | RubyVM::AbstractSyntaxTree::Node)?
 end
 
 class Proc
   def source_range: () -> Ruby::SourceRange?
+  def syntax_tree: () -> (Ruby::Prism::Node | RubyVM::AbstractSyntaxTree::Node)?
 end
 
 class Thread
   class Backtrace
     class Location
       def source_range: () -> Ruby::SourceRange?
+      def syntax_tree: () -> (Ruby::Prism::Node | RubyVM::AbstractSyntaxTree::Node)?
     end
   end
 end
