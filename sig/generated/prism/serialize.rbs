@@ -76,6 +76,8 @@ module Prism
 
       attr_reader source: Source
 
+      @filepath_encoding: Encoding?
+
       # : (Source source, String serialized) -> void
       def initialize: (Source source, String serialized) -> void
 

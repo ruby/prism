@@ -105,14 +105,15 @@ function dumpOptions(options) {
   /** @type {TextEncoder} */
   const encoder = new TextEncoder();
 
-  template.push("L")
-  if (options.filepath) {
-    const filepath = encoder.encode(options.filepath);
-    values.push(filepath.length);
-    values.push(filepath);
-    template.push("A");
+  const filepath = options.filepath;
+  if (filepath !== undefined && filepath !== null) {
+    const bytes = encoder.encode(filepath);
+    const encoding = encoder.encode("UTF-8");
+    template.push("L", "A", "C", "L", "A", "C");
+    values.push(bytes.length, bytes, 1, encoding.length, encoding, 1);
   } else {
-    values.push(0);
+    template.push("L", "C");
+    values.push(0, 0);
   }
 
   template.push("l");

@@ -46,6 +46,21 @@ suite("fields", () => {
   });
 
   suite("string", () => {
+    test("filepath uses its own encoding", () => {
+      const source = "# encoding: US-ASCII\n__FILE__";
+      for (const filepath of ["\uFEFFé.rb", ""]) {
+        const result = parse(source, { filepath });
+        assert.deepStrictEqual(statement(result).filepath, { value: filepath, encoding: "utf-8", validEncoding: true });
+      }
+    });
+
+    test("a missing filepath uses the source encoding", () => {
+      for (const options of [{}, { filepath: null }]) {
+        const result = parse("# encoding: US-ASCII\n__FILE__", options);
+        assert.deepStrictEqual(statement(result).filepath, { value: "", encoding: "us-ascii", validEncoding: true });
+      }
+    });
+
     test("basic", () => {
       const result = parse('"foo"');
       const node = statement(result);

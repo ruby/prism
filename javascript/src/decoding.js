@@ -57,7 +57,8 @@ export function getDecoder(name, options = { fatal: false }) {
     decoder = binaryTextDecoder;
   } else {
     try {
-      decoder = new TextDecoder(lower, options);
+      // A leading U+FEFF in a field or source slice is part of its value.
+      decoder = new TextDecoder(lower, { fatal: options.fatal, ignoreBOM: true });
     } catch (error) {
       if (error instanceof RangeError) {
         decoder = binaryTextDecoder;

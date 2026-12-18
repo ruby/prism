@@ -30,8 +30,8 @@ pub use self::parse_result::{Comment, CommentType, Comments, Diagnostic, Diagnos
 pub use self::string_query::{InvalidEncodingError, StringQuery};
 
 use ruby_prism_sys::{
-    pm_arena_new, pm_options_attach_comments_set, pm_options_command_line_set, pm_options_encoding_locked_set, pm_options_encoding_set, pm_options_filepath_set, pm_options_free, pm_options_frozen_string_literal_set, pm_options_line_set, pm_options_main_script_set, pm_options_new,
-    pm_options_partial_script_set, pm_options_scope_forwarding_set, pm_options_scope_init, pm_options_scope_local_mut, pm_options_scope_mut, pm_options_scopes_init, pm_options_t, pm_options_version_set, pm_parse, pm_parser_new, pm_string_init,
+    pm_arena_new, pm_options_attach_comments_set, pm_options_command_line_set, pm_options_encoding_locked_set, pm_options_encoding_set, pm_options_filepath_encoding_set, pm_options_filepath_set, pm_options_free, pm_options_frozen_string_literal_set, pm_options_line_set, pm_options_main_script_set,
+    pm_options_new, pm_options_partial_script_set, pm_options_scope_forwarding_set, pm_options_scope_init, pm_options_scope_local_mut, pm_options_scope_mut, pm_options_scopes_init, pm_options_t, pm_options_version_set, pm_parse, pm_parser_new, pm_string_init,
 };
 
 /// The version of Ruby syntax to parse with.
@@ -271,7 +271,11 @@ impl Options {
 
         let c_filepath = self.filepath.map(|filepath| {
             let cstring = CString::new(filepath).unwrap();
-            unsafe { pm_options_filepath_set(opts, cstring.as_ptr(), cstring.as_bytes().len()) };
+            unsafe {
+                pm_options_filepath_set(opts, cstring.as_ptr(), cstring.as_bytes().len());
+                let encoding = b"UTF-8";
+                pm_options_filepath_encoding_set(opts, encoding.as_ptr().cast(), encoding.len(), true);
+            }
             cstring
         });
 
@@ -1212,10 +1216,12 @@ end
     fn parse_with_options_filepath_test() {
         use super::{parse_with_options, Options};
 
-        let source = b"__FILE__";
-        let options = Options::default().filepath("test.rb").build();
+        let source = br#"# encoding: US-ASCII
+p({ __FILE__ => 1, "\u00e9.rb" => 2 })"#;
+        let options = Options::default().filepath("é.rb").build();
         let result = parse_with_options(source, &options);
         assert!(result.errors().next().is_none());
+        assert_eq!(result.warnings().count(), 1);
     }
 
     #[test]

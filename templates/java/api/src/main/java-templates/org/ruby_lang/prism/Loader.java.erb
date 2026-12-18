@@ -73,6 +73,7 @@ public class Loader {
     private final byte[] serialized;
     private final ByteBuffer buffer;
     protected String encodingName;
+    protected String filepathEncodingName;
     private ConstantPool constantPool;
     private Nodes.Source source = null;
 
@@ -95,12 +96,9 @@ public class Loader {
         expect((byte) 0, "prism patch version does not match");
 
         expect((byte) 1, "Loader.java requires no location fields in the serialized output");
-
-        // This loads the name of the encoding.
-        int encodingLength = loadVarUInt();
-        byte[] encodingNameBytes = new byte[encodingLength];
-        buffer.get(encodingNameBytes);
-        this.encodingName = new String(encodingNameBytes, StandardCharsets.US_ASCII);
+        String filepathEncoding = buffer.get() != 0 ? new String(loadString(), StandardCharsets.US_ASCII) : null;
+        this.encodingName = new String(loadString(), StandardCharsets.US_ASCII);
+        this.filepathEncodingName = filepathEncoding != null ? filepathEncoding : this.encodingName;
 
         source.setStartLine(loadVarSInt());
 
