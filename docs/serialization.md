@@ -103,8 +103,10 @@ The header is structured like the following table:
 | `1` | major version number |
 | `1` | minor version number |
 | `1` | patch version number |
-| `1` | 1 indicates only semantics fields were serialized, 0 indicates all fields were serialized (including location fields) |
-| string | the encoding name |
+| `1` | `1` if only semantic fields were serialized, `0` if all fields were serialized |
+| `1` | `1` if a separate filepath encoding follows, `0` if the filepath uses the source encoding |
+| string | the filepath encoding name, present only when the preceding byte is `1` |
+| string | the source encoding name |
 | varsint | the start line |
 | `8` | the checksum of the source up to the end of the `__END__` line in native endian order, see `pm_parser_checksum` |
 | varuint | number of newline offsets |
@@ -147,6 +149,7 @@ Every other field on the node is then appended to the serialized string. The fie
 * `node`, `node?` - Nothing is appended here, since the node has already been serialized as a child.
 * `node[]` - A field that is an array of nodes. This is structured as a variable-length integer length, which is the number of children that belong to this field.
 * `string` - A field that is a string. For example, this is used as the name of the method in a call node, since it cannot directly reference the source string (as in `@-` or `foo=`). This is structured as a variable-length integer byte length, followed by the string bytes (_without_ a trailing null byte).
+* `filepath` - Serialized like a `string` field. Decode it with the filepath encoding from the header if present, or the source encoding otherwise.
 * `constant` - A variable-length integer that represents an index in the constant pool.
 * `constant?` - An optional variable-length integer that represents an index in the constant pool. If it's not present, then a single `0` byte will be written in its place.
 * `integer` - A field that represents an arbitrary-sized integer. The structure is listed above.
@@ -206,13 +209,21 @@ The final argument to `pm_serialize_parse` is an optional string that controls t
 | ------- | -------------------------- |
 | `4`     | the length of the filepath |
 | ...     | the filepath bytes         |
+| `1`     | `1` if a filepath encoding is present, `0` if the filepath uses the source encoding |
+| `4`     | byte length of the encoding name, present only when a filepath encoding is supplied |
+| ...     | encoding name bytes, present only when a filepath encoding is supplied |
+| `1`     | whether that encoding is ASCII-compatible, present only when a filepath encoding is supplied |
 | `4`     | the line number            |
-| `4`     | the length the encoding    |
+| `4`     | the length of the source encoding name |
 | ...     | the encoding bytes         |
 | `1`     | frozen string literal      |
 | `1`     | command line flags         |
 | `1`     | syntax version, see [pm_options_version_t](https://github.com/ruby/prism/blob/main/include/prism/options.h) for valid values |
 | `1`     | whether or not the encoding is locked (should almost always be false) |
+| `1`     | main script                |
+| `1`     | partial script             |
+| `1`     | freeze                     |
+| `1`     | attach comments            |
 | `4`     | the number of scopes       |
 | ...     | the scopes                 |
 

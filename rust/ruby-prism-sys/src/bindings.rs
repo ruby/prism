@@ -11975,6 +11975,21 @@ unsafe extern "C" {
         filepath: *const ::std::os::raw::c_char,
         length: usize,
     );
+    /** Set the encoding of the filepath. The caller owns the canonical encoding
+ name and must keep it alive while the parser is in use.
+ When omitted, the filepath uses the source encoding.
+
+ @param options The options to configure.
+ @param name The canonical name of the filepath encoding.
+ @param length The length of the encoding name in bytes.
+ @param ascii_compatible Whether the encoding is ASCII-compatible.
+*/
+    pub fn pm_options_filepath_encoding_set(
+        options: *mut pm_options_t,
+        name: *const ::std::os::raw::c_char,
+        length: usize,
+        ascii_compatible: bool,
+    );
     /** Set the line option on the given options struct.
 
  @param options The options struct to set the line on.

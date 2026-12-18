@@ -19,6 +19,9 @@ enum NodeFieldType {
     #[serde(rename = "string")]
     String,
 
+    #[serde(rename = "filepath")]
+    Filepath,
+
     #[serde(rename = "constant")]
     Constant,
 
@@ -315,7 +318,7 @@ fn write_node(file: &mut File, flags: &[Flags], node: &Node) -> Result<(), Box<d
                 writeln!(file, "        NodeList {{ parser: self.parser, pointer: unsafe {{ NonNull::new_unchecked(pointer) }}, marker: PhantomData }}")?;
                 writeln!(file, "    }}")?;
             },
-            NodeFieldType::String => {
+            NodeFieldType::String | NodeFieldType::Filepath => {
                 writeln!(file, "    pub fn {}(&self) -> &[u8] {{", field.name)?;
                 writeln!(file, "        unsafe {{")?;
                 writeln!(file, "            let source = (*self.pointer).{}.source;", field.name)?;

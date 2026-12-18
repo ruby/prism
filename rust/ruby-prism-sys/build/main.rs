@@ -207,6 +207,7 @@ fn generate_bindings(ruby_include_path: &Path, clang_args: &[String], layout_tes
         .allowlist_function("pm_options_encoding_locked_set")
         .allowlist_function("pm_options_encoding_set")
         .allowlist_function("pm_options_filepath_set")
+        .allowlist_function("pm_options_filepath_encoding_set")
         .allowlist_function("pm_options_free")
         .allowlist_function("pm_options_frozen_string_literal_set")
         .allowlist_function("pm_options_line_set")

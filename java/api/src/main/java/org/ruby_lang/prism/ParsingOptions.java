@@ -123,6 +123,9 @@ public abstract class ParsingOptions {
         write(output, serializeInt(filepath.length));
         write(output, filepath);
 
+        // The caller supplies raw filepath bytes, so use the source encoding.
+        output.write(0);
+
         // line
         write(output, serializeInt(line));
 
