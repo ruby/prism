@@ -902,20 +902,13 @@ module Prism
               if result[1][0] == :str
                 visited << result[1]
               elsif result[1][0] == :dstr
-                visited.concat(result[1][1..-1])
+                concat_nested_parts(visited, part, result[1])
               else
                 visited << result
               end
               visited << :space
             elsif result[0] == :dstr
-              if !visited.empty? && part.parts[0].is_a?(StringNode)
-                # If we are in the middle of an implicitly concatenated string,
-                # we should not have a bare string as the first part. In this
-                # case we need to visit just that first part and then we can
-                # push the rest of the parts onto the visited array.
-                result[1] = visit(part.parts[0])
-              end
-              visited.concat(result[1..-1])
+              concat_nested_parts(visited, part.parts[0], result)
             else
               visited << result
             end
@@ -962,6 +955,22 @@ module Prism
           end
 
           results
+        end
+
+        # Add the children of a nested dstr to the visited parts. The first child
+        # of a dstr is always a bare string, which is only valid at the very
+        # start. Anywhere else it has to be its own str node, or be left out when
+        # it is empty.
+        private def concat_nested_parts(visited, node, dstr)
+          _, string, *rest = dstr
+
+          if visited.empty?
+            visited << string
+          elsif !string.empty?
+            visited << s(node, :str, string)
+          end
+
+          visited.concat(rest)
         end
 
         # -> { it }
