@@ -143,6 +143,9 @@ doc/playground: javascript/src/prism.wasm
 	$(Q) $(MAKEDIRS) $@
 	$(Q) cp javascript/src/*.js javascript/src/prism.wasm javascript/package.json $@
 
+# The parser recurses, and wasm-ld reserves only 64 KiB of stack by default, which
+# overflows at about 100 levels of nesting. With 1 MiB, Redline's own call stack
+# limit is reached first.
 java/wasm/src/main/wasm/prism.wasm: Makefile $(SOURCES) $(HEADERS) build/.sources build/.java-wasm.flags
 	$(ECHO) "building $@"
 	$(Q) $(MAKEDIRS) $(@D)
@@ -150,7 +153,7 @@ java/wasm/src/main/wasm/prism.wasm: Makefile $(SOURCES) $(HEADERS) build/.source
 		$(DEBUG_FLAGS) \
 		-DPRISM_EXCLUDE_PRETTYPRINT -DPRISM_EXPORT_SYMBOLS -D_WASI_EMULATED_MMAN \
 		-lwasi-emulated-mman $(CPPFLAGS) $(JAVA_WASM_CFLAGS) \
-		-Wl,--export-all -Wl,--no-entry -mexec-model=reactor \
+		-Wl,--export-all -Wl,--no-entry -Wl,-z,stack-size=1048576 -mexec-model=reactor \
 		-o $@ $(SOURCES)
 
 build/shared/%.o: src/%.c Makefile $(HEADERS) build/.flags
