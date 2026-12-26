@@ -150,7 +150,7 @@ java/wasm/src/main/wasm/prism.wasm: Makefile $(SOURCES) $(HEADERS) build/.source
 		$(DEBUG_FLAGS) \
 		-DPRISM_EXCLUDE_PRETTYPRINT -DPRISM_EXPORT_SYMBOLS -D_WASI_EMULATED_MMAN \
 		-lwasi-emulated-mman $(CPPFLAGS) $(JAVA_WASM_CFLAGS) \
-		-Wl,--export-all -Wl,--no-entry -mexec-model=reactor \
+		-Wl,--export-all -Wl,--no-entry -Wl,-z,stack-size=1048576 -mexec-model=reactor \
 		-o $@ $(SOURCES)
 
 build/shared/%.o: src/%.c Makefile $(HEADERS) build/.flags
