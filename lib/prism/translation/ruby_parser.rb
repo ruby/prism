@@ -1399,8 +1399,13 @@ module Prism
         # class << self; end
         # ^^^^^^^^^^^^^^^^^^
         def visit_singleton_class_node(node)
-          s(node, :sclass, visit(node.expression)).tap do |sexp|
-            sexp << node.body.accept(copy_compiler(in_def: false)) unless node.body.nil?
+          if node.body.nil?
+            s(node, :sclass, visit(node.expression))
+          elsif node.body.is_a?(StatementsNode)
+            compiler = copy_compiler(in_def: false)
+            s(node, :sclass, visit(node.expression)).concat(node.body.body.map { |child| child.accept(compiler) })
+          else
+            s(node, :sclass, visit(node.expression), node.body.accept(copy_compiler(in_def: false)))
           end
         end
 
