@@ -267,6 +267,12 @@ test("scopes", () => {
   assert(result.errors.length === 0);
 });
 
+test("Ruby 4.2 syntax version", () => {
+  for (const version of ["4.2", "4.2.0"]) {
+    assert.deepStrictEqual(parse("def foo(a,); end", { version }).errors, []);
+  }
+});
+
 test("compactChildNodes() matches childNodes() without the nulls", () => {
   const sources = [
     "case a\nwhen b\n  c\nend",

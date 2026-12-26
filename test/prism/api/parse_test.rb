@@ -374,6 +374,10 @@ module Prism
       assert Prism.parse_success?("1 + 1", version: "4.1")
       assert Prism.parse_success?("1 + 1", version: "4.1.0")
 
+      assert Prism.parse_success?("1 + 1", version: "4.2")
+      assert Prism.parse_success?("1 + 1", version: "4.2.0")
+      assert Prism.parse_success?("1 + 1", version: "4.2.10")
+
       assert Prism.parse_success?("1 + 1", version: "latest")
 
       # Test edge case
