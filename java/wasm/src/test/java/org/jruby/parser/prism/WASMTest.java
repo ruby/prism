@@ -86,6 +86,17 @@ public class WASMTest {
     }
 
     @Test
+    public void testDeepNesting() {
+        // Overflows the 64 KiB stack that wasm-ld reserves by default
+        var source = "(".repeat(200) + "1" + ")".repeat(200);
+
+        try (Prism prism = new Prism()) {
+            ParseResult pr = prism.serializeParse(packedOptions, source);
+            assertEquals(0, pr.errors.length);
+        }
+    }
+
+    @Test
     public void testVersion() {
         try (Prism prism = new Prism()) {
             assertEquals("2.3.0", prism.version());
