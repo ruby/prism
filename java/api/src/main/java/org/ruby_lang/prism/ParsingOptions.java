@@ -17,7 +17,8 @@ public abstract class ParsingOptions {
         V3_4(2),
         V3_5(3),
         V4_0(3),
-        V4_1(4);
+        V4_1(4),
+        V4_2(5);
 
         private final int value;
 

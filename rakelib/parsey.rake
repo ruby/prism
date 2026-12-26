@@ -150,13 +150,13 @@ end
 desc "Generate stripped CRuby grammars in test/grammars"
 task :grammars
 
-["3.3", "3.4", "4.0", "4.1"].each do |version|
+["3.3", "3.4", "4.0", "4.1", "4.2"].each do |version|
   desc "Fetch the #{version} parse.y grammar"
   file "test/grammars/#{version}.y" => "tmp/ruby" do |task|
     chdir "tmp/ruby" do
       ref = "master"
 
-      unless version == "4.1"
+      unless version == "4.2"
         major, minor = version.split(".")
         refs = `git -c versionsort.suffix=_preview -c versionsort.suffix=_rc ls-remote --refs --sort=-version:refname origin "v#{major}_#{minor}_*" "v#{major}.#{minor}.*"`
         ref = refs[%r{refs/tags/(\S+)}, 1] or raise

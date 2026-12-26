@@ -84,7 +84,7 @@ module Prism
       end
 
       def version # :nodoc:
-        41
+        42
       end
 
       # The default encoding for Ruby files is UTF-8.
@@ -367,6 +367,8 @@ module Prism
           "4.0.0"
         when 41
           "4.1.0"
+        when 42
+          "4.2.0"
         else
           "latest"
         end
