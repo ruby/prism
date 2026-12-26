@@ -146,6 +146,8 @@ function dumpOptions(options) {
     values.push(3);
   } else if (options.version.match(/^4\.1(\.\d+)?$/)) {
     values.push(4);
+  } else if (options.version.match(/^4\.2(\.\d+)?$/)) {
+    values.push(5);
   } else {
     throw new Error(`Unsupported version '${options.version}' in compiler options`);
   }

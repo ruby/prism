@@ -14,6 +14,7 @@ module Prism
     autoload :Parser35, "prism/translation/parser_versions"
     autoload :Parser40, "prism/translation/parser_versions"
     autoload :Parser41, "prism/translation/parser_versions"
+    autoload :Parser42, "prism/translation/parser_versions"
     autoload :Ripper, "prism/translation/ripper"
     autoload :RubyParser, "prism/translation/ruby_parser"
   end
