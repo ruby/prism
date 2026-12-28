@@ -113,6 +113,26 @@ module Prism
       end
     end
 
+    # Only the first child of a dstr can be a bare string.
+    def test_nested_interpolated_strings
+      [
+        '"a#{b}" "#{c}"',
+        '"a#{b}" "c#{d}"',
+        '"a#{b}" "#{"c"}#{d}"',
+        '"a#{b} " "#{c} d" "#{e}"',
+        "\"a\#{b}\" \\\n  \"\#{c}\"",
+        '"a#{b}#{"#{c}"}"',
+        '"a#{b}#{"c#{d}"}"',
+        ':"a#{b}#{"c#{d}"}"',
+        '`a#{b}#{"c#{d}"}`',
+        '/a#{b}#{"c#{d}"}/'
+      ].each do |source|
+        expected = ::RubyParser.new.parse(source)
+        actual = Prism::Translation::RubyParser.new.parse(source)
+        assert_equal(expected, actual, source)
+      end
+    end
+
     def test_comments_with_multibyte_characters
       [
         "# ああああああ\ndef x; end\n",
