@@ -92,7 +92,7 @@ jobs:
           - arm-linux-musl
           - x86_64-linux-gnu
           - x86_64-linux-musl
-        ruby: ["3.3", "3.4", "4.0"]
+        ruby: ["3.3", "3.4", "4.0", "4.1"]
         include:
           # musl platforms need alpine image and build-base
           - { platform: aarch64-linux-musl, docker_tag: "-alpine", bootstrap: "apk add build-base linux-headers yaml-dev &&" }
@@ -137,7 +137,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-15, macos-15-intel]
-        ruby: ["3.3", "3.4", "4.0"]
+        ruby: ["3.3", "3.4", "4.0", "4.1"]
         include:
           - os: macos-15
             platform: arm64-darwin
@@ -165,7 +165,7 @@ jobs:
       fail-fast: false
       matrix:
         platform: [x64-mingw-ucrt, aarch64-mingw-ucrt]
-        ruby: ["3.3", "3.4", "4.0"]
+        ruby: ["3.3", "3.4", "4.0", "4.1"]
         include:
           - { platform: x64-mingw-ucrt, os: windows-latest }
           - { platform: aarch64-mingw-ucrt, os: windows-11-arm }
