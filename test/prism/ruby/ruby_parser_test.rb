@@ -125,6 +125,20 @@ module Prism
       end
     end
 
+    def test_singleton_class_body
+      [
+        "class << self; end",
+        "class << self; a; end",
+        "class << self; a; b; end",
+        "class A; class << self; def a; end; def b; end; end; end",
+        "class << self; a; b; rescue; c; end"
+      ].each do |source|
+        expected = ::RubyParser.new.parse(source)
+        actual = Prism::Translation::RubyParser.new.parse(source)
+        assert_equal(expected, actual, source)
+      end
+    end
+
     private
 
     def assert_ruby_parser(fixture, allowed_failure)
