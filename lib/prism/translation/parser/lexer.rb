@@ -189,6 +189,11 @@ module Prism
           XSTRING_BEGIN: :tXSTRING_BEG
         }
 
+        # The lex states in which the lexer expects the arguments of a call.
+        EXPR_ARG = 0x10
+        EXPR_CMDARG = 0x20
+        private_constant :EXPR_ARG, :EXPR_CMDARG
+
         # Heredocs are complex and require us to keep track of a bit of info to refer to later
         HeredocData = Struct.new(:identifier, :common_whitespace, keyword_init: true)
 
@@ -465,7 +470,10 @@ module Prism
                 quote_stack.push(value)
               end
             when :tFID
-              if !tokens.empty? && tokens.dig(-1, 0) == :kDEF
+              # A call can be followed by arguments. A method that is being
+              # defined, aliased, or undefined cannot, and parser emits a
+              # plain identifier for its name.
+              if token._ripper_state & (EXPR_ARG | EXPR_CMDARG) == 0
                 type = :tIDENTIFIER
               end
             when :tXSTRING_BEG

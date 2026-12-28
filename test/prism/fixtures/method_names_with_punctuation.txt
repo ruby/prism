@@ -1,0 +1,18 @@
+def foo?; end
+
+def self.foo?; end
+
+def (foo).bar!; end
+
+def self.
+  foo?; end
+
+alias foo? bar!
+
+alias :foo? bar!
+
+undef foo?, bar!
+
+foo?
+
+foo.bar! foo?, bar!(foo?)
