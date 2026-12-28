@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## [Unreleased]
 
+### Added
+
+- Precompiled gems now include Ruby 4.1.
+
+### Changed
+
+- The precompiled `*-linux-gnu` gems now require glibc 2.33 or later. On older systems, install the `ruby` platform gem instead.
+
 ## [2.3.0] - 2026-12-11
 
 ### Added
