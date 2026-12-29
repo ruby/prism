@@ -420,7 +420,8 @@ string_options(int argc, VALUE *argv, pm_options_t *options, VALUE *filepath) {
     }
 
     *filepath = extract_options(options, Qnil, keywords);
-    return string;
+
+    return rb_str_new_frozen(string);
 }
 
 /**
@@ -606,6 +607,7 @@ dump(int argc, VALUE *argv, VALUE self) {
 #endif
 
     pm_options_free(options);
+    RB_GC_GUARD(string);
     RB_GC_GUARD(filepath);
     return result_get(result);
 }
@@ -1065,6 +1067,7 @@ lex(int argc, VALUE *argv, VALUE self) {
 
     result_t result = parse_lex_input((const uint8_t *) RSTRING_PTR(string), RSTRING_LEN(string), options, rb_enc_get(filepath), false);
     pm_options_free(options);
+    RB_GC_GUARD(string);
     RB_GC_GUARD(filepath);
 
     return result_get(result);
@@ -1220,6 +1223,7 @@ parse(int argc, VALUE *argv, VALUE self) {
 #endif
 
     pm_options_free(options);
+    RB_GC_GUARD(string);
     RB_GC_GUARD(filepath);
     return result_get(result);
 }
@@ -1281,6 +1285,7 @@ profile(int argc, VALUE *argv, VALUE self) {
 
     result_t result = profile_input((const uint8_t *) RSTRING_PTR(string), RSTRING_LEN(string), options, rb_enc_get(filepath));
     pm_options_free(options);
+    RB_GC_GUARD(string);
     RB_GC_GUARD(filepath);
     result_get(result);
 
@@ -1360,18 +1365,18 @@ parse_stream_fgets(char *string, int size, void *stream) {
     }
 
     const char *cstr = RSTRING_PTR(line);
-    long length = RSTRING_LEN(line);
+    size_t length = (size_t) RSTRING_LEN(line);
 
     /*
      * Defensively clamp the copy. A misbehaving `gets` may ignore the limit
      * entirely and return an arbitrarily long string; we must never write past
      * the caller's buffer. One byte is reserved for the NUL terminator.
      */
-    if (length > (long) (size - 1)) {
-        length = (long) (size - 1);
+    if (length > (size_t) (size - 1)) {
+        length = (size_t) (size - 1);
     }
 
-    memcpy(string, cstr, (size_t) length);
+    memcpy(string, cstr, length);
     string[length] = '\0';
 
     return string;
@@ -1476,6 +1481,7 @@ parse_comments(int argc, VALUE *argv, VALUE self) {
 
     result_t result = parse_input_comments((const uint8_t *) RSTRING_PTR(string), RSTRING_LEN(string), options, rb_enc_get(filepath));
     pm_options_free(options);
+    RB_GC_GUARD(string);
     RB_GC_GUARD(filepath);
 
     return result_get(result);
@@ -1527,6 +1533,7 @@ parse_lex(int argc, VALUE *argv, VALUE self) {
 
     result_t result = parse_lex_input((const uint8_t *) RSTRING_PTR(string), RSTRING_LEN(string), options, rb_enc_get(filepath), true);
     pm_options_free(options);
+    RB_GC_GUARD(string);
     RB_GC_GUARD(filepath);
 
     return result_get(result);
@@ -1598,6 +1605,7 @@ parse_success_p(int argc, VALUE *argv, VALUE self) {
 
     result_t result = parse_input_success_p((const uint8_t *) RSTRING_PTR(string), RSTRING_LEN(string), options, rb_enc_get(filepath));
     pm_options_free(options);
+    RB_GC_GUARD(string);
     RB_GC_GUARD(filepath);
 
     return result_get(result);
