@@ -69,11 +69,7 @@ module Prism
       "seattlerb/heredoc__backslash_dos_format.txt",
       "seattlerb/heredoc_backslash_nl.txt",
       "seattlerb/heredoc_nested.txt",
-      "seattlerb/heredoc_squiggly_blank_line_plus_interpolation.txt",
-      "tilde_heredocs.txt",
-      "unparser/corpus/semantic/dstr.txt",
       "whitequark/dedenting_heredoc.txt",
-      "whitequark/parser_drops_truncated_parts_of_squiggly_heredoc.txt",
       "whitequark/parser_slash_slash_n_escaping_in_literals.txt",
       "whitequark/slash_newline_in_heredocs.txt",
     ]
@@ -106,14 +102,12 @@ module Prism
       "seattlerb/heredoc__backslash_dos_format.txt",
       "seattlerb/heredoc_backslash_nl.txt",
       "seattlerb/heredoc_nested.txt",
-      "seattlerb/heredoc_squiggly_blank_line_plus_interpolation.txt",
       "seattlerb/heredoc_squiggly_empty.txt",
       "seattlerb/masgn_command_call.txt",
       "seattlerb/messy_op_asgn_lineno.txt",
       "seattlerb/op_asgn_primary_colon_const_command_call.txt",
       "seattlerb/parse_pattern_076.txt",
       "seattlerb/pct_w_heredoc_interp_nested.txt",
-      "tilde_heredocs.txt",
       "unparser/corpus/literal/assignment.txt",
       "unparser/corpus/literal/pattern.txt",
       "unparser/corpus/semantic/dstr.txt",
@@ -123,7 +117,6 @@ module Prism
       "whitequark/newline_in_hash_argument.txt",
       "whitequark/numparam_ruby_bug_19025.txt",
       "whitequark/op_asgn_cmd.txt",
-      "whitequark/parser_drops_truncated_parts_of_squiggly_heredoc.txt",
       "whitequark/parser_slash_slash_n_escaping_in_literals.txt",
       "whitequark/pattern_matching_nil_pattern.txt",
       "whitequark/ruby_bug_12402.txt",
@@ -261,6 +254,27 @@ module Prism
         source = "<<~DOC\n  first\n#{blank_line}DOC\n"
         assert_equal Ripper.sexp(source), Translation::Ripper.sexp(source), source
         assert_ripper_sexp_raw(source)
+      end
+    end
+
+    def test_dedenting_heredocs_with_leading_interpolation
+      [
+        "  \#{x} a\n    b\n",
+        "    \#{x} a\n  b\n",
+        "\t\#@x\n\t\tb\n",
+        "  a\n  \#{x}\#{y}\n",
+        "  \#{x}\n\n    \#{y}\n",
+        "\#{x}\n  b\n",
+        "  a\n\n\#{x}\n  b\n",
+        "  a\nb\n  c\nd\n",
+        "    a\n  \n",
+        "  \n \n"
+      ].each do |content|
+        ["<<~DOC", "<<~`DOC`"].each do |opening|
+          source = "#{opening}\n#{content}DOC\n"
+          assert_equal Ripper.sexp(source), Translation::Ripper.sexp(source), source
+          assert_ripper_sexp_raw(source)
+        end
       end
     end
 

@@ -14,6 +14,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 - The precompiled `*-linux-gnu` gems now require glibc 2.33 or later. On older systems, install the `ruby` platform gem instead.
 
+### Fixed
+
+- `Prism::Translation::Ripper` dedents `<<~` heredocs correctly when a line starts with an interpolation or contains only whitespace.
+
 ## [2.3.0] - 2026-12-11
 
 ### Added

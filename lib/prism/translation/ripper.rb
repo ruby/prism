@@ -3771,10 +3771,11 @@ module Prism
 
         parts.each do |part|
           if part.is_a?(StringNode)
-            if dedent_next && !(content = part.content).chomp.empty?
+            # Lines that contain only whitespace do not count.
+            if dedent_next && !(content = part.content).match?(/\A[ \t]*\r?\n\z/)
               common_whitespace = [
                 common_whitespace || Float::INFINITY,
-                content[/\A\s*/].each_char.inject(0) do |part_whitespace, char|
+                content[/\A[ \t]*/].each_char.inject(0) do |part_whitespace, char|
                   char == "\t" ? ((part_whitespace / 8 + 1) * 8) : (part_whitespace + 1)
                 end
               ].min
@@ -3782,15 +3783,38 @@ module Prism
 
             dedent_next = true
           else
+            common_whitespace = 0 if part.location.start_column == 0
             dedent_next = false
           end
         end
 
-        common_whitespace || 0
+        # Like Ripper, remove everything when no line has any content.
+        common_whitespace || (1 << 31) - 1
+      end
+
+      # When the leading whitespace of a line in a <<~ heredoc is removed
+      # entirely and is followed by an interpolation, prism does not have a node
+      # for it. Ripper always emits it and takes it into account when dedenting,
+      # so here we add it back.
+      private def restore_heredoc_node_whitespace(parts)
+        previous_end_offset = 0
+
+        parts.flat_map do |part|
+          location = part.location
+          whitespace = location.start_line_slice
+          start_offset = location.start_offset - whitespace.bytesize
+          missing = !part.is_a?(StringNode) && whitespace.match?(/\A[ \t]+\z/) && previous_end_offset <= start_offset
+          previous_end_offset = location.end_offset
+          next [part] unless missing
+
+          whitespace_loc = location.copy(start_offset: start_offset, length: whitespace.bytesize)
+          [StringNode.new(result.source, 0, whitespace_loc, 0, nil, whitespace_loc, nil, ""), part]
+        end
       end
 
       # Visit a string that is expressed using a <<~ heredoc.
       private def visit_heredoc_node(parts, base)
+        parts = restore_heredoc_node_whitespace(parts)
         common_whitespace = visit_heredoc_node_whitespace(parts)
 
         if common_whitespace == 0
@@ -3798,21 +3822,26 @@ module Prism
 
           string = []
           result = base
+          indented = true
 
           parts.each do |part|
-            if part.is_a?(StringNode)
-              if string.empty?
-                string = [part]
-              else
-                string << part
-              end
-            else
-              unless string.empty?
-                bounds(string[0].location)
-                result = yield result, on_tstring_content(string.map(&:content).join)
-                string = []
-              end
+            is_string = part.is_a?(StringNode)
 
+            # Ripper emits lines separately up to the first one that is not
+            # indented, and joins them from there on.
+            if (indented || !is_string) && !string.empty?
+              bounds(string[0].location)
+              result = yield result, on_tstring_content(string.map(&:content).join)
+              string = []
+            end
+
+            if part.location.start_column == 0 && !(is_string && part.content.match?(/\A(?:[ \t]|\r?\n)/))
+              indented = false
+            end
+
+            if is_string
+              string << part
+            else
               result = yield result, visit(part)
             end
           end
