@@ -591,6 +591,10 @@ module Prism
       assert_empty Prism.parse("/# comment\n/x").errors
     end
 
+    def test_unterminated_empty_regexp
+      assert_equal [:regexp_term], Prism.parse("/").errors.map(&:type)
+    end
+
     def test_repeat_after_extended_comment_with_bracket_in_capture_name
       assert_empty Prism.parse("/(?<a[>x) # comment\n*/x").errors
       assert_empty Prism.parse("/(?'a['x)(?x:y # comment\n+)/").errors

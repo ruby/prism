@@ -3428,6 +3428,11 @@ pm_regexp_validate(const pm_regexp_t *regexp, const pm_regexp_offsets_t *offsets
     pm_parser_t *parser = regexp->parser;
     const uint8_t *source = regexp->source;
     size_t size = regexp->size;
+
+    if (source == NULL) {
+        source = parser->start;
+    }
+
     pm_node_flags_t flags = regexp->flags;
     bool extended_mode = (flags & PM_REGULAR_EXPRESSION_FLAGS_EXTENDED) != 0;
 
