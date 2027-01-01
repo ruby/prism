@@ -3428,6 +3428,11 @@ pm_regexp_validate(const pm_regexp_t *regexp, const pm_regexp_offsets_t *offsets
     pm_parser_t *parser = regexp->parser;
     const uint8_t *source = regexp->source;
     size_t size = regexp->size;
+
+    if (source == NULL) {
+        source = parser->start;
+    }
+
     pm_node_flags_t flags = regexp->flags;
     bool extended_mode = (flags & PM_REGULAR_EXPRESSION_FLAGS_EXTENDED) != 0;
 
@@ -3490,8 +3495,11 @@ pm_regexp_validate(const pm_regexp_t *regexp, const pm_regexp_offsets_t *offsets
 
     if (preprocessor.rewritten) {
         pm_regexp_preprocess_replace(&preprocessor, source + size);
-        pattern = (const uint8_t *) pm_buffer_value(&preprocessor.pattern);
         pattern_size = pm_buffer_length(&preprocessor.pattern);
+
+        if (pattern_size > 0) {
+            pattern = (const uint8_t *) pm_buffer_value(&preprocessor.pattern);
+        }
     }
 
     pm_regexp_parser_t regexp_parser = {
